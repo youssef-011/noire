@@ -1,37 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" role="img" aria-labelledby="title desc">
-  <title id="title">Ambre Éternel — fictional NOIRÉ bottle study</title>
-  <desc id="desc">Fictional bottle concept for Ambre Éternel. Shared thick rectangular glass, matte black cylindrical cap, ivory label, and Antique Bronze accent. No size or commercial specification is implied.</desc>
+  <title id="title">Ambre Éternel — dimensional fictional bottle concept</title><desc id="desc">Dimensional 2.5D SVG concept for fictional fragrance Ambre Éternel: beveled clear glass, visible edge thickness, soft amber concept liquid at an illustrative level, soft studio reflections, and a matte black cylindrical cap. No volume or physical accuracy is implied.</desc>
   <style>
   @font-face { font-family: 'NOIRE Display'; src: url('../../fonts/CormorantGaramond%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 300 700; }
   @font-face { font-family: 'NOIRE Text'; src: url('../../fonts/Manrope%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 200 800; }
   .brand { font: 400 25px 'NOIRE Display', Georgia, serif; letter-spacing: 4.2px; }
   .house { font: 500 8px 'NOIRE Text', Arial, sans-serif; letter-spacing: 2.45px; }
-  .name { font: 400 23px 'NOIRE Display', Georgia, serif; letter-spacing: 1.3px; }
-  .line { font: italic 400 12px 'NOIRE Display', Georgia, serif; }
-  .notes { font: 400 8px 'NOIRE Text', Arial, sans-serif; letter-spacing: .35px; }
-  .family { font: 500 7px 'NOIRE Text', Arial, sans-serif; letter-spacing: 1.15px; }
+  .name { font: 400 22px 'NOIRE Display', Georgia, serif; letter-spacing: 1.15px; }
+  .line { font: italic 400 10px 'NOIRE Display', Georgia, serif; }
 </style>
-  <g id="matte-black-cylindrical-cap">
-    <rect x="151" y="62" width="98" height="76" rx="18" fill="#171817"/>
-    <ellipse cx="200" cy="67" rx="49" ry="12" fill="#242523"/>
-    <path d="M164 79v45" stroke="#333430" stroke-width="2"/>
+  <defs>
+    <linearGradient id="r-ambre-eternel-glass" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".16" stop-color="#B6A58E" stop-opacity="0.06"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".86" stop-color="#B6A58E" stop-opacity="0.11"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="r-ambre-eternel-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/><stop offset=".32" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".7" stop-color="#B6A58E" stop-opacity=".2"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="r-ambre-eternel-liquid" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#e7a343"/><stop offset=".12" stop-color="#C48A39"/><stop offset="1" stop-color="#6c4c1f"/></linearGradient>
+    <linearGradient id="r-ambre-eternel-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080909"/><stop offset=".18" stop-color="#30312F"/><stop offset=".42" stop-color="#161715"/><stop offset=".78" stop-color="#252624"/><stop offset="1" stop-color="#090A09"/></linearGradient>
+    <linearGradient id="r-ambre-eternel-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset=".56" stop-color="#EDE7DB"/><stop offset="1" stop-color="#E2DACA"/></linearGradient>
+    <filter id="r-ambre-eternel-contact" x="-35%" y="-150%" width="170%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="r-ambre-eternel-labelShadow" x="-15%" y="-20%" width="130%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/><feOffset dy="2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="r-ambre-eternel-inside"><path d="M99 165H301L316 181V478L303 493H97L84 478V181Z"/></clipPath>
+  </defs>
+  <ellipse cx="200" cy="516" rx="116" ry="8" fill="#10191C" opacity=".24" filter="url(#r-ambre-eternel-contact)"/>
+  <g id="matte-black-cylinder-cap">
+    <ellipse cx="200" cy="62" rx="49" ry="12" fill="#30312F"/>
+    <path d="M151 62v72c0 7 22 12 49 12s49-5 49-12V62Z" fill="url(#r-ambre-eternel-cap)"/>
+    <ellipse cx="200" cy="134" rx="49" ry="12" fill="#111210"/>
+    <ellipse cx="200" cy="62" rx="47" ry="10" fill="#292A28" stroke="#424340" stroke-width="1"/>
+    <path d="M163 72v54M170 69v58" stroke="#85847F" stroke-opacity=".18" stroke-width="1.3"/>
   </g>
-  <rect x="145" y="132" width="110" height="23" fill="#24231F"/>
-  <path d="M83 158h234l12 16v320l-13 16H84l-13-16V174z" fill="#D5D0C7" stroke="#B8B2A7" stroke-width="5"/>
-  <path d="M90 164h220v324H90z" fill="#EDE7DB" stroke="#F8F5EF" stroke-width="3"/>
-  <path d="M93 382h214v104H93z" fill="#B6A58E" opacity=".12"/>
-  <path d="M95 169v308" stroke="#FFFFFF" stroke-opacity=".68" stroke-width="3"/>
-  <path d="M304 169v308" stroke="#8B877F" stroke-opacity=".34" stroke-width="2"/>
-  <g id="ivory-fragrance-label">
-    <rect x="96" y="226" width="208" height="184" fill="#EDE7DB" stroke="#D6D0C5" stroke-width="1"/>
-    <rect x="96" y="226" width="5" height="184" fill="#B6A58E"/>
-    <text class="brand" x="200" y="265" text-anchor="middle" fill="#10191C">NOIRÉ</text>
-    <text class="house" x="200" y="285" text-anchor="middle" fill="#24231F">MAISON DE PARFUM</text>
-    <path d="M150 300h100" stroke="#B6A58E" stroke-width="1"/>
-    <text class="name" x="200" y="333" text-anchor="middle" fill="#10191C">Ambre Éternel</text>
-    <text class="line" x="200" y="358" text-anchor="middle" fill="#24231F">An amber-toned reverie.</text>
-    <text class="family" x="200" y="383" text-anchor="middle" fill="#24231F">AMBER BALSAMIC</text>
-    <text class="notes" x="200" y="398" text-anchor="middle" fill="#24231F">Amber · Benzoin · Vanilla</text>
+  <g id="cap-collar"><path d="M151 139h98v19h-98z" fill="#181917"/><path d="M153 141h94" stroke="#66655F" stroke-opacity=".4"/><path d="M155 155h90" stroke="#070808" stroke-width="2"/></g>
+  <path d="M93 162 109 151h182l16 11 19 18v304l-17 20H91l-17-20V180z" fill="url(#r-ambre-eternel-glass)" stroke="url(#r-ambre-eternel-edge)" stroke-width="8"/>
+  <path d="M100 165H300L316 181V478L303 493H97L84 478V181Z" fill="#FFFFFF" fill-opacity=".13" stroke="#F7F5EF" stroke-opacity=".64" stroke-width="1.8"/>
+  <g clip-path="url(#r-ambre-eternel-inside)">
+    <rect x="80" y="158" width="240" height="340" fill="#B6A58E" opacity="0.0228"/>
+    <path d="M80 391 Q200 398 320 391V500H80Z" fill="url(#r-ambre-eternel-liquid)" opacity=".91"/>
+    <path d="M86 392 Q200 400 314 392" fill="none" stroke="#FFF5D9" stroke-opacity=".62" stroke-width="2"/>
+    <path d="M88 186v274" stroke="#FFFFFF" stroke-opacity=".67" stroke-width="5"/>
+    <path d="M100 176v285" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.5"/>
+    <path d="M308 178v284" stroke="#FFFFFF" stroke-opacity=".46" stroke-width="2.5"/>
+    <path d="M299 173v294" stroke="#B6A58E" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M128 169v60" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1"/>
   </g>
+  <path d="M76 181 94 163v314l-18 4z" fill="url(#r-ambre-eternel-edge)" opacity=".58"/>
+  <path d="m306 163 18 18v300l-18-4z" fill="url(#r-ambre-eternel-edge)" opacity=".5"/>
+  <path d="M92 162h216" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M91 501h218" stroke="#E7E1D6" stroke-opacity=".72" stroke-width="3"/>
+  <g filter="url(#r-ambre-eternel-labelShadow)">
+  <g id="ivory-label-ambre-eternel">
+    <rect x="97" y="264" width="206" height="140" rx="1" fill="url(#r-ambre-eternel-paper)" stroke="#C8C0B2" stroke-width="1.3"/>
+    <path d="M99 266v136" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="1"/>
+    <rect x="97" y="264" width="4" height="140" fill="#B6A58E"/>
+    <text class="brand" x="200" y="294" text-anchor="middle" fill="#10191C">NOIRÉ</text>
+    <text class="house" x="200" y="312" text-anchor="middle" fill="#24231F">MAISON DE PARFUM</text>
+    <path d="M153 324h94" stroke="#B6A58E" stroke-width="1"/>
+    <text class="name" x="200" y="356" text-anchor="middle" fill="#10191C">Ambre Éternel</text>
+    <text class="line" x="200" y="381" text-anchor="middle" fill="#34342F">An amber-toned reverie.</text>
+  </g></g>
 </svg>

@@ -6,7 +6,7 @@ NOIRÉ is a fictional luxury fragrance house and the concept for a commercially 
 
 ## Status
 
-F00 is accepted. B01 identity selection is approved and closed. B02.2 has twelve fictional fragrance concepts with a shared dimensional SVG bottle study system prepared for owner visual review; no production product specifications or application code are claimed. See [product design system](docs/products/PRODUCT_DESIGN_SYSTEM.md) and [local collection review](docs/brand/collections/signature-collection-review.html). GitHub version control is established at youssef-011/noire on main.
+F00 is accepted. B01 identity selection is approved and closed. B02 is owner-approved and closed for concept design. B03 packaging concepts are prepared for owner visual review; production readiness and independent browser QA are not claimed. See [product design system](docs/products/PRODUCT_DESIGN_SYSTEM.md), [packaging specification](docs/brand/packaging/PACKAGING_SPEC.md), and [local packaging review](docs/brand/packaging/packaging-review.html). GitHub version control is established at youssef-011/noire on main.
 
 ## Demonstration scope
 

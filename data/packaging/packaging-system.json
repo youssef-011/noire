@@ -1,0 +1,44 @@
+{
+  "id": "noire-packaging-system",
+  "schemaVersion": 1,
+  "status": "fictional-packaging-design-concepts",
+  "direction": "The Midnight Maison",
+  "disclosure": "All package forms, materials, finishes, and assembly sequences are design concepts only. No dimensions, material grades, component specifications, sourcing, or manufacturing claims are established.",
+  "designPrinciples": [
+    "European quiet luxury with a restrained editorial hierarchy",
+    "Textured ivory paper as the principal light surface",
+    "Midnight Noir and Charcoal as structural dark surfaces",
+    "Antique Bronze only as a sparse conceptual print or blind-emboss accent",
+    "Generous spacing, minimal type, and tactile finish studies"
+  ],
+  "materialConcepts": [
+    {"name":"Textured ivory paper","treatment":"Uncoated tactile surface study; grade and finish unspecified"},
+    {"name":"Midnight Noir board","treatment":"Deep matte exterior color study; substrate unspecified"},
+    {"name":"Blind emboss and deboss","treatment":"Uninked relief concepts using the approved wordmark or monogram"},
+    {"name":"Antique Bronze detail","treatment":"Restrained ink or foil concept; not a supplier or process specification"},
+    {"name":"Charcoal ribbon","treatment":"Soft woven appearance study; fiber and construction unspecified"}
+  ],
+  "formats": [
+    {"id":"signature-carton","title":"Signature fragrance carton","intent":"A quiet single-fragrance carton with an ivory face, dark side plane, one treatment accent, and the approved wordmark.","source":"one-catalogue-product"},
+    {"id":"rigid-presentation-box","title":"Premium rigid presentation box","intent":"A hinged dark outer case, ivory interior, and fitted four-position concept insert.","source":"collection-selection"},
+    {"id":"gift-edition","title":"Gift edition","intent":"A rigid presentation box with a restrained crossing ribbon, small seal, and message card.","source":"collection-selection"},
+    {"id":"discovery-set-after-dark","title":"After Dark discovery set","intent":"Four miniature-format concept cartons, named from the collection catalogue.","collectionId":"after-dark"},
+    {"id":"discovery-set-private-rituals","title":"Private Rituals discovery set","intent":"Four miniature-format concept cartons, named from the collection catalogue.","collectionId":"private-rituals"},
+    {"id":"discovery-set-between-light-and-silence","title":"Between Light & Silence discovery set","intent":"Four miniature-format concept cartons, named from the collection catalogue.","collectionId":"between-light-and-silence"},
+    {"id":"complete-discovery-set","title":"Complete discovery set","intent":"Twelve miniature-format concept cartons arranged by their three catalogue collections.","source":"all-catalogue-products"},
+    {"id":"brand-accessories","title":"Tissue, ribbon, seal, and card","intent":"A restrained suite of branded unboxing details using the approved wordmark and monogram."},
+    {"id":"shopping-bag","title":"Shopping bag","intent":"A clean ivory carrier study with dark gussets and quiet cord-handle concept."},
+    {"id":"unboxing-sequence","title":"Unboxing sequence","intent":"A four-step visual sequence from carrier to the presented fragrance."}
+  ],
+  "unboxingSteps": [
+    {"title":"The carry","description":"A clean ivory bag introduces the house with one restrained wordmark."},
+    {"title":"The reveal","description":"Charcoal tissue opens around a small folded monogram seal."},
+    {"title":"The keepsake","description":"A tactile note card rests above the presentation box."},
+    {"title":"The signature","description":"The fragrance carton or discovery set is revealed in a quiet, ordered insert."}
+  ],
+  "technicalNotes": {
+    "dimensions":"Not specified; all proportions are visual studies, not manufacturing dimensions.",
+    "production":"No dielines, tolerances, substrates, weights, sourcing, or print-ready files are supplied.",
+    "identity":"Use the approved NOIRÉ Study I wordmark, Study II Folded Stroke monogram, tagline, typography, and six-color palette without redesign."
+  }
+}

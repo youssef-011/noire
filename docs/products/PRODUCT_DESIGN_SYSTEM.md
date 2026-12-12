@@ -1,6 +1,8 @@
 # NOIRÉ — Signature Collection product design system
 
-**Status:** B02.2 final concept corrections prepared for owner visual review. The product definitions and bottle studies are fictional concepts, not production product specifications.
+**Status:** B02 approved and closed on 2026-12-12 after explicit owner approval of B02.2. The product definitions and bottle studies are fictional concepts, not production product specifications.
+
+**Approval record:** The owner previously reported screenshot confirmation that the updated B02.1 review rendered, then explicitly approved B02.2 as the final NOIRÉ product design concept and authorized closure in chat on 2026-12-12. The twelve identities and editable bottle masters are preserved. This closes concept selection only; it does not imply production readiness or independent browser QA. Responsive, production, physical validation, and photorealistic rendering checks remain open.
 
 ## Source of truth
 
@@ -34,6 +36,6 @@ Every product and scent concept is fictional. The catalogue intentionally contai
 
 ## Review and release gates
 
-B02.2 remains pending final owner visual approval. The HTML includes responsive breakpoints and local font loading checks. Asset and reference validation is performed locally; the browser appearance has not been independently inspected for this refinement.
+B02 is approved and closed for concept design. Outstanding responsive and production checks remain open; no independent browser QA or production readiness is claimed. The HTML includes responsive breakpoints and local font loading checks. Asset and reference validation is performed locally; the browser appearance has not been independently inspected for this refinement.
 
 Outstanding B01 production checks remain open: mobile identity rendering, native favicon legibility, physical-size/print review, and outlined SVG exports. Preserve the editable logo masters. Address those checks in the phases listed in [PLAN.md](../../PLAN.md); do not mark the identity or collection production-ready from these concept studies.

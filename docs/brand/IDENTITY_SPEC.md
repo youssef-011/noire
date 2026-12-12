@@ -1,20 +1,20 @@
-# NOIRÉ — identity specification (review draft)
+# NOIRÉ — identity specification
 
-**Identity status:** Selected direction approved for refinement. Font files and notices are local and excluded from Git; all four match pinned source bytes. Browser review remains pending. Cormorant embedded Version 4.001 differs from pinned v4.002 tag. See [QA status and remaining steps](B01_3_VISUAL_QA.md).
+**Identity status:** The owner approved The Midnight Maison identity direction after reviewing font-loaded desktop previews on 2026-12-12. Displayed desktop variants pass per owner-provided evidence. Mobile, physical packaging, native favicon sizes, and outlined production exports remain unverified; this is not a production asset release.
 **Creative direction:** The Midnight Maison. Internal working name only.  
 **Primary wordmark:** Study I — The Private Inscription. **Monogram:** Study II — Folded Stroke. Study III is rejected.  
 **Brand line:** “An invisible signature.”
 
 ## System
 
-- **Wordmark:** `NOIRÉ`, exact acute accent on É. Cormorant Garamond, intended Regular/400 variable instance, with Study I's generous editorial tracking. Geometry and spacing are drafts until the font file is available and rendered.
+- **Wordmark:** NOIRÉ, exact acute accent on É. Cormorant Garamond at intended Regular/400 with Study I generous editorial tracking. Owner approved the rendered desktop preview; mobile rendering and production export checks remain open.
 - **Monogram:** Folded Stroke, preserved as editable vector paths from B01.1 with no construction change. The asymmetric serifed stems and bending diagonal carry the character; single-ink fills keep the mark practical.
 - **Descriptor:** `MAISON DE PARFUM`, Manrope regular, uppercase with measured tracking. Tagline remains “An invisible signature.” in sentence case.
 - **Palette:** Midnight Noir `#10191C`, Charcoal `#24231F`, Ivory `#EDE7DB`, Walnut `#68452F`, Antique Bronze `#B6A58E`, Muted Olive `#4B5143`. The core logo variants use Midnight Noir/Ivory. Bronze is a restrained rule/accent, never low-contrast small text on Ivory.
 
 ## Prepared variants
 
-Editable SVGs in [`assets/brand/logos`](../../assets/brand/logos/): primary horizontal lockup, standalone wordmark, secondary lockup with descriptor and tagline, light/dark and one-color versions, plus transparent monogram source. Favicon files provide the Folded Stroke in light and dark grounds at 16, 24, 32, and 48 px. These are review drafts, not unconditional final releases. The wordmark is live text so lettering remains editable; no outlined logo is issued before font review.
+Editable SVG masters in [assets/brand/logos](../../assets/brand/logos/): primary horizontal lockup, standalone wordmark, secondary lockup, light/dark and one-color versions, plus transparent monogram source. Favicon variants exist at 16, 24, 32, and 48 px but native small-size legibility is not verified. These are editable masters, not unconditional production releases; no outlined logo is issued.
 
 ## Clear space and minimum sizes — provisional recommendations
 
@@ -29,10 +29,10 @@ Local relative-luminance calculations for the logo pairings: Midnight Noir/Ivory
 
 ## Typography and release gate
 
-Cormorant Garamond is pinned to official upstream tag v4.002 (commit b149467f785bc38e5417b68faa2d32bac8d7db5f); exact matching bytes contain embedded Version 4.001 and wght 300–700. Manrope v4.504 is pinned to Google Fonts commit 8f9a401dbb3793e0d1264b15d96aa253f05280f5; its wght axis is 200–800. Both contain U+00C9 É and have SIL OFL 1.1 notices. See [font verification details](../../assets/brand/fonts/README.md). The binaries and notices remain local and excluded from Git.
+Cormorant Garamond upstream release/tag v4.002 (commit b149467f785bc38e5417b68faa2d32bac8d7db5f) has verified pinned binary provenance; its embedded name-table version is 4.001. Manrope is v4.504. Both contain U+00C9 É, variable axes are verified, and both notices are SIL OFL 1.1. See [font verification details](../../assets/brand/fonts/README.md). Font binaries and notices remain local and excluded from Git.
 
-The review HTML includes project-local font-face paths and a loading guard that hides brand previews until both intended font faces load. The guard has not been browser-tested. No visual font validation or logo outline conversion has occurred. Outline variants require the approved fonts, lettering review, and an approved safe local outlining tool.
+The review HTML uses project-local font-face paths and a loading guard. The owner reports that both fonts loaded in the reviewed desktop preview; Codex could not independently inspect the browser. Mobile rendering and font-specific production checks remain open. No logo outline conversion has occurred.
 
 ## Not approved or verified
 
-No unconditional final identity release, production font rendering, packaging design, product implementation, B02 work, public deployment, trademark clearance, or domain clearance. NOIRÉ and its catalogue remain fictional demonstration content; trademark and domain availability are unverified.
+The identity direction is approved, but production asset readiness is not. Mobile rendering, native favicon testing, physical packaging, and outlined exports remain unverified. No product implementation, B02 work, public application deployment, trademark clearance, or domain clearance is approved or claimed.

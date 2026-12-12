@@ -1,6 +1,6 @@
 # NOIRÉ design direction
 
-**Status:** B01.3 pending. Approved fonts and OFL notices are local and excluded from Git; all four files match pinned source bytes. Rendered visual QA remains pending. Cormorant embedded Version 4.001 differs from pinned v4.002 tag. See [B01.3 verification status](docs/brand/B01_3_VISUAL_QA.md).
+**Status:** Identity direction and displayed desktop variants were approved by the owner on 2026-12-12. The Midnight Maison selection is closed; production asset checks remain open. See [B01.3 verification status](docs/brand/B01_3_VISUAL_QA.md).
 
 ## Direction
 
@@ -28,10 +28,10 @@ Selected logo contrast calculations are recorded in [the identity specification]
 
 ## Selected typography
 
-- **Display / wordmark:** Cormorant Garamond from the pinned v4.002 tag (embedded name-table Version 4.001), intended at weight 400; version-label discrepancy awaits resolution.
+- **Display / wordmark:** Cormorant Garamond from pinned upstream release/tag v4.002; embedded name-table Version 4.001; verified binary provenance; intended weight 400.
 - **Text and interface:** Manrope, v4.504, project-local variable font.
 - Both are verified at official sources as SIL Open Font License 1.1. Exact file paths, revisions, license files, and manual acquisition commands are in [the font notes](assets/brand/fonts/README.md).
-- **Actual status:** The local fonts and license files are present but ignored by Git. Both notices identify SIL OFL 1.1, and all four files match pinned source bytes. Static metadata, axes, and É coverage were checked. Browser loading and rendered typography remain unverified; no outlined wordmarks were created.
+- **Actual status:** Owner reports font-loaded desktop review passed for the displayed variants. Font hashes, static metadata, axes, É coverage, and OFL notices are verified. Mobile, physical packaging, native favicon sizes, and outlined exports remain unverified; editable SVG masters are preserved.
 
 ## Initial design parameters
 
@@ -52,4 +52,4 @@ Selected logo contrast calculations are recorded in [the identity specification]
 
 ## Current approval status
 
-The creative direction, selected wordmark study, monogram study, palette, font families, and tagline are approved for refinement. Final asset release remains pending project-local font acquisition, visual font review, and user approval. Clear-space/minimum-size recommendations are provisional. Trademark and domain availability remain unverified.
+The Midnight Maison direction, Study I wordmark, Study II monogram, palette, typography, and tagline are approved by the owner for the displayed desktop identity. Identity selection is closed. Responsive/mobile, physical packaging, native favicon, and outlined production checks remain open and are carried into later phases. Trademark and domain availability remain unverified.

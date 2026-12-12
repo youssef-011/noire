@@ -1,12 +1,12 @@
 # Project-local font assets
 
-**Status:** Both approved font binaries and their OFL notices are present locally and excluded from Git. All four files matched pinned official source bytes by SHA-256 on 2026-12-12. Static metadata, variable axes, and É coverage were checked. Browser rendering remains unverified. Cormorant embedded version label differs from its v4.002 source tag.
+**Status:** Both approved font binaries and their OFL notices are present locally and excluded from Git. All four files match pinned official source bytes by SHA-256. Cormorant upstream release/tag is v4.002 and embedded name-table Version is 4.001; Manrope is v4.504. Owner-approved font-loaded desktop previews are recorded in the QA document. Mobile and production asset review remain open.
 
 ## Approved, pinned files
 
 | Family | Exact file | Version and source revision | License notice |
 |---|---|---|---|
-| Cormorant Garamond | `CormorantGaramond[wght].ttf` | v4.002, official `CatharsisFonts/Cormorant` tag `v4.002`, commit `b149467f785bc38e5417b68faa2d32bac8d7db5f`; file path `fonts/variable/CormorantGaramond[wght].ttf` | `Cormorant-OFL.txt` from the same pinned commit |
+| Cormorant Garamond | CormorantGaramond[wght].ttf | Upstream release/tag v4.002, official commit b149467f785bc38e5417b68faa2d32bac8d7db5f; embedded Version 4.001; file path fonts/variable/CormorantGaramond[wght].ttf | Cormorant-OFL.txt from the same pinned commit |
 | Manrope | `Manrope[wght].ttf` | v4.504, official Google Fonts import commit `8f9a401dbb3793e0d1264b15d96aa253f05280f5`; file path `ofl/manrope/Manrope[wght].ttf`. Its metadata records source commit `6f81ebecdf65e4463b798cc07b16a4f8d5216917`. | `Manrope-OFL.txt` from the same pinned Google Fonts commit |
 
 Both font packages specify SIL Open Font License 1.1. Keep the paired notices beside any redistributed font files. The license permits use and embedding subject to its terms; it does not grant trademark rights. The selected Cormorant file is a variable font (weight axis 300–700); the Manrope variable file covers weights 200–800.
@@ -41,7 +41,7 @@ Select-String -Path (Join-Path $NoireFontDir 'Cormorant-OFL.txt'), (Join-Path $N
 | Manrope[wght].ttf | d0639be45d0af36e798172419d7bd173c4bd4f29e2b76cbb69db1d11bf8b0a40 |
 | Manrope-OFL.txt | e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c |
 
-Both TTFs have TrueType signature 0x00010000 and 20 in-range table records. Cormorant name metadata reports Version 4.001, with wght 300–700 (default 300); Manrope reports Version 4.504, with wght 200–800 (default 200). Both cmap tables contain U+00C9 É (glyph 52 in Cormorant; 36 in Manrope). The Cormorant file exactly matches pinned tag v4.002 despite the embedded 4.001 label; resolve this discrepancy before treating the intended version as unambiguous.
+Both TTFs have TrueType signature 0x00010000 and 20 in-range table records. Cormorant name metadata reports Version 4.001, with wght 300–700 (default 300); Manrope reports Version 4.504, with wght 200–800 (default 200). Both cmap tables contain U+00C9 É (glyph 52 in Cormorant; 36 in Manrope). Cormorant release/tag v4.002 and embedded Version 4.001 are separate labels; binary provenance is verified against the pinned v4.002 bytes.
 
 Both OFL notices and pinned upstream counterparts state SIL Open Font License 1.1. The CSS paths in docs/brand/identity-review.html resolve to these local files and declare matching variable weight ranges. Font binaries and notices remain untracked.
 

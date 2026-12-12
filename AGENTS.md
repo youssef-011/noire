@@ -38,7 +38,7 @@
 
 - Keep one approved task per logical commit, using Conventional Commit messages. The initial baseline records the actual existing state; never fabricate historical commits or backdate work.
 - Review the complete diff and candidate file inventory before committing. Check secrets, personal data, portable paths, licensing/provenance, encoding, and task-relevant validation; never fabricate test results or completed milestones.
-- Keep PLAN.md synchronized with actual progress and unresolved verification gates. B01 remains pending font acquisition and visual QA until those checks genuinely pass.
+- Keep PLAN.md synchronized with actual progress and unresolved verification gates. B01 identity direction is owner-approved; keep production asset checks pending until the relevant checks pass. Do not imply production readiness from direction approval.
 - Keep third-party skills, private CODEX_PROMPTS.md, secrets, caches, and unreviewed external assets out of Git. Retain the skill audit, installation inventory, and project-owned design sources. Exempt a blocked asset from .gitignore only after a documented licensing and provenance review.
 - Push approved commits to private `youssef-011/noire` on origin/main. Verify the destination and private visibility. Do not repeatedly retry failures. If sandbox networking is blocked, request approved elevated network execution; process-only proxy overrides in that approved child process are authorized. Never change system/global proxy settings or disable TLS verification.
 - Never force-push, rewrite history, or change global Git configuration without explicit approval.

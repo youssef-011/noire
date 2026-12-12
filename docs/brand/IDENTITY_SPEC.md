@@ -1,6 +1,6 @@
 # NOIRÉ — identity specification (review draft)
 
-**Identity status:** Selected direction approved for refinement. B01.3 inspection found the expected fonts and notices absent; final asset release remains pending actual font verification and visual approval. See [QA status and remaining steps](B01_3_VISUAL_QA.md).  
+**Identity status:** Selected direction approved for refinement. The approved font files and OFL notices are present locally but excluded from Git; font integrity/provenance checks and rendered visual QA remain pending. See [QA status and remaining steps](B01_3_VISUAL_QA.md).
 **Creative direction:** The Midnight Maison. Internal working name only.  
 **Primary wordmark:** Study I — The Private Inscription. **Monogram:** Study II — Folded Stroke. Study III is rejected.  
 **Brand line:** “An invisible signature.”
@@ -29,7 +29,7 @@ Local relative-luminance calculations for the logo pairings: Midnight Noir/Ivory
 
 ## Typography and release gate
 
-Cormorant Garamond v4.002 is pinned to official upstream tag `v4.002` (commit `b149467f785bc38e5417b68faa2d32bac8d7db5f`), variable file `CormorantGaramond[wght].ttf`, SIL OFL 1.1. Manrope v4.504 is pinned to Google Fonts commit `8f9a401dbb3793e0d1264b15d96aa253f05280f5`, variable file `Manrope[wght].ttf`, SIL OFL 1.1; upstream source commit is recorded as `6f81ebecdf65e4463b798cc07b16a4f8d5216917`. See [project-local font acquisition notes](../../assets/brand/fonts/README.md). **Neither file nor its license notice has been downloaded yet.**
+Cormorant Garamond v4.002 is pinned to official upstream tag `v4.002` (commit `b149467f785bc38e5417b68faa2d32bac8d7db5f`), variable file `CormorantGaramond[wght].ttf`, SIL OFL 1.1. Manrope v4.504 is pinned to Google Fonts commit `8f9a401dbb3793e0d1264b15d96aa253f05280f5`, variable file `Manrope[wght].ttf`, SIL OFL 1.1; upstream source commit is recorded as `6f81ebecdf65e4463b798cc07b16a4f8d5216917`. See [project-local font acquisition notes](../../assets/brand/fonts/README.md). **Both files and their license notices are present locally and excluded from Git.**
 
 The review HTML includes project-local font-face paths and a loading guard that hides brand previews until both intended font faces load. The guard has not been browser-tested. No visual font validation or logo outline conversion has occurred. Outline variants require the approved fonts, lettering review, and an approved safe local outlining tool.
 

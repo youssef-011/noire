@@ -4,9 +4,9 @@
 
 ## Font presence and integrity
 
-The actual `assets/brand/fonts/` directory contains only `README.md`, including hidden entries and subdirectories checked. A recursive workspace search found no approved Cormorant Garamond or Manrope binary and no corresponding acquired OFL notices. Skill fixture fonts are unrelated and were not substituted.
+The local `assets/brand/fonts/` directory contains both approved variable-font filenames and paired OFL notices: Cormorant Garamond TTF (1,176,628 bytes), Manrope TTF (165,420 bytes), and two license text files. Both notices identify SIL OFL 1.1. These font files and notices remain ignored by Git. This task did not validate SFNT structure, metadata, byte-level provenance, or glyph coverage; skill fixture fonts were not substituted.
 
-Expected files: `CormorantGaramond[wght].ttf`, `Manrope[wght].ttf`, `Cormorant-OFL.txt`, `Manrope-OFL.txt`. Format, internal version, checksums, glyph coverage, and byte-level provenance therefore cannot be verified. No downloaded file was rejected as invalid: the files are absent.
+Expected files: `CormorantGaramond[wght].ttf`, `Manrope[wght].ttf`, `Cormorant-OFL.txt`, `Manrope-OFL.txt`. Format integrity, internal version, checksums against pinned upstream bytes, and glyph coverage remain unverified. The license headers were read locally; no independent font binary rejection or acceptance was performed.
 
 ## Integration and rendering
 
@@ -16,7 +16,7 @@ No browser rendering or visual QA was completed. The prior browser tool denial o
 
 ## Remaining verification steps
 
-1. Place the four acquired files in `assets/brand/fonts/`. Preserve the OFL notices. Pinned sources and manual commands are in that folder's README.
+1. Verify both local TTF files against their pinned official source revisions; retain the paired OFL notices. Pinned sources and manual commands are in that folder's README.
 2. Verify actual SFNT format, tables/checksums, internal family/version metadata, É glyph coverage, and provenance against the pinned revisions. Record SHA-256; a locally computed hash alone does not establish provenance.
 3. Manually open `docs/brand/identity-review.html` in a browser. Confirm the loading guard reports both fonts loaded and inspect browser rendered-font information for Cormorant Garamond and Manrope. If loading fails, stop; do not judge fallback lettering.
 4. Inspect desktop and mobile layouts (suggested widths 1440, 768, and 390 CSS px), including É, kerning/tracking, baseline, optical alignment, tagline, clipping, light/dark, and both monochrome variants.

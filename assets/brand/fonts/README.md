@@ -1,6 +1,6 @@
 # Project-local font assets
 
-**Status:** No font files are present yet. Nothing has been downloaded or installed. The review HTML and live-text SVGs explicitly identify their fallback previews; do not use them as final lettering until the fonts load and are reviewed.
+**Status:** The two approved font binaries and their OFL notices are present locally and remain excluded from Git. Their formats, internal metadata, byte-level provenance, glyph coverage, and browser rendering have not been verified; do not treat them as validated production assets.
 
 ## Approved, pinned files
 
@@ -13,7 +13,7 @@ Both font packages specify SIL Open Font License 1.1. Keep the paired notices be
 
 ## Manual PowerShell acquisition
 
-Use this only if automatic network access remains unavailable and you choose to acquire the approved files. It downloads four files from pinned official raw GitHub revisions into this project folder; it does not install fonts system-wide or execute scripts.
+Manual acquisition commands (historical fallback): these fetch the four approved files from pinned official raw GitHub revisions into this project folder. They do not install fonts system-wide or execute scripts. Do not rerun when the files are already present.
 
 ```powershell
 $NoireRoot = (Get-Location).Path # Run from the NOIRE project root
@@ -32,4 +32,4 @@ Get-ChildItem -LiteralPath $NoireFontDir -File | Get-FileHash -Algorithm SHA256
 Select-String -Path (Join-Path $NoireFontDir 'Cormorant-OFL.txt'), (Join-Path $NoireFontDir 'Manrope-OFL.txt') -Pattern 'SIL Open Font License, Version 1.1'
 ```
 
-After manual acquisition, record the local SHA-256 values and verify both license headers. The URLs are pinned to immutable source revisions. Then request font-loaded visual review before approving wordmark spacing or requesting outlined variants. Do not use system installation. No SVG outlining tool is approved or run in this phase.
+The current license files contain the SIL OFL 1.1 notice. Local file presence and license headers alone do not establish font binary provenance. Verify the SFNT files and compare their SHA-256 values against the pinned sources before treating them as validated. The URLs are pinned to immutable source revisions. Then request font-loaded visual review before approving wordmark spacing or requesting outlined variants. Do not use system installation. No SVG outlining tool is approved or run in this phase.

@@ -1,6 +1,6 @@
 # Project-local font assets
 
-**Status:** The two approved font binaries and their OFL notices are present locally and remain excluded from Git. Their formats, internal metadata, byte-level provenance, glyph coverage, and browser rendering have not been verified; do not treat them as validated production assets.
+**Status:** Both approved font binaries and their OFL notices are present locally and excluded from Git. All four files matched pinned official source bytes by SHA-256 on 2026-12-12. Static metadata, variable axes, and É coverage were checked. Browser rendering remains unverified. Cormorant embedded version label differs from its v4.002 source tag.
 
 ## Approved, pinned files
 
@@ -32,4 +32,17 @@ Get-ChildItem -LiteralPath $NoireFontDir -File | Get-FileHash -Algorithm SHA256
 Select-String -Path (Join-Path $NoireFontDir 'Cormorant-OFL.txt'), (Join-Path $NoireFontDir 'Manrope-OFL.txt') -Pattern 'SIL Open Font License, Version 1.1'
 ```
 
-The current license files contain the SIL OFL 1.1 notice. Local file presence and license headers alone do not establish font binary provenance. Verify the SFNT files and compare their SHA-256 values against the pinned sources before treating them as validated. The URLs are pinned to immutable source revisions. Then request font-loaded visual review before approving wordmark spacing or requesting outlined variants. Do not use system installation. No SVG outlining tool is approved or run in this phase.
+## Local verification (2026-12-12)
+
+| File | SHA-256 |
+|---|---|
+| CormorantGaramond[wght].ttf | 9737ba131f55e218632dd517f60e86d63d69c7c7ac31e8c182896d310c165d80 |
+| Cormorant-OFL.txt | 60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956 |
+| Manrope[wght].ttf | d0639be45d0af36e798172419d7bd173c4bd4f29e2b76cbb69db1d11bf8b0a40 |
+| Manrope-OFL.txt | e01b637272e0cbdfb240184dd98ea5cc671556d9894dae2668d92ab2c906787c |
+
+Both TTFs have TrueType signature 0x00010000 and 20 in-range table records. Cormorant name metadata reports Version 4.001, with wght 300–700 (default 300); Manrope reports Version 4.504, with wght 200–800 (default 200). Both cmap tables contain U+00C9 É (glyph 52 in Cormorant; 36 in Manrope). The Cormorant file exactly matches pinned tag v4.002 despite the embedded 4.001 label; resolve this discrepancy before treating the intended version as unambiguous.
+
+Both OFL notices and pinned upstream counterparts state SIL Open Font License 1.1. The CSS paths in docs/brand/identity-review.html resolve to these local files and declare matching variable weight ranges. Font binaries and notices remain untracked.
+
+The review returned HTTP 200 from http://127.0.0.1:8765/docs/brand/identity-review.html. The temporary loopback server was stopped. Browser navigation was denied by the browser approval gate; do not retry through another route. Owner-side review may run: py -3.14 -m http.server 8765 --bind 127.0.0.1 --directory C:\Users\yousi\Projects\NOIRE, then open the URL. No approved SVG outlining tool was available or run.

@@ -6,7 +6,7 @@ NOIRÉ is a fictional luxury fragrance house and the concept for a commercially 
 
 ## Status
 
-F00 is accepted. Brand exploration and refinement are preserved; approved font files and SIL OFL notices are present locally but excluded from Git. B01 remains pending font integrity/provenance checks and rendered visual QA. GitHub version control is established at youssef-011/noire on main. No application code, dependencies, technology stack, real payment processing, or public deployment has been selected or created.
+F00 is accepted. Brand exploration and refinement are preserved; approved font files and SIL OFL notices are local but excluded from Git, and their hashes match pinned official source bytes. B01 remains pending resolution of the Cormorant embedded version-label discrepancy and rendered visual QA. GitHub version control is established at youssef-011/noire on main. No application code, dependencies, technology stack, real payment processing, or public deployment has been selected or created.
 
 ## Demonstration scope
 

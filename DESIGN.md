@@ -1,6 +1,6 @@
 # NOIRÉ design direction
 
-**Status:** B01.3 pending. The approved font binaries and OFL notices are present locally but excluded from Git. Font integrity/provenance verification and rendered visual QA remain pending; final logo release and typography approval are not complete. See [B01.3 verification status](docs/brand/B01_3_VISUAL_QA.md).
+**Status:** B01.3 pending. Approved fonts and OFL notices are local and excluded from Git; all four files match pinned source bytes. Rendered visual QA remains pending. Cormorant embedded Version 4.001 differs from pinned v4.002 tag. See [B01.3 verification status](docs/brand/B01_3_VISUAL_QA.md).
 
 ## Direction
 
@@ -28,10 +28,10 @@ Selected logo contrast calculations are recorded in [the identity specification]
 
 ## Selected typography
 
-- **Display / wordmark:** Cormorant Garamond, v4.002, project-local variable font intended at weight 400.
+- **Display / wordmark:** Cormorant Garamond from the pinned v4.002 tag (embedded name-table Version 4.001), intended at weight 400; version-label discrepancy awaits resolution.
 - **Text and interface:** Manrope, v4.504, project-local variable font.
 - Both are verified at official sources as SIL Open Font License 1.1. Exact file paths, revisions, license files, and manual acquisition commands are in [the font notes](assets/brand/fonts/README.md).
-- **Actual status:** The local font binaries and license files are present but ignored by Git. Both notices identify SIL OFL 1.1. File integrity, metadata, byte-level provenance, browser execution of the loading guard, typeface rendering, É metrics, wordmark geometry, and font-specific spacing remain unverified; no outlined wordmarks have been created.
+- **Actual status:** The local fonts and license files are present but ignored by Git. Both notices identify SIL OFL 1.1, and all four files match pinned source bytes. Static metadata, axes, and É coverage were checked. Browser loading and rendered typography remain unverified; no outlined wordmarks were created.
 
 ## Initial design parameters
 

@@ -7,6 +7,8 @@
 - Present a concrete result for review at phase approval gates. Do not begin the next phase until the user approves it.
 - Keep changes small and task-related. Do not initialize application code, dependencies, a technology stack, a GitHub repository, or deployment unless a later request explicitly approves that work.
 - Report changed files, relevant verification, blockers, decisions needed, and spend concisely.
+- Treat NOIRÉ as a reusable commerce software platform demonstrated by a fictional fragrance brand. Prioritize storefront UX, product discovery, commerce workflows, administration, white-label customization, accessibility, security, performance, and maintainability.
+- Further Blender modeling, rendering, and packaging visualization are deferred optional enhancements. Preserve the existing Nocturne proof of concept and all earlier assets; its visuals were rejected by the owner and must not be presented as approved product imagery.
 
 ## Skills
 
@@ -28,7 +30,7 @@
 - NOIRÉ and the catalogue are fictional demonstration content. Disclose that fact where a visitor could mistake the demonstration for a real offer.
 - Do not invent final prices, formulations, stock quantities, manufacturing origins, ingredient percentages, health or safety statements, testimonials, certifications, or commercial claims.
 - Treat trademark and domain availability as unverified. Do not imply that either has been cleared.
-- Follow [DESIGN.md](DESIGN.md) and [BRAND_FOUNDATION.md](docs/brand/BRAND_FOUNDATION.md) as proposed direction, not final approval. Preserve the stated quiet, editorial, restrained visual intent; avoid generic AI styling, unnecessary animation, and inaccessible contrast or interaction.
+- Follow the approved B01 identity, B02 catalogue, [DESIGN.md](DESIGN.md), and [BRAND_FOUNDATION.md](docs/brand/BRAND_FOUNDATION.md). Preserve the stated quiet, editorial, restrained visual intent; avoid generic AI styling, unnecessary animation, and inaccessible contrast or interaction. Future AI-generated demo imagery needs consistency, provenance, usability, and fictional-disclosure review before use.
 - Prioritize semantic structure, keyboard access, visible focus, reduced motion, readable contrast, responsive behavior, and performance when implementation is later authorized.
 
 ## Git workflow
@@ -45,4 +47,4 @@
 
 ## Approval gates
 
-F00 establishes the project brief only. B01 must review the proposed brand foundation and visual decisions before they are treated as final. Product strategy, UX/UI, architecture, engineering, quality assurance, and commercial presentation remain separate planned phases; approval for one does not authorize the next.
+F00, B01 identity selection, and B02 product concepts are approved and closed. B03 remains open with packaging visualization and further 3D work deferred; the Nocturne master is a visually rejected proof of concept. Product Strategy is the next proposed phase task and needs owner approval. UX/UI, architecture, engineering, quality assurance, and commercial presentation remain separate gates; approval for one does not authorize the next.

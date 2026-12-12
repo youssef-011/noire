@@ -1,6 +1,6 @@
 # NOIRÉ — Nocturne Master 3D Study
 
-**Status:** Editable first product master and preview renders prepared for owner visual review. B03 remains open. This is a concept model; no production readiness or photorealistic approval is claimed.
+**Status:** Technically functional but visually rejected proof of concept. The owner rejected the B03.3 renders for glass, liquid, label, typography, cap, and lighting quality. B03.3.1 recovery and further 3D production are suspended. Preserve this master, scripts, and renders; do not use the images as approved storefront assets. B03 remains open.
 
 ## Source of truth
 
@@ -72,4 +72,4 @@ At this task's start, the Blender and production tree used about 1.38 GiB, inclu
 | C: | 8,338,423,808 bytes | 8,319,197,184 bytes |
 | D: | 43,716,673,536 bytes | 44,263,407,616 bytes |
 
-Viewport/OpenGL compatibility remains unverified. Windows 10 security support is unresolved. No additional fragrance, packaging production, GLB, application code, or B04 assets were created. B03.4 is not authorized until the owner reviews this master.
+Viewport/OpenGL compatibility remains unverified. Windows 10 security support is unresolved. No additional fragrance, packaging production, GLB, application code, or B04 assets were created. Further Blender work is deferred by the owner's strategic scope correction; this rejected master is retained as a proof of concept.

@@ -72,4 +72,4 @@ The layout is present. At B03.2 completion, only the disposable smoke PNG and te
 
 ## Next gate
 
-The B03.2 environment setup was accepted before B03.3. Nocturne master modeling and preliminary renders are now recorded in [NOCTURNE_MASTER_SPEC.md](NOCTURNE_MASTER_SPEC.md) and await owner visual approval. Product batch generation, production renders, GLB export, B03 closure and B04 remain unstarted.
+The B03.2 environment setup was accepted before B03.3. The [Nocturne master and renders](NOCTURNE_MASTER_SPEC.md) passed technical checks but failed owner visual review. B03.3.1 recovery and further Blender work are suspended; product batch generation, production renders, GLB export, B03 closure, and B04 remain unstarted.

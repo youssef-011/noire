@@ -1,6 +1,6 @@
 # NOIRÉ packaging concept system
 
-**Status:** B03 concept design prepared for owner visual approval. All package forms, measurements, material treatments, and assembly steps are fictional visual studies, not manufacturing specifications.
+**Status:** B03 concept design preserved; further packaging visualization is deferred by the owner's strategic scope correction. These concepts have not received final visual or production approval. All package forms, measurements, material treatments, and assembly steps are fictional visual studies, not manufacturing specifications.
 
 ## Approval and phase handoff
 
@@ -39,5 +39,5 @@ The Midnight Maison: European quiet luxury, intimate editorial restraint, tactil
 
 Proportions shown are composition aids only. No dimensions, dielines, tolerances, stock grades, weights, barrier properties, print setup, color-management data, manufacturing methods, vendors, sourcing, cost, shipping, or regulatory labeling are specified. Finishes such as texture, blind emboss, deboss, and bronze foil/ink are visual treatment concepts only. No claims about sustainability, recyclability, provenance, or performance are made. No physical prototype or print test was produced.
 
-B03 remains pending owner visual approval. No B04 work has started. Total spend: $0.
+B03 remains open with further packaging visualization deferred. No B04 work has started. Total spend: $0.
 

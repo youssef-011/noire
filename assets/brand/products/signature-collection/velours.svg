@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" role="img" aria-labelledby="title desc">
-  <title id="title">Velours — dimensional fictional bottle concept</title><desc id="desc">Dimensional 2.5D SVG concept for fictional fragrance Velours: beveled clear glass, visible edge thickness, muted violet concept liquid at an illustrative level, soft studio reflections, and a matte black cylindrical cap. No volume or physical accuracy is implied.</desc>
+  <title id="title">Velours — dimensional fictional bottle concept</title><desc id="desc">Dimensional 2.5D SVG concept for fictional fragrance Velours: beveled clear glass, visible edge thickness, muted violet concept liquid at an illustrative near-full level, soft studio reflections, and a matte black cylindrical cap. No volume or physical accuracy is implied.</desc>
   <style>
   @font-face { font-family: 'NOIRE Display'; src: url('../../fonts/CormorantGaramond%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 300 700; }
   @font-face { font-family: 'NOIRE Text'; src: url('../../fonts/Manrope%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 200 800; }
@@ -10,9 +10,9 @@
   .line { font: italic 400 10px 'NOIRE Display', Georgia, serif; }
 </style>
   <defs>
-    <linearGradient id="r-velours-glass" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".16" stop-color="#6C5D70" stop-opacity="0.08"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".86" stop-color="#6C5D70" stop-opacity="0.13"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="r-velours-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/><stop offset=".32" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".7" stop-color="#6C5D70" stop-opacity=".2"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".72"/></linearGradient>
-    <linearGradient id="r-velours-liquid" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#a37b99"/><stop offset=".12" stop-color="#8A6882"/><stop offset="1" stop-color="#4c3948"/></linearGradient>
+    <linearGradient id="r-velours-glass" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#E4E7E2" stop-opacity=".36"/><stop offset=".16" stop-color="#6C5D70" stop-opacity="0.08"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".86" stop-color="#6C5D70" stop-opacity="0.13"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".36"/></linearGradient>
+    <linearGradient id="r-velours-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E7E2" stop-opacity=".52"/><stop offset=".32" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".7" stop-color="#6C5D70" stop-opacity=".18"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="r-velours-liquid" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#8f7e8f"/><stop offset=".12" stop-color="#796B79"/><stop offset="1" stop-color="#433b43"/></linearGradient>
     <linearGradient id="r-velours-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080909"/><stop offset=".18" stop-color="#30312F"/><stop offset=".42" stop-color="#161715"/><stop offset=".78" stop-color="#252624"/><stop offset="1" stop-color="#090A09"/></linearGradient>
     <linearGradient id="r-velours-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset=".56" stop-color="#EDE7DB"/><stop offset="1" stop-color="#E2DACA"/></linearGradient>
     <filter id="r-velours-contact" x="-35%" y="-150%" width="170%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -28,22 +28,23 @@
     <path d="M163 72v54M170 69v58" stroke="#85847F" stroke-opacity=".18" stroke-width="1.3"/>
   </g>
   <g id="cap-collar"><path d="M151 139h98v19h-98z" fill="#181917"/><path d="M153 141h94" stroke="#66655F" stroke-opacity=".4"/><path d="M155 155h90" stroke="#070808" stroke-width="2"/></g>
-  <path d="M93 162 109 151h182l16 11 19 18v304l-17 20H91l-17-20V180z" fill="url(#r-velours-glass)" stroke="url(#r-velours-edge)" stroke-width="8"/>
-  <path d="M100 165H300L316 181V478L303 493H97L84 478V181Z" fill="#FFFFFF" fill-opacity=".13" stroke="#F7F5EF" stroke-opacity=".64" stroke-width="1.8"/>
+  <path d="M93 162 109 151h182l16 11 19 18v304l-17 20H91l-17-20V180z" fill="url(#r-velours-glass)" stroke="url(#r-velours-edge)" stroke-width="6"/>
+  <path d="M100 165H300L316 181V478L303 493H97L84 478V181Z" fill="#FFFFFF" fill-opacity=".08" stroke="#E8E5DD" stroke-opacity=".34" stroke-width="1.4"/>
   <g clip-path="url(#r-velours-inside)">
-    <rect x="80" y="158" width="240" height="340" fill="#6C5D70" opacity="0.0304"/>
-    <path d="M80 409 Q200 416 320 409V500H80Z" fill="url(#r-velours-liquid)" opacity=".91"/>
-    <path d="M86 410 Q200 418 314 410" fill="none" stroke="#FFF5D9" stroke-opacity=".62" stroke-width="2"/>
-    <path d="M88 186v274" stroke="#FFFFFF" stroke-opacity=".67" stroke-width="5"/>
-    <path d="M100 176v285" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.5"/>
-    <path d="M308 178v284" stroke="#FFFFFF" stroke-opacity=".46" stroke-width="2.5"/>
+    <rect x="80" y="158" width="240" height="340" fill="#6C5D70" opacity="0.024"/>
+    <path d="M80 217 Q200 224 320 217V500H80Z" fill="url(#r-velours-liquid)" opacity=".82"/>
+    <path d="M86 218 Q200 226 314 218" fill="none" stroke="#F4EBDD" stroke-opacity=".36" stroke-width="1.5"/>
+    <path d="M88 186v274" stroke="#E8EAE5" stroke-opacity=".38" stroke-width="3.5"/>
+    <path d="M100 176v285" stroke="#E8EAE5" stroke-opacity=".16" stroke-width="1.2"/>
+    <path d="M308 178v284" stroke="#E8EAE5" stroke-opacity=".28" stroke-width="1.8"/>
     <path d="M299 173v294" stroke="#6C5D70" stroke-opacity=".3" stroke-width="2"/>
     <path d="M128 169v60" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1"/>
   </g>
-  <path d="M76 181 94 163v314l-18 4z" fill="url(#r-velours-edge)" opacity=".58"/>
-  <path d="m306 163 18 18v300l-18-4z" fill="url(#r-velours-edge)" opacity=".5"/>
-  <path d="M92 162h216" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2"/>
-  <path d="M91 501h218" stroke="#E7E1D6" stroke-opacity=".72" stroke-width="3"/>
+  <path d="M76 181 94 163v314l-18 4z" fill="url(#r-velours-edge)" opacity=".4"/>
+  <path d="m306 163 18 18v300l-18-4z" fill="url(#r-velours-edge)" opacity=".36"/>
+  <path d="M92 162h216" stroke="#E4E7E2" stroke-opacity=".32" stroke-width="1.5"/>
+  <path d="M91 501h218" stroke="#C9CBC4" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M92 487 98 495H302L308 487V499L302 504H98L92 499Z" fill="#6C5D70" opacity=".24"/><path d="M98 495h204" stroke="#D6D5CE" stroke-opacity=".38" stroke-width="1.2"/>
   <g filter="url(#r-velours-labelShadow)">
   <g id="ivory-label-velours">
     <rect x="97" y="264" width="206" height="140" rx="1" fill="url(#r-velours-paper)" stroke="#C8C0B2" stroke-width="1.3"/>

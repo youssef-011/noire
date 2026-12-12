@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
 <title id="title">NOIRÉ shared material and label detail studies</title><desc id="desc">Enlarged vector concept studies of clear and smoked beveled glass, colored liquid and level, a matte black cylindrical cap, and the simplified ivory label. Concept illustrations only.</desc>
 <style>
   @font-face { font-family: 'NOIRE Display'; src: url('../../fonts/CormorantGaramond%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 300 700; }
@@ -8,39 +8,39 @@
   .house { font: 500 8px 'NOIRE Text', Arial, sans-serif; letter-spacing: 2.45px; }
   .name { font: 400 22px 'NOIRE Display', Georgia, serif; letter-spacing: 1.15px; }
   .line { font: italic 400 10px 'NOIRE Display', Georgia, serif; }
- .head{font:400 46px 'NOIRE Display',Georgia,serif}.label{font:500 13px 'NOIRE Text',Arial,sans-serif;letter-spacing:2px}.note{font:400 14px 'NOIRE Text',Arial,sans-serif}.brand{font-size:31px;letter-spacing:5px}.house{font-size:10px;letter-spacing:3px}.name{font-size:30px}.line{font-size:14px}</style>
+ .head{font:400 46px 'NOIRE Display',Georgia,serif}.label{font:500 16px 'NOIRE Text',Arial,sans-serif;letter-spacing:2px}.note{font:400 18px 'NOIRE Text',Arial,sans-serif}.brand{font-size:31px;letter-spacing:5px}.house{font-size:10px;letter-spacing:3px}.name{font-size:30px}.line{font-size:14px}</style>
 <defs>
- <linearGradient id="sheet-glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".24" stop-color="#C7D0CB" stop-opacity=".22"/><stop offset=".78" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".82"/></linearGradient>
+ <linearGradient id="sheet-glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E4E7E2" stop-opacity=".58"/><stop offset=".24" stop-color="#C7D0CB" stop-opacity=".22"/><stop offset=".78" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".52"/></linearGradient>
  <linearGradient id="sheet-smoke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#261E19" stop-opacity=".06"/><stop offset="1" stop-color="#261E19" stop-opacity=".26"/></linearGradient>
- <linearGradient id="sheet-liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b4c33"/><stop offset="1" stop-color="#362116"/></linearGradient>
+ <linearGradient id="sheet-liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#84644e"/><stop offset="1" stop-color="#3a2c22"/></linearGradient>
  <linearGradient id="sheet-cap" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#090A09"/><stop offset=".25" stop-color="#3B3C39"/><stop offset=".65" stop-color="#151614"/><stop offset="1" stop-color="#070808"/></linearGradient>
  <linearGradient id="sheet-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4EFE5"/><stop offset="1" stop-color="#E2DACA"/></linearGradient>
  <filter id="sheet-blur"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<rect width="1440" height="850" fill="#EDE7DB"/>
-<text x="76" y="82" class="label" fill="#5D5A53">B02.1 · MATERIAL STUDIES · FICTIONAL SVG CONCEPTS</text><text x="74" y="145" class="head" fill="#10191C">Light held by glass</text>
-<g fill="none" stroke="#BFB7AA" stroke-width="1"><path d="M72 178h1296M72 518h1296M720 195v598"/></g>
+<rect width="1440" height="940" fill="#EDE7DB"/>
+<text x="76" y="82" class="label" fill="#5D5A53">B02.2 · MATERIAL STUDIES · FICTIONAL SVG CONCEPTS</text><text x="74" y="145" class="head" fill="#10191C">Light held by glass</text>
+<g fill="none" stroke="#BFB7AA" stroke-width="1"><path d="M72 178h1296M72 584h1296M720 195v660"/></g>
 <g transform="translate(90 210)">
  <text x="0" y="0" class="label" fill="#5D5A53">01 · THICK EDGE &amp; BEVEL</text>
  <path d="M36 47h212l20 20v191l-20 22H36l-20-22V67z" fill="url(#sheet-glass)" stroke="#AEB5B0" stroke-width="10"/>
- <path d="M49 58h187l18 17v174l-16 18H49l-17-18V75z" fill="url(#sheet-smoke)" stroke="#FFFFFF" stroke-opacity=".84" stroke-width="2"/>
- <path d="M40 68v176M48 64v180M250 70v169" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="4"/>
+ <path d="M49 58h187l18 17v174l-16 18H49l-17-18V75z" fill="url(#sheet-smoke)" stroke="#E8EAE5" stroke-opacity=".42" stroke-width="1.5"/>
+ <path d="M40 68v176M48 64v180M250 70v169" stroke="#E8EAE5" stroke-opacity=".4" stroke-width="3"/>
  <text x="20" y="318" class="note" fill="#24231F">Nested edge lines imply weight,</text><text x="20" y="340" class="note" fill="#24231F">not a measured glass specification.</text>
 </g>
 <g transform="translate(766 210)">
  <text x="0" y="0" class="label" fill="#5D5A53">02 · LIQUID LEVEL &amp; TONE</text>
- <path d="M20 86q110-18 220 0v170H20z" fill="url(#sheet-liquid)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="5"/>
- <path d="M22 86q108-17 216 0" fill="none" stroke="#FFF4DD" stroke-width="4" stroke-opacity=".72"/>
+ <path d="M20 86q110-18 220 0v170H20z" fill="url(#sheet-liquid)" stroke="#E8EAE5" stroke-opacity=".4" stroke-width="4"/>
+ <path d="M22 86q108-17 216 0" fill="none" stroke="#F1E6D8" stroke-width="2.5" stroke-opacity=".42"/>
  <path d="M22 87h216v170H22z" fill="url(#sheet-glass)" opacity=".52"/>
  <text x="20" y="318" class="note" fill="#24231F">Color and relative level are</text><text x="20" y="340" class="note" fill="#24231F">visual cues only; no volume implied.</text>
 </g>
-<g transform="translate(90 556)">
+<g transform="translate(90 620)">
  <text x="0" y="0" class="label" fill="#5D5A53">03 · MATTE CYLINDRICAL CAP</text>
  <ellipse cx="150" cy="64" rx="112" ry="25" fill="#10191C" opacity=".18" filter="url(#sheet-blur)"/>
  <path d="M40 76v112q0 23 110 23t110-23V76z" fill="url(#sheet-cap)"/><ellipse cx="150" cy="76" rx="110" ry="24" fill="#2C2D2B" stroke="#555650" stroke-width="2"/><path d="M73 85v93M83 84v99" stroke="#C5C4BE" stroke-opacity=".17" stroke-width="3"/>
  <text x="20" y="252" class="note" fill="#24231F">Low-contrast tonal faces keep</text><text x="20" y="274" class="note" fill="#24231F">the cap matte rather than metallic.</text>
 </g>
-<g transform="translate(766 556)">
+<g transform="translate(766 620)">
  <text x="0" y="0" class="label" fill="#5D5A53">04 · IVORY LABEL &amp; INK</text>
  <rect x="18" y="39" width="446" height="168" fill="url(#sheet-paper)" stroke="#C8C0B2"/>
  <rect x="18" y="39" width="5" height="168" fill="#4B5143"/>

@@ -39,7 +39,7 @@
       "glass": "Nested edge paths, subtle bevels, and clear or smoked concept tint",
       "cap": "Matte black cylinder with low-contrast tonal shading",
       "shadow": "Soft, low-opacity contact shadow",
-      "liquidLevel": "Illustrative relative level only; not a fill, volume, or product specification"
+      "liquidLevel": "Illustrative near-full fill depiction only; no measured volume, capacity, formulation, or product specification."
     }
   },
   "collections": [
@@ -78,8 +78,8 @@
       },
       "liquid": {
         "tone": "tobacco amber",
-        "hex": "#81502B",
-        "level": 0.3
+        "hex": "#8A6846",
+        "level": 0.92
       }
     },
     "obsidian": {
@@ -97,8 +97,8 @@
       },
       "liquid": {
         "tone": "deep graphite",
-        "hex": "#45392D",
-        "level": 0.27
+        "hex": "#514A40",
+        "level": 0.92
       }
     },
     "rouge-minuit": {
@@ -116,8 +116,8 @@
       },
       "liquid": {
         "tone": "muted garnet",
-        "hex": "#87364A",
-        "level": 0.32
+        "hex": "#76515B",
+        "level": 0.92
       }
     },
     "cafe-noir": {
@@ -135,8 +135,8 @@
       },
       "liquid": {
         "tone": "roasted umber",
-        "hex": "#68402B",
-        "level": 0.35
+        "hex": "#705542",
+        "level": 0.92
       }
     },
     "santal-prive": {
@@ -154,8 +154,8 @@
       },
       "liquid": {
         "tone": "warm straw",
-        "hex": "#AD8B52",
-        "level": 0.29
+        "hex": "#A89368",
+        "level": 0.92
       }
     },
     "ambre-eternel": {
@@ -173,8 +173,8 @@
       },
       "liquid": {
         "tone": "soft amber",
-        "hex": "#C48A39",
-        "level": 0.34
+        "hex": "#A8834E",
+        "level": 0.92
       }
     },
     "cuir-noble": {
@@ -192,8 +192,8 @@
       },
       "liquid": {
         "tone": "smoked taupe",
-        "hex": "#725447",
-        "level": 0.29
+        "hex": "#78685D",
+        "level": 0.92
       }
     },
     "encens": {
@@ -211,8 +211,8 @@
       },
       "liquid": {
         "tone": "resin brown",
-        "hex": "#52372D",
-        "level": 0.27
+        "hex": "#65514B",
+        "level": 0.92
       }
     },
     "laube": {
@@ -230,8 +230,8 @@
       },
       "liquid": {
         "tone": "pale ochre",
-        "hex": "#D0AC5F",
-        "level": 0.26
+        "hex": "#BEA36A",
+        "level": 0.92
       }
     },
     "bois-secret": {
@@ -249,8 +249,8 @@
       },
       "liquid": {
         "tone": "moss green",
-        "hex": "#66724A",
-        "level": 0.3
+        "hex": "#69715A",
+        "level": 0.92
       }
     },
     "velours": {
@@ -268,8 +268,8 @@
       },
       "liquid": {
         "tone": "muted violet",
-        "hex": "#8A6882",
-        "level": 0.28
+        "hex": "#796B79",
+        "level": 0.92
       }
     },
     "riviera": {
@@ -287,8 +287,8 @@
       },
       "liquid": {
         "tone": "mineral blue",
-        "hex": "#5F8D9A",
-        "level": 0.26
+        "hex": "#6E8588",
+        "level": 0.92
       }
     }
   },

@@ -18,7 +18,7 @@ for (const p of data.products) {
   const t = data.treatments[p.treatmentId];
   if (!collectionIds.has(p.collectionId) || !t) fail(`${p.id}: invalid collection or treatment reference.`);
   if (!/^#[0-9a-f]{6}$/i.test(t.hex) || !/^#[0-9a-f]{6}$/i.test(t.glass.tintHex) || !/^#[0-9a-f]{6}$/i.test(t.liquid.hex)) fail(`${p.id}: invalid color token.`);
-  if (!['clear', 'smoked'].includes(t.glass.mode) || t.glass.tintOpacity < 0 || t.glass.tintOpacity > .3 || t.liquid.level < .2 || t.liquid.level > .4) fail(`${p.id}: invalid concept rendering values.`);
+  if (!['clear', 'smoked'].includes(t.glass.mode) || t.glass.tintOpacity < 0 || t.glass.tintOpacity > .3 || t.liquid.level < .8 || t.liquid.level > .95) fail(`${p.id}: invalid concept rendering values.`);
   const noteIds = p.signatureNotes.map((n) => n.id);
   if (noteIds.length !== 3 || !unique(noteIds)) fail(`${p.id}: expected three distinct notes.`);
   const refs = [...p.scentPyramid.top, ...p.scentPyramid.heart, ...p.scentPyramid.base];
@@ -50,14 +50,14 @@ const bottleSvg = (p, viewBox = '0 0 400 620', detail = false) => {
   const t = data.treatments[p.treatmentId], prefix = `r-${p.slug}`;
   const liquidTop = Math.round(493 - t.liquid.level * 300);
   const title = detail ? `${p.name} — enlarged ivory label detail` : `${p.name} — dimensional fictional bottle concept`;
-  const desc = detail ? `Enlarged label and glass-edge detail for the fictional ${p.name} bottle concept. The label remains editable text.` : `Dimensional 2.5D SVG concept for fictional fragrance ${p.name}: beveled ${t.glass.mode} glass, visible edge thickness, ${t.liquid.tone} concept liquid at an illustrative level, soft studio reflections, and a matte black cylindrical cap. No volume or physical accuracy is implied.`;
+  const desc = detail ? `Enlarged label and glass-edge detail for the fictional ${p.name} bottle concept. The label remains editable text.` : `Dimensional 2.5D SVG concept for fictional fragrance ${p.name}: beveled ${t.glass.mode} glass, visible edge thickness, ${t.liquid.tone} concept liquid at an illustrative near-full level, soft studio reflections, and a matte black cylindrical cap. No volume or physical accuracy is implied.`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-labelledby="title desc">
   <title id="title">${esc(title)}</title><desc id="desc">${esc(desc)}</desc>
   <style>${fontCss(detail ? '../../../fonts/' : '../../fonts/')}</style>
   <defs>
-    <linearGradient id="${prefix}-glass" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".16" stop-color="${t.glass.tintHex}" stop-opacity="${t.glass.tintOpacity}"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".86" stop-color="${t.glass.tintHex}" stop-opacity="${Math.min(.3, t.glass.tintOpacity + .05)}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="${prefix}-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/><stop offset=".32" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".7" stop-color="${t.glass.tintHex}" stop-opacity=".2"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="${prefix}-glass" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#E4E7E2" stop-opacity=".36"/><stop offset=".16" stop-color="${t.glass.tintHex}" stop-opacity="${t.glass.tintOpacity}"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".86" stop-color="${t.glass.tintHex}" stop-opacity="${Math.min(.3, t.glass.tintOpacity + .05)}"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".36"/></linearGradient>
+    <linearGradient id="${prefix}-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E7E2" stop-opacity=".52"/><stop offset=".32" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".7" stop-color="${t.glass.tintHex}" stop-opacity=".18"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".45"/></linearGradient>
     <linearGradient id="${prefix}-liquid" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="${shade(t.liquid.hex, 1.18)}"/><stop offset=".12" stop-color="${t.liquid.hex}"/><stop offset="1" stop-color="${shade(t.liquid.hex, .55)}"/></linearGradient>
     <linearGradient id="${prefix}-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#080909"/><stop offset=".18" stop-color="#30312F"/><stop offset=".42" stop-color="#161715"/><stop offset=".78" stop-color="#252624"/><stop offset="1" stop-color="#090A09"/></linearGradient>
     <linearGradient id="${prefix}-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset=".56" stop-color="#EDE7DB"/><stop offset="1" stop-color="#E2DACA"/></linearGradient>
@@ -74,22 +74,23 @@ const bottleSvg = (p, viewBox = '0 0 400 620', detail = false) => {
     <path d="M163 72v54M170 69v58" stroke="#85847F" stroke-opacity=".18" stroke-width="1.3"/>
   </g>
   <g id="cap-collar"><path d="M151 139h98v19h-98z" fill="#181917"/><path d="M153 141h94" stroke="#66655F" stroke-opacity=".4"/><path d="M155 155h90" stroke="#070808" stroke-width="2"/></g>
-  <path d="M93 162 109 151h182l16 11 19 18v304l-17 20H91l-17-20V180z" fill="url(#${prefix}-glass)" stroke="url(#${prefix}-edge)" stroke-width="8"/>
-  <path d="M100 165H300L316 181V478L303 493H97L84 478V181Z" fill="#FFFFFF" fill-opacity=".13" stroke="#F7F5EF" stroke-opacity=".64" stroke-width="1.8"/>
+  <path d="M93 162 109 151h182l16 11 19 18v304l-17 20H91l-17-20V180z" fill="url(#${prefix}-glass)" stroke="url(#${prefix}-edge)" stroke-width="6"/>
+  <path d="M100 165H300L316 181V478L303 493H97L84 478V181Z" fill="#FFFFFF" fill-opacity=".08" stroke="#E8E5DD" stroke-opacity=".34" stroke-width="1.4"/>
   <g clip-path="url(#${prefix}-inside)">
-    <rect x="80" y="158" width="240" height="340" fill="${t.glass.tintHex}" opacity="${t.glass.tintOpacity * .38}"/>
-    <path d="M80 ${liquidTop} Q200 ${liquidTop + 7} 320 ${liquidTop}V500H80Z" fill="url(#${prefix}-liquid)" opacity=".91"/>
-    <path d="M86 ${liquidTop + 1} Q200 ${liquidTop + 9} 314 ${liquidTop + 1}" fill="none" stroke="#FFF5D9" stroke-opacity=".62" stroke-width="2"/>
-    <path d="M88 186v274" stroke="#FFFFFF" stroke-opacity=".67" stroke-width="5"/>
-    <path d="M100 176v285" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.5"/>
-    <path d="M308 178v284" stroke="#FFFFFF" stroke-opacity=".46" stroke-width="2.5"/>
+    <rect x="80" y="158" width="240" height="340" fill="${t.glass.tintHex}" opacity="${t.glass.tintOpacity * .30}"/>
+    <path d="M80 ${liquidTop} Q200 ${liquidTop + 7} 320 ${liquidTop}V500H80Z" fill="url(#${prefix}-liquid)" opacity=".82"/>
+    <path d="M86 ${liquidTop + 1} Q200 ${liquidTop + 9} 314 ${liquidTop + 1}" fill="none" stroke="#F4EBDD" stroke-opacity=".36" stroke-width="1.5"/>
+    <path d="M88 186v274" stroke="#E8EAE5" stroke-opacity=".38" stroke-width="3.5"/>
+    <path d="M100 176v285" stroke="#E8EAE5" stroke-opacity=".16" stroke-width="1.2"/>
+    <path d="M308 178v284" stroke="#E8EAE5" stroke-opacity=".28" stroke-width="1.8"/>
     <path d="M299 173v294" stroke="${t.glass.tintHex}" stroke-opacity=".3" stroke-width="2"/>
     <path d="M128 169v60" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1"/>
   </g>
-  <path d="M76 181 94 163v314l-18 4z" fill="url(#${prefix}-edge)" opacity=".58"/>
-  <path d="m306 163 18 18v300l-18-4z" fill="url(#${prefix}-edge)" opacity=".5"/>
-  <path d="M92 162h216" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2"/>
-  <path d="M91 501h218" stroke="#E7E1D6" stroke-opacity=".72" stroke-width="3"/>
+  <path d="M76 181 94 163v314l-18 4z" fill="url(#${prefix}-edge)" opacity=".4"/>
+  <path d="m306 163 18 18v300l-18-4z" fill="url(#${prefix}-edge)" opacity=".36"/>
+  <path d="M92 162h216" stroke="#E4E7E2" stroke-opacity=".32" stroke-width="1.5"/>
+  <path d="M91 501h218" stroke="#C9CBC4" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M92 487 98 495H302L308 487V499L302 504H98L92 499Z" fill="${t.glass.tintHex}" opacity=".24"/><path d="M98 495h204" stroke="#D6D5CE" stroke-opacity=".38" stroke-width="1.2"/>
   <g filter="url(#${prefix}-labelShadow)">${labelMarkup(p, t, prefix)}</g>
 </svg>
 `;
@@ -97,41 +98,41 @@ const bottleSvg = (p, viewBox = '0 0 400 620', detail = false) => {
 const materialSvg = () => {
   const nocturne = data.treatments.nocturne, santal = data.treatments['santal-prive'], cafe = data.treatments['cafe-noir'];
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
 <title id="title">NOIRÉ shared material and label detail studies</title><desc id="desc">Enlarged vector concept studies of clear and smoked beveled glass, colored liquid and level, a matte black cylindrical cap, and the simplified ivory label. Concept illustrations only.</desc>
-<style>${fontCss('../../fonts/')} .head{font:400 46px 'NOIRE Display',Georgia,serif}.label{font:500 13px 'NOIRE Text',Arial,sans-serif;letter-spacing:2px}.note{font:400 14px 'NOIRE Text',Arial,sans-serif}.brand{font-size:31px;letter-spacing:5px}.house{font-size:10px;letter-spacing:3px}.name{font-size:30px}.line{font-size:14px}</style>
+<style>${fontCss('../../fonts/')} .head{font:400 46px 'NOIRE Display',Georgia,serif}.label{font:500 16px 'NOIRE Text',Arial,sans-serif;letter-spacing:2px}.note{font:400 18px 'NOIRE Text',Arial,sans-serif}.brand{font-size:31px;letter-spacing:5px}.house{font-size:10px;letter-spacing:3px}.name{font-size:30px}.line{font-size:14px}</style>
 <defs>
- <linearGradient id="sheet-glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".24" stop-color="#C7D0CB" stop-opacity=".22"/><stop offset=".78" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".82"/></linearGradient>
+ <linearGradient id="sheet-glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#E4E7E2" stop-opacity=".58"/><stop offset=".24" stop-color="#C7D0CB" stop-opacity=".22"/><stop offset=".78" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#E4E7E2" stop-opacity=".52"/></linearGradient>
  <linearGradient id="sheet-smoke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${nocturne.glass.tintHex}" stop-opacity=".06"/><stop offset="1" stop-color="${nocturne.glass.tintHex}" stop-opacity=".26"/></linearGradient>
  <linearGradient id="sheet-liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${shade(cafe.liquid.hex,1.18)}"/><stop offset="1" stop-color="${shade(cafe.liquid.hex,.52)}"/></linearGradient>
  <linearGradient id="sheet-cap" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#090A09"/><stop offset=".25" stop-color="#3B3C39"/><stop offset=".65" stop-color="#151614"/><stop offset="1" stop-color="#070808"/></linearGradient>
  <linearGradient id="sheet-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4EFE5"/><stop offset="1" stop-color="#E2DACA"/></linearGradient>
  <filter id="sheet-blur"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<rect width="1440" height="850" fill="#EDE7DB"/>
-<text x="76" y="82" class="label" fill="#5D5A53">B02.1 · MATERIAL STUDIES · FICTIONAL SVG CONCEPTS</text><text x="74" y="145" class="head" fill="#10191C">Light held by glass</text>
-<g fill="none" stroke="#BFB7AA" stroke-width="1"><path d="M72 178h1296M72 518h1296M720 195v598"/></g>
+<rect width="1440" height="940" fill="#EDE7DB"/>
+<text x="76" y="82" class="label" fill="#5D5A53">B02.2 · MATERIAL STUDIES · FICTIONAL SVG CONCEPTS</text><text x="74" y="145" class="head" fill="#10191C">Light held by glass</text>
+<g fill="none" stroke="#BFB7AA" stroke-width="1"><path d="M72 178h1296M72 584h1296M720 195v660"/></g>
 <g transform="translate(90 210)">
  <text x="0" y="0" class="label" fill="#5D5A53">01 · THICK EDGE &amp; BEVEL</text>
  <path d="M36 47h212l20 20v191l-20 22H36l-20-22V67z" fill="url(#sheet-glass)" stroke="#AEB5B0" stroke-width="10"/>
- <path d="M49 58h187l18 17v174l-16 18H49l-17-18V75z" fill="url(#sheet-smoke)" stroke="#FFFFFF" stroke-opacity=".84" stroke-width="2"/>
- <path d="M40 68v176M48 64v180M250 70v169" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="4"/>
+ <path d="M49 58h187l18 17v174l-16 18H49l-17-18V75z" fill="url(#sheet-smoke)" stroke="#E8EAE5" stroke-opacity=".42" stroke-width="1.5"/>
+ <path d="M40 68v176M48 64v180M250 70v169" stroke="#E8EAE5" stroke-opacity=".4" stroke-width="3"/>
  <text x="20" y="318" class="note" fill="#24231F">Nested edge lines imply weight,</text><text x="20" y="340" class="note" fill="#24231F">not a measured glass specification.</text>
 </g>
 <g transform="translate(766 210)">
  <text x="0" y="0" class="label" fill="#5D5A53">02 · LIQUID LEVEL &amp; TONE</text>
- <path d="M20 86q110-18 220 0v170H20z" fill="url(#sheet-liquid)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="5"/>
- <path d="M22 86q108-17 216 0" fill="none" stroke="#FFF4DD" stroke-width="4" stroke-opacity=".72"/>
+ <path d="M20 86q110-18 220 0v170H20z" fill="url(#sheet-liquid)" stroke="#E8EAE5" stroke-opacity=".4" stroke-width="4"/>
+ <path d="M22 86q108-17 216 0" fill="none" stroke="#F1E6D8" stroke-width="2.5" stroke-opacity=".42"/>
  <path d="M22 87h216v170H22z" fill="url(#sheet-glass)" opacity=".52"/>
  <text x="20" y="318" class="note" fill="#24231F">Color and relative level are</text><text x="20" y="340" class="note" fill="#24231F">visual cues only; no volume implied.</text>
 </g>
-<g transform="translate(90 556)">
+<g transform="translate(90 620)">
  <text x="0" y="0" class="label" fill="#5D5A53">03 · MATTE CYLINDRICAL CAP</text>
  <ellipse cx="150" cy="64" rx="112" ry="25" fill="#10191C" opacity=".18" filter="url(#sheet-blur)"/>
  <path d="M40 76v112q0 23 110 23t110-23V76z" fill="url(#sheet-cap)"/><ellipse cx="150" cy="76" rx="110" ry="24" fill="#2C2D2B" stroke="#555650" stroke-width="2"/><path d="M73 85v93M83 84v99" stroke="#C5C4BE" stroke-opacity=".17" stroke-width="3"/>
  <text x="20" y="252" class="note" fill="#24231F">Low-contrast tonal faces keep</text><text x="20" y="274" class="note" fill="#24231F">the cap matte rather than metallic.</text>
 </g>
-<g transform="translate(766 556)">
+<g transform="translate(766 620)">
  <text x="0" y="0" class="label" fill="#5D5A53">04 · IVORY LABEL &amp; INK</text>
  <rect x="18" y="39" width="446" height="168" fill="url(#sheet-paper)" stroke="#C8C0B2"/>
  <rect x="18" y="39" width="5" height="168" fill="${santal.hex}"/>

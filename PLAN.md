@@ -4,13 +4,13 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **G00 / G00.1 — Version control:** Repository youssef-011/noire on main; G00 baseline and subsequent approved progress are pushed and remote-verified. See [setup record](docs/research/G00_GIT_SETUP.md).
 
-**Current gate — B02.1:** Dimensional bottle concept refinements are prepared and await owner visual approval. B01 identity selection remains closed; its outstanding production QA stays open. Photorealistic rendering, optional interactive Three.js exploration, B03 packaging, and B04 photography remain future phases.
+**Current gate — B02.2:** Final bottle concept corrections are prepared and await owner visual approval. B01 identity selection remains closed; its outstanding production QA stays open. Photorealistic rendering, optional interactive Three.js exploration, B03 packaging, and B04 photography remain future phases.
 
 | Phase | Purpose | Status |
 |---|---|---|
 | **S — Skills Setup** | Establish the available, safe design guidance. | **S00 accepted; S00.1 complete.** Global skills remain advisory. Brand Identity was reviewed and copied from the approved local commit; its scripts and network-dependent behavior remain disabled. See [audit](docs/research/SKILLS_SETUP.md). |
 | **F — Foundation** | Record project scope, working rules, creative brief, and brand premise. | **F00 accepted and closed.** |
-| **B — Branding** | Resolve the identity system and its customer-facing expression. | **B01 identity selection approved and closed. B02.1 bottle visual refinement prepared; awaiting owner visual approval.** Twelve fictional products, a shared 2.5D SVG concept system, JSON source of truth, detail studies, and local HTML review are prepared. B01 production checks remain open. |
+| **B — Branding** | Resolve the identity system and its customer-facing expression. | **B01 identity selection approved and closed. B02.2 final bottle concept corrections prepared; awaiting owner visual approval.** Twelve fictional products, a shared 2.5D SVG concept system, JSON source of truth, detail studies, and local HTML review are prepared. B01 production checks remain open. |
 | **P — Product Strategy** | Define audience, offer structure, and commerce needs without unsupported claims. | Planned. |
 | **D — UX/UI Design** | Shape accessible, responsive customer journeys and interface direction. | Planned; carry forward mobile typography, responsive logo behavior, and contrast checks. |
 | **A — Architecture** | Select an appropriate technical architecture after product and design needs are reviewed. | Planned; no stack selected. |

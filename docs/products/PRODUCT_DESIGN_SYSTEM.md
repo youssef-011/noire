@@ -1,6 +1,6 @@
 # NOIRÉ — Signature Collection product design system
 
-**Status:** B02.1 dimensional SVG refinement prepared for owner visual review. The product definitions and bottle studies are fictional concepts, not production product specifications.
+**Status:** B02.2 final concept corrections prepared for owner visual review. The product definitions and bottle studies are fictional concepts, not production product specifications.
 
 ## Source of truth
 
@@ -22,11 +22,11 @@ Families, personalities, moods, occasions, taglines, and descriptions are editor
 - Thick rectangular glass, a broad label face, restrained chamfering, a short collar, and a matte black cylindrical cap.
 - Premium ivory label with midnight ink, generous margins, Cormorant Garamond for NOIRÉ and fragrance names, and Manrope for the house descriptor, family, and note line.
 - One narrow product accent rule and a low-opacity lower-glass tint provide individual color treatment. They do not replace or expand the approved six-color NOIRÉ identity palette.
-- B02.1 rendering uses nested edge paths, restrained bevels, soft directional highlights, illustrative liquid tones and levels, and a soft contact shadow to suggest depth. SVG gradients and effects are restrained visual cues; the result is editable 2.5D artwork, not a physically accurate 3D model or final photography.
+- B02.2 retains nested edge paths and restrained bevels while softening bright outlines, muting liquid tones, raising the illustrative fill to approximately 85–90% of the drawn cavity, and strengthening the visible glass base. The SVG fill is a visual cue only; it does not state volume or capacity. SVG gradients and effects are restrained visual cues; the result is editable 2.5D artwork, not a physically accurate 3D model or final photography.
 - The catalogue stores each product's clear/smoked glass treatment, tint, liquid tone, and illustrative level. Levels and colors do not imply a measured volume or formulation.
 - The review presents a complete twelve-bottle lineup on light and dark studio grounds, individual bottle studies, enlarged label crops, and a shared material sheet.
 
-The logo, monogram, typography, established palette, and tagline remain unchanged. The bottle drawings are original editable SVG concepts. Photorealistic rendering and an optional interactive Three.js product experience may be considered in a later approved phase; neither is part of B02.1 and no dependency is added. B03 packaging and B04 campaign photography remain separate phases.
+The logo, monogram, typography, established palette, and tagline remain unchanged. The bottle drawings are original editable SVG concepts. Photorealistic rendering and an optional interactive Three.js product experience may be considered in a later approved phase; neither is part of B02.2 and no dependency is added. B03 packaging and B04 campaign photography remain separate phases.
 
 ## Content and commercial boundaries
 
@@ -34,6 +34,6 @@ Every product and scent concept is fictional. The catalogue intentionally contai
 
 ## Review and release gates
 
-B02.1 remains pending owner visual approval. The HTML includes responsive breakpoints and local font loading checks. Asset and reference validation is performed locally; the browser appearance has not been independently inspected for this refinement.
+B02.2 remains pending final owner visual approval. The HTML includes responsive breakpoints and local font loading checks. Asset and reference validation is performed locally; the browser appearance has not been independently inspected for this refinement.
 
 Outstanding B01 production checks remain open: mobile identity rendering, native favicon legibility, physical-size/print review, and outlined SVG exports. Preserve the editable logo masters. Address those checks in the phases listed in [PLAN.md](../../PLAN.md); do not mark the identity or collection production-ready from these concept studies.

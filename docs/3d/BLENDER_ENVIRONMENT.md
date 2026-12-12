@@ -13,7 +13,7 @@ Status: setup and technical smoke test complete; B03 remains open. No product or
 - Official SHA-256 manifest: `https://download.blender.org/release/Blender4.5/blender-4.5.17.sha256`.
 - Verified archive SHA-256: `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d`.
 - Extracted application footprint: 931,447,430 bytes. Portable configuration is confirmed at `...\portable\config`; portable scripts at `...\portable\scripts`.
-- Blender and the production workspace are on D:. The D: smoke output is not tracked in Git. Blender's archive and checksum are in `D:\NOIRE\tools\blender\4.5.17\download\` pending removal of the downloaded ZIP after verification; the earlier stalled transfer also left a partial archive there. No C: download or Blender installation was used.
+- Blender and the production workspace are on D:. The D: smoke output is not tracked in Git. At the B03.2 measurement the two downloaded ZIPs remained because the execution approval layer rejected cleanup; a B03.3 recheck found both ZIPs removed and the 880-byte official checksum manifest retained in `D:\NOIRE\tools\blender\4.5.17\download\`. No C: download or Blender installation was used.
 
 ## Storage record
 
@@ -68,8 +68,8 @@ D:\NOIRE\production\3d\
 └── temp\
 ```
 
-The layout is present. Only the disposable smoke PNG and temporary logs currently occupy the production workspace; no Nocturne master assets exist. Keep scripts and documentation in the repository and large source files, caches, renders and exports on D:. Preserve existing SVG bottle and packaging assets as concept references.
+The layout is present. At B03.2 completion, only the disposable smoke PNG and temporary logs occupied the production workspace. The separately recorded [B03.3 Nocturne master](NOCTURNE_MASTER_SPEC.md) now contains the first approved-scope 3D product study. Keep scripts and documentation in the repository and large source files, caches, renders and exports on D:. Preserve existing SVG bottle and packaging assets as concept references.
 
 ## Next gate
 
-Owner review of this environment setup is required before B03.3. Nocturne master modeling, product batch generation, production renders, GLB export, B03 closure and B04 remain unstarted.
+The B03.2 environment setup was accepted before B03.3. Nocturne master modeling and preliminary renders are now recorded in [NOCTURNE_MASTER_SPEC.md](NOCTURNE_MASTER_SPEC.md) and await owner visual approval. Product batch generation, production renders, GLB export, B03 closure and B04 remain unstarted.

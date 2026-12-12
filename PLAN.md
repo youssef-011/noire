@@ -4,7 +4,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **G00 / G00.1 — Version control:** Repository youssef-011/noire on main; G00 baseline and subsequent approved progress are pushed and remote-verified. See [setup record](docs/research/G00_GIT_SETUP.md).
 
-**Current gate — B03:** B02.2 is explicitly owner-approved and closed for product concept design. Packaging concepts are prepared and await owner visual approval. B02 responsive, production, and future photorealistic rendering checks remain open; no independent browser QA or production readiness is claimed.
+**Current gate — B03:** B02.2 is explicitly owner-approved and closed for product concept design. Packaging concepts are prepared and await owner visual approval. B03.2 installed and verified Blender 4.5.17 LTS portable on D: and passed a small Cycles CPU smoke render; desktop viewport compatibility is unverified. B03 remains open; Nocturne modeling awaits owner review of the environment setup. B02 responsive, production, and full-scene photorealistic rendering checks remain open; no independent browser QA or production readiness is claimed. See [Blender environment record](docs/3d/BLENDER_ENVIRONMENT.md).
 
 | Phase | Purpose | Status |
 |---|---|---|

@@ -47,4 +47,4 @@
 
 ## Approval gates
 
-F00, B01 identity selection, and B02 product concepts are approved and closed. B03 remains open with packaging visualization and further 3D work deferred; the Nocturne master is a visually rejected proof of concept. Product Strategy is the next proposed phase task and needs owner approval. UX/UI, architecture, engineering, quality assurance, and commercial presentation remain separate gates; approval for one does not authorize the next.
+F00, B01 identity selection, and B02 product concepts are approved and closed. B03 remains open with packaging visualization and further 3D work deferred; the Nocturne master is a visually rejected proof of concept. P01 first-release scope is approved; D01 UX strategy awaits owner review. High-fidelity UI, architecture, engineering, quality assurance, and commercial presentation remain separate gates; approval for one does not authorize the next.

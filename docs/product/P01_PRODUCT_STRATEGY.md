@@ -1,6 +1,6 @@
 # NOIRÉ — P01 Product Strategy
 
-**Status:** Proposed for owner approval. This document defines product scope, not an architecture or implementation. NOIRÉ is a commercially reusable commerce platform demonstrated with twelve fictional fragrances in three approved collections. The approved [catalogue](../../data/catalogue/signature-collection.json) has no final prices, inventory quantities, or variants.
+**Status:** First-release scope owner-approved for D01 on 2026-12-13. This document defines product scope, not an architecture or implementation. NOIRÉ is a commercially reusable commerce platform demonstrated with twelve fictional fragrances in three approved collections. The approved [catalogue](../../data/catalogue/signature-collection.json) has no final prices, inventory quantities, or variants.
 
 ## Vision, positioning, and evidence
 
@@ -26,7 +26,7 @@
 
 ## First-release scope (MoSCoW)
 
-`M` items form the proposed first release; `S` and `C` wait for later approval. The NOIRÉ catalogue is the demo fixture; configurable demo price, stock, currency, and shipping values need an approved policy before an executable checkout can be built.
+`M` items form the approved first-release scope; `S` and `C` wait for later approval. The NOIRÉ catalogue is the demo fixture; configurable demo price, stock, currency, and shipping values need an approved policy before an executable checkout can be built.
 
 | ID | Area | Capability | Priority | Boundary |
 |---|---|---|---|---|
@@ -77,4 +77,4 @@ Success is a complete, usable M1–M9 path, zero duplicate confirmed orders in r
 
 The first release is a **fictional, local demonstration**, not a sellable production deployment. A client launch would additionally require real payment-provider selection and compliance, tax and shipping rules/integrations, legal policies, privacy/retention review, operational security, backups, monitoring, support terms, and deployment review. Trademark/domain clearance and commercial licensing/pricing are unverified. No open-source license has been approved.
 
-**Owner decisions before D01 or executable checkout:** approve the M/S/C/W boundary; confirm guest checkout and one-admin-role start; approve a clearly fictional demo policy for currency, prices, stock, shipping, contact data, and order persistence; confirm supported white-label fields; approve the minimum twelve-image demo brief and later asset generation. Architecture and stack selection remain for A01 after product/UX decisions. B03 stays open with further 3D and packaging visualization deferred.
+**Owner decisions recorded for D01:** M/S/C/W boundary approved. English-first international demo; USD initial configurable currency; fictional premium prices and simulated stock; guest checkout; simulated payments only; configurable flat-rate shipping; one authenticated administrator role; one business per deployment. Customer accounts, wishlist, comparison, advanced analytics, real payments, and multi-tenant SaaS remain deferred. Do not collect real payment information or unnecessary personal data. The [D01 experience plan](../design/D01_EXPERIENCE_MAP.md) defines UX proposals. Exact fictional values, variants, synthetic contact/retention policy, order states, policy copy, and image approval remain open before executable checkout. Architecture/stack selection remains for A01. B03 stays open with further 3D and packaging visualization deferred.

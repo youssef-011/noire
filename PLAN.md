@@ -4,7 +4,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **G00 / G00.1 — Version control:** Repository youssef-011/noire on main; G00 baseline and subsequent approved progress are pushed and remote-verified. See [setup record](docs/research/G00_GIT_SETUP.md).
 
-**Current gate — P01:** The [product strategy and first-release proposal](docs/product/P01_PRODUCT_STRATEGY.md) is prepared for owner approval. B01/B02 remain approved and closed; B03 remains open with 3D and packaging visualization deferred. D01 has not started.
+**Current gate — D01:** The owner approved [P01 first-release scope](docs/product/P01_PRODUCT_STRATEGY.md). The [D01 experience map](docs/design/D01_EXPERIENCE_MAP.md) and [foundations](docs/design/D01_FOUNDATIONS.md) are prepared for owner UX review. B01/B02 remain closed; B03 remains open with 3D and packaging visualization deferred.
 
 **Owner decision, 2026-12-13:** Custom 3D did not meet the visual bar and is not needed to validate the reusable commerce platform. Preserve it as a rejected proof while directing effort to the storefront, commerce operations, and consistent fictional demo imagery.
 
@@ -13,8 +13,8 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 | **S — Skills Setup** | Establish the available, safe design guidance. | **S00 accepted; S00.1 complete.** Global skills remain advisory. Brand Identity was reviewed and copied from the approved local commit; its scripts and network-dependent behavior remain disabled. See [audit](docs/research/SKILLS_SETUP.md). |
 | **F — Foundation** | Record project scope, working rules, creative brief, and brand premise. | **F00 accepted and closed.** |
 | **B — Branding** | Resolve the identity system and its customer-facing expression. | **B01 approved and closed; B02 approved and closed; B03 open.** Twelve fictional products, the catalogue, editable SVG concepts, packaging concepts, and the rejected Nocturne 3D proof are preserved. Further 3D and packaging visualization are deferred. B01/B02 production checks remain open. |
-| **P — Product Strategy** | Define the reusable platform, audiences, business workflows, demo content, and boundaries without unsupported claims. | **P01 documented; pending owner approval.** Proposed MoSCoW scope, journeys, rules, acceptance criteria, commercial gaps, and open decisions are in [P01](docs/product/P01_PRODUCT_STRATEGY.md). No stack choice. |
-| **D — UX/UI Design** | Shape accessible, responsive storefront and admin journeys. | Planned after P01; resolve mobile identity, product discovery, product page, cart/checkout, administration, and demo imagery usage. |
+| **P — Product Strategy** | Define the reusable platform, audiences, business workflows, demo content, and boundaries without unsupported claims. | **P01 first-release scope owner-approved for D01.** MoSCoW scope, journeys, rules, acceptance criteria, and commercial gaps are in [P01](docs/product/P01_PRODUCT_STRATEGY.md). Exact demo values and policies remain open. |
+| **D — UX/UI Design** | Shape accessible, responsive storefront and admin journeys. | **D01 documented; pending owner UX review.** Sitemap, page specs, journeys, states, responsive rules, white-label boundaries, and image brief are in [docs/design](docs/design/D01_EXPERIENCE_MAP.md). No high-fidelity UI yet. |
 | **A — Architecture** | Choose platform architecture from the approved product and UX requirements. | Planned after product and UX decisions; no stack selected. |
 | **E — Engineering** | Implement the approved commerce platform in incremental milestones. | Planned after architecture approval; prioritize a usable storefront and admin workflow, then quality and customization. Preserve editable design sources. 3D and packaging visualization are optional, deferred enhancements. |
 | **Q — Quality Assurance** | Verify accessibility, behavior, security, performance, and presentation. | Planned; verify native favicon sizes, mobile rendering, font loading, and production exports. |
@@ -22,8 +22,8 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 ## Shortest path to implementation
 
-1. **P01 — Product Strategy:** review the proposed release scope, roles, workflows, domain rules, and fictional demo-data policy; approval remains pending.
-2. **D01 — UX/UI:** design the minimum storefront and admin journeys, responsive identity use, and an image specification for twelve consistent fictional product heroes. Reuse approved imagery for homepage and collection crops.
+1. **P01 — Product Strategy:** first-release scope, roles, and workflow boundaries approved; fixture values and policy details remain open.
+2. **D01 — UX/UI:** experience plan prepared for owner review; high-fidelity screens and image generation require later authorization.
 3. **A01 — Architecture:** choose a maintainable stack and data/integration boundaries from the approved requirements; define security and test gates.
 4. **E01 — Engineering:** implement the smallest end-to-end product discovery, cart, simulated checkout without real payments, order, and admin path; expand white-label controls and quality checks in later approved tasks.
 

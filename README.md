@@ -6,7 +6,7 @@ NOIRÉ is a commercially reusable e-commerce software platform demonstrated thro
 
 ## Status
 
-F00 is accepted; B01 identity and B02 product concepts are owner-approved and closed. B03 packaging concepts remain preserved, while further packaging visualization and 3D work are deferred. The Nocturne 3D master is a technically functional, visually rejected proof of concept. [P01 Product Strategy](docs/product/P01_PRODUCT_STRATEGY.md) now proposes the first-release scope and awaits owner approval before D01. See [the phase plan](PLAN.md) for current status. GitHub version control is established at youssef-011/noire on main.
+F00 is accepted; B01 identity and B02 product concepts are owner-approved and closed. B03 packaging concepts remain preserved, while further packaging visualization and 3D work are deferred. The Nocturne 3D master is a technically functional, visually rejected proof of concept. [P01 Product Strategy](docs/product/P01_PRODUCT_STRATEGY.md) first-release scope is approved; [D01 UX strategy](docs/design/D01_EXPERIENCE_MAP.md) awaits owner review. See [the phase plan](PLAN.md) for current status. GitHub version control is established at youssef-011/noire on main.
 
 ## Demonstration scope
 

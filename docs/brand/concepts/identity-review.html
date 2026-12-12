@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NOIRÉ — B01 Identity Exploration</title>
+  <style>
+    :root { color-scheme: light; --paper: #EDE7DB; --ink: #10191C; --charcoal: #24231F; --bronze: #B6A58E; --olive: #4B5143; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+    header { padding: clamp(2rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem) 2rem; border-bottom: 1px solid #B6A58E; }
+    .eyebrow, .label { font-size: .68rem; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { margin: .6rem 0 .4rem; font: 400 clamp(2.5rem, 7vw, 5.2rem)/1 Georgia, 'Times New Roman', serif; letter-spacing: .08em; }
+    header p { max-width: 52rem; line-height: 1.65; }
+    .disclosure { color: #24231F; font-size: .9rem; }
+    main { padding: 2rem clamp(1.25rem, 5vw, 5rem) 4rem; }
+    .concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+    article { min-width: 0; border: 1px solid #B6A58E; background: #F4F0E8; }
+    .card-head { padding: 1.3rem 1.3rem .8rem; }
+    h2 { margin: .4rem 0; font: 400 1.65rem/1.15 Georgia, 'Times New Roman', serif; }
+    .thesis { min-height: 4.8em; margin: .5rem 0 0; color: #3c3a35; font-size: .92rem; line-height: 1.55; }
+    .sample { margin: 0 1rem 1rem; padding: 1.25rem .75rem; min-height: 12rem; display: grid; place-items: center; text-align: center; }
+    .sample.light { color: var(--ink); background: var(--paper); border: 1px solid #d1c8b9; }
+    .sample.light.charcoal-type { color: var(--charcoal); }
+    .sample.dark { color: var(--paper); background: var(--ink); }
+    .sample.dark.charcoal-ground { background: var(--charcoal); }
+    .sample svg { width: min(100%, 21rem); height: auto; }
+    .sample svg text { fill: currentColor; }
+    .sample .descriptor { font: 11px Arial, Helvetica, sans-serif; letter-spacing: 3px; }
+    .sample .word-serif { font: 400 54px Georgia, 'Times New Roman', serif; letter-spacing: 8px; }
+    .sample .word-sans { font: 300 47px Arial, Helvetica, sans-serif; letter-spacing: 7px; }
+    .sample .secondary-serif { font: 400 40px Georgia, 'Times New Roman', serif; letter-spacing: 6px; }
+    .sample .secondary-sans { font: 300 40px Arial, Helvetica, sans-serif; letter-spacing: 6px; }
+    .sample .monogram { width: 5rem; }
+    .sample .rule { stroke: var(--bronze); }
+    .sample .mono-stroke { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: square; }
+    .sample .smallcut { stroke: currentColor; stroke-width: 2; }
+    .caption { margin: -.55rem 1rem 1rem; color: #44413a; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+    .details { padding: 0 1.3rem 1.3rem; }
+    .details p { margin: .45rem 0; font-size: .86rem; line-height: 1.55; }
+    .details strong { color: #24231F; }
+    footer { border-top: 1px solid #B6A58E; padding: 1.5rem clamp(1.25rem, 5vw, 5rem) 2.5rem; color: #3c3a35; font-size: .84rem; line-height: 1.6; }
+    a { color: #24231F; text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #4B5143; outline-offset: 3px; }
+    @media (max-width: 900px) { .concepts { grid-template-columns: 1fr; } .thesis { min-height: 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">NOIRÉ — Maison de Parfum · B01 · Identity exploration</div>
+    <h1>Three directions.<br>An invisible signature.</h1>
+    <p>Original identity studies for a fictional fragrance maison. Each direction pairs a primary wordmark, a secondary lockup and an original N monogram, shown on light and dark grounds.</p>
+    <p class="disclosure"><strong>Review status:</strong> Exploration only. No direction or design token is approved. The SVG wordmarks use live text and local system font fallbacks; type appearance is provisional. No external fonts, imagery, or network assets are used.</p>
+  </header>
+  <main>
+    <div class="concepts">
+      <article>
+        <div class="card-head"><div class="eyebrow">A · Editorial</div><h2>The Editorial Maison</h2><p class="thesis">A literary serif voice, composed with the calm spacing of a European fragrance journal.</p></div>
+        <div class="sample light" aria-label="Light application: serif wordmark and monogram on ivory">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ serif wordmark and N monogram">
+            <text class="word-serif" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON DE PARFUM</text>
+            <path class="mono-stroke" d="M142 145v-34l36 34v-34" stroke-width="2"/>
+          </svg>
+        </div><p class="caption">Light · Ivory / Midnight Noir</p>
+        <div class="sample dark" aria-label="Dark application: inverse serif wordmark and monogram">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ serif wordmark and N monogram in inverse color">
+            <text class="word-serif" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON DE PARFUM</text>
+            <path class="mono-stroke" d="M142 145v-34l36 34v-34" stroke-width="2"/>
+          </svg>
+        </div><p class="caption">Dark · Midnight Noir / Ivory</p>
+        <div class="details"><p><strong>Secondary:</strong> centered two-line descriptor.</p><p><strong>Monogram:</strong> fine editorial N with a short cut.</p><p><strong>Small scale:</strong> simplify hairline detail.</p><p><strong>Watch-out:</strong> serif hairlines and heritage cues may weaken at small sizes or feel too traditional.</p></div>
+      </article>
+      <article>
+        <div class="card-head"><div class="eyebrow">B · Midnight</div><h2>The Midnight Signature</h2><p class="thesis">A private inscription with a compact serif wordmark and one restrained diagonal interruption.</p></div>
+        <div class="sample light charcoal-type" aria-label="Light application: charcoal compact serif wordmark and N monogram on ivory">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ compact serif wordmark and extended N monogram">
+            <text class="word-serif" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON DE PARFUM</text>
+            <path class="mono-stroke" d="M142 145v-34l38 36v-34" stroke-width="3"/>
+            <path class="smallcut" d="M174 115l9-5"/>
+          </svg>
+        </div><p class="caption">Light · Ivory / Charcoal</p>
+        <div class="sample dark" aria-label="Dark application: ivory compact serif wordmark and N monogram on midnight noir">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ compact serif wordmark and extended N monogram in inverse color">
+            <text class="word-serif" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON DE PARFUM</text>
+            <path class="mono-stroke" d="M142 145v-34l38 36v-34" stroke-width="3"/>
+            <path class="smallcut" d="M174 115l9-5"/>
+          </svg>
+        </div><p class="caption">Dark · Midnight Noir / Ivory</p>
+        <div class="details"><p><strong>Secondary:</strong> horizontal wordmark, rule, descriptor.</p><p><strong>Monogram:</strong> tall N with an offset extended diagonal.</p><p><strong>Small scale:</strong> shorten diagonal and protect É accent.</p><p><strong>Watch-out:</strong> dark-first presentation may feel severe; diagonal can become flourish if overused.</p></div>
+      </article>
+      <article>
+        <div class="card-head"><div class="eyebrow">C · Atelier</div><h2>The Contemporary Atelier</h2><p class="thesis">An architectural sans-led system: open spacing, disciplined alignment, and a precise square monogram.</p></div>
+        <div class="sample light charcoal-type" aria-label="Light application: charcoal sans-serif wordmark and N monogram on ivory">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ architectural sans-serif wordmark and open-grid N monogram">
+            <text class="word-sans" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON / DE PARFUM</text>
+            <path class="mono-stroke" d="M143 145v-34m36 0v34m-32-31l12 12m8 8l12 12" stroke-width="3"/>
+          </svg>
+        </div><p class="caption">Light · Ivory / Charcoal</p>
+        <div class="sample dark charcoal-ground" aria-label="Dark application: ivory sans-serif wordmark and N monogram on charcoal">
+          <svg viewBox="0 0 360 160" role="img" aria-label="NOIRÉ architectural sans-serif wordmark and open-grid N monogram in inverse color">
+            <text class="word-sans" x="180" y="63" text-anchor="middle">NOIRÉ</text>
+            <text class="descriptor" x="180" y="92" text-anchor="middle">MAISON / DE PARFUM</text>
+            <path class="mono-stroke" d="M143 145v-34m36 0v34m-32-31l12 12m8 8l12 12" stroke-width="3"/>
+          </svg>
+        </div><p class="caption">Dark · Charcoal / Ivory</p>
+        <div class="details"><p><strong>Secondary:</strong> left-aligned stacked descriptor on a narrow grid.</p><p><strong>Monogram:</strong> open-grid N with a deliberate negative-space join.</p><p><strong>Small scale:</strong> square silhouette; test whether the gap closes.</p><p><strong>Watch-out:</strong> may feel institutional or less sensorial than the intimate brand personality.</p></div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    Concept source and limitations: <a href="B01_IDENTITY_CONCEPTS.md">B01 concept notes</a>. Interface text uses high-contrast neutral pairings; the proposed bronze-on-ivory pairing is decorative only. Actual visual rendering, font availability, contrast in image contexts, and small-size reproduction have not been tested. NOIRÉ and all listed fragrances are fictional demonstration content; trademark and domain availability remain unverified.
+  </footer>
+</body>
+</html>

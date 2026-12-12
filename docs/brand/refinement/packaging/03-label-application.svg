@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ Night Register label and carton study</title>
+  <desc id="desc">Flat monochrome concept illustration of a charcoal carton and ivory-labeled rectangular fragrance vessel with a split serif wordmark; fictional review artwork only.</desc>
+  <rect width="680" height="380" fill="#EDE7DB"/>
+  <path d="M96 52h190v268H96z" fill="#24231F"/>
+  <path d="M111 69h160v233H111z" fill="#EDE7DB"/>
+  <text x="191" y="144" text-anchor="middle" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="1">NOI RÉ</text>
+  <path d="M145 167h92" stroke="#68452F"/>
+  <text x="191" y="192" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2">MAISON / DE PARFUM</text>
+  <text x="191" y="254" text-anchor="middle" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="2">NOCTURNE</text>
+  <rect x="401" y="86" width="126" height="40" fill="#10191C"/>
+  <path d="M389 126h150v175q-75 28-150 0z" fill="#24231F"/>
+  <path d="M404 164h120v100H404z" fill="#EDE7DB"/>
+  <text x="464" y="195" text-anchor="middle" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="1">NOI RÉ</text>
+  <path d="M432 207h64" stroke="#68452F"/>
+  <text x="464" y="229" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1.3">NOCTURNE</text>
+  <text x="340" y="354" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2">FLAT CONCEPT MOCKUP · NOT A PRODUCTION SPECIFICATION</text>
+</svg>

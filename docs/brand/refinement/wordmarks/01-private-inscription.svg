@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ — Private Inscription wordmark study</title>
+  <desc id="desc">Provisional system serif preview with open tracking and a quiet editorial descriptor.</desc>
+  <rect width="920" height="220" fill="#EDE7DB"/>
+  <text x="460" y="125" text-anchor="middle" fill="#10191C" font-family="Georgia, 'Times New Roman', serif" font-size="100" font-weight="400" letter-spacing="18">NOIRÉ</text>
+  <path d="M300 164h320" stroke="#B6A58E" stroke-width="1"/>
+  <text x="460" y="192" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="5">MAISON DE PARFUM</text>
+</svg>

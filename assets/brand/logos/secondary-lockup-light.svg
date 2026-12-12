@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ secondary lockup — light ground, review draft</title>
+  <desc id="desc">Centered Folded Stroke monogram and Cormorant Garamond wordmark, maison descriptor, and tagline on Ivory. Typography remains live text pending font review.</desc>
+  <rect width="1200" height="350" fill="#EDE7DB"/>
+  <g transform="translate(560 4) scale(.5)" fill="#10191C"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></g>
+  <text x="600" y="168" text-anchor="middle" fill="#10191C" font-family="'Cormorant Garamond', Georgia, serif" font-size="91" font-weight="400" letter-spacing="17">NOIRÉ</text>
+  <text x="600" y="207" text-anchor="middle" fill="#24231F" font-family="Manrope, Arial, sans-serif" font-size="12" letter-spacing="4">MAISON DE PARFUM</text>
+  <path d="M520 235h160" stroke="#B6A58E" stroke-width="1"/>
+  <text x="600" y="270" text-anchor="middle" fill="#24231F" font-family="Manrope, Arial, sans-serif" font-size="14" letter-spacing="1.5">An invisible signature.</text>
+</svg>

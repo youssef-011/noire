@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ — Night Register wordmark study</title>
+  <desc id="desc">Provisional editorial serif preview with an intentional pause before the final accented letter.</desc>
+  <rect width="920" height="220" fill="#EDE7DB"/>
+  <text x="438" y="123" text-anchor="end" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="400" letter-spacing="8">NOI</text>
+  <text x="486" y="123" text-anchor="start" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="400" letter-spacing="8">RÉ</text>
+  <path d="M300 157h320" stroke="#68452F" stroke-width="1"/>
+  <text x="460" y="187" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">MAISON / DE PARFUM</text>
+</svg>

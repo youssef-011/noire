@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NOIRÉ — Identity selection review</title>
+  <style>
+    @font-face { font-family: 'NOIRE Cormorant'; src: url('../../assets/brand/fonts/CormorantGaramond%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 300 700; font-display: swap; }
+    @font-face { font-family: 'NOIRE Manrope'; src: url('../../assets/brand/fonts/Manrope%5Bwght%5D.ttf') format('truetype'); font-style: normal; font-weight: 200 800; font-display: swap; }
+    :root { color-scheme:light; --ivory:#EDE7DB; --night:#10191C; --charcoal:#24231F; --walnut:#68452F; --bronze:#B6A58E; --olive:#4B5143; }
+    * { box-sizing:border-box; }
+    html:not(.fonts-ready) main, html:not(.fonts-ready) h1 { display:none; }
+    body { margin:0; background:var(--ivory); color:var(--night); font:16px/1.55 'NOIRE Manrope',Arial,Helvetica,sans-serif; }
+    .hero { padding:clamp(2.5rem,7vw,6rem) clamp(1.25rem,6vw,6rem) 2rem; border-bottom:1px solid var(--bronze); }
+    .eyebrow,.label { text-transform:uppercase; letter-spacing:.17em; font-size:.68rem; }
+    h1 { margin:.55rem 0; font:400 clamp(2.7rem,8vw,6rem)/.95 'NOIRE Cormorant',Georgia,'Times New Roman',serif; letter-spacing:.08em; }
+    .hero p { max-width:64rem; }
+    .status { padding:.9rem 1rem; max-width:68rem; border-left:3px solid var(--walnut); background:#f6f2eb; font-size:.88rem; }
+    main { padding:2rem clamp(1.25rem,6vw,6rem) 4rem; }
+    h2 { font:400 2rem/1.1 'NOIRE Cormorant',Georgia,'Times New Roman',serif; margin:.2rem 0 1rem; }
+    h3 { margin:1.5rem 0 .5rem; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; }
+    .section-intro { max-width:58rem; color:#45413a; }
+    .variants { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.3rem; }
+    .variant { border:1px solid #c9bead; padding:1rem; min-width:0; background:#f4f0e8; }
+    .canvas { min-height:13rem; display:grid; place-items:center; padding:1.5rem; }
+    .canvas.light { background:var(--ivory); color:var(--night); border:1px solid #d0c6b7; }
+    .canvas.dark { background:var(--night); color:var(--ivory); }
+    .canvas.mono-light { background:#fff; color:#000; border:1px solid #ccc; }
+    .canvas.mono-dark { background:#000; color:#fff; }
+    .lockup { display:flex; gap:2rem; align-items:center; width:min(100%,42rem); }
+    .lockup .symbol { width:clamp(3.4rem,8vw,6.4rem); height:auto; flex:none; color:currentColor; }
+    .lockup svg { overflow:visible; }
+    .lockup path { fill:currentColor; }
+    .lockup .word { font:400 clamp(2rem,5vw,4.8rem)/1 'NOIRE Cormorant',Georgia,'Times New Roman',serif; letter-spacing:.17em; white-space:nowrap; }
+    .lockup .descriptor { margin:.65rem 0 0 .12rem; font:500 .72rem/1.2 'NOIRE Manrope',Arial,Helvetica,sans-serif; letter-spacing:.3em; }
+    .secondary { display:grid; justify-items:center; text-align:center; }
+    .secondary .symbol { width:2.3rem; color:currentColor; }
+    .secondary .word { margin:.6rem 0 0; font:400 clamp(2rem,5vw,3.5rem)/1 'NOIRE Cormorant',Georgia,serif; letter-spacing:.18em; }
+    .secondary .descriptor { margin:.7rem 0 0; font:500 .65rem/1 'NOIRE Manrope',Arial,sans-serif; letter-spacing:.3em; }
+    .secondary .rule { height:1px; width:8rem; background:var(--bronze); margin:1rem 0; }
+    .secondary .tagline { font:400 .9rem 'NOIRE Manrope',Arial,sans-serif; letter-spacing:.04em; }
+    .variant-label { margin:.55rem 0 0; color:#514d45; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+    .mini-modes { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-top:.8rem; }
+    .mini { min-height:5.6rem; display:grid; place-items:center; padding:.6rem; }
+    .mini svg { width:min(100%,21rem); height:auto; }
+    .mini.light { background:var(--ivory); color:var(--night); border:1px solid #d0c6b7; }
+    .mini.dark { background:var(--night); color:var(--ivory); }
+    .mini text { fill:currentColor; }
+    .mini .mini-word { font:400 34px 'NOIRE Cormorant',Georgia,serif; letter-spacing:6px; }
+    .mono-apps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+    .mono-app { padding:.6rem; }
+    .monogram-grid { display:flex; flex-wrap:wrap; align-items:end; gap:1.25rem; padding:1rem 0; }
+    .size { display:grid; justify-items:center; gap:.4rem; color:#4e4a43; font-size:.68rem; }
+    .size svg { display:block; }
+    .clearspace { margin-top:1rem; padding:1.2rem; border:1px solid #d0c6b7; background:#f4f0e8; }
+    .clearspace-inner { display:inline-flex; align-items:center; gap:1.5rem; padding:1.2rem; border:1px dashed var(--walnut); color:var(--night); }
+    .clearspace-inner .word { font:400 2.5rem 'NOIRE Cormorant',Georgia,serif; letter-spacing:.15em; }
+    .palette { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.8rem; }
+    .swatch { min-width:7rem; padding:.7rem; font-size:.7rem; border:1px solid #bdb5a9; }
+    .swatch span { display:block; }
+    footer { border-top:1px solid var(--bronze); padding:1.5rem clamp(1.25rem,6vw,6rem) 2.5rem; color:#45413a; font-size:.84rem; }
+    @media(max-width:760px) { .variants { grid-template-columns:1fr; } .lockup { gap:1rem; } .mini-modes,.mono-apps { grid-template-columns:1fr; } .clearspace-inner { gap:.9rem; padding:.8rem; } .clearspace-inner .word { font-size:1.7rem; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">NOIRÉ — Maison de Parfum · B01.2 · Identity review</div>
+    <h1>The Midnight<br>Maison</h1>
+    <p>Selected direction: Study I — The Private Inscription wordmark, paired with Study II — Folded Stroke monogram. “The Midnight Maison” is an internal creative direction, not a brand rename.</p>
+    <p class="status" id="font-status" role="status">Checking the two project-local fonts. Brand previews stay hidden until both files load. Review instructions use a system font. Outlined wordmarks remain pending visual approval.</p>
+    <noscript>JavaScript is disabled. Brand previews remain hidden because font loading cannot be checked.</noscript>
+  </header>
+  <main>
+    <section aria-labelledby="primary-heading">
+      <h2 id="primary-heading">Primary identity</h2>
+      <p class="section-intro">A generous Study I wordmark and the selected custom monogram share one horizontal axis. The descriptor and tagline remain secondary. Review draft only; live text keeps the letters editable.</p>
+      <div class="variants">
+        <div class="variant"><div class="canvas light" aria-label="Light primary logo on ivory"><div class="lockup"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke N monogram"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div></div></div></div><p class="variant-label">Primary · ivory</p></div>
+        <div class="variant"><div class="canvas dark" aria-label="Dark primary logo on midnight noir"><div class="lockup"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke N monogram, inverse"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div></div></div></div><p class="variant-label">Primary · midnight noir</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="secondary-heading">
+      <h2 id="secondary-heading">Secondary and monochrome lockups</h2>
+      <div class="variants">
+        <div class="variant"><div class="canvas light"><div class="secondary"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke monogram"><path fill="currentColor" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div><div class="rule" aria-hidden="true"></div><div class="tagline">An invisible signature.</div></div></div><p class="variant-label">Secondary · light / ivory</p></div>
+        <div class="variant"><div class="canvas dark"><div class="secondary"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke monogram, inverse"><path fill="currentColor" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div><div class="rule" aria-hidden="true"></div><div class="tagline">An invisible signature.</div></div></div><p class="variant-label">Secondary · dark / midnight noir</p></div>
+      </div>
+      <div class="mono-apps">
+        <div class="variant"><div class="canvas mono-light"><div class="lockup"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke single-ink monogram"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div></div></div></div><p class="variant-label">One ink · black on white</p></div>
+        <div class="variant"><div class="canvas mono-dark"><div class="lockup"><svg class="symbol" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke single-ink inverse monogram"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><div><div class="word">NOIRÉ</div><div class="descriptor">MAISON DE PARFUM</div></div></div></div><p class="variant-label">One ink · white on black</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="small-heading">
+      <h2 id="small-heading">Folded Stroke size check</h2>
+      <p class="section-intro">Dedicated SVG favicon variants are prepared at the native dimensions below, in light and dark grounds. These source-scale previews have not been raster-inspected in a browser.</p>
+      <div class="monogram-grid">
+        <div class="size"><svg width="16" height="16" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke at 16 pixels"><rect width="160" height="160" fill="#EDE7DB"/><path fill="#10191C" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg>16 px</div>
+        <div class="size"><svg width="24" height="24" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke at 24 pixels"><rect width="160" height="160" fill="#EDE7DB"/><path fill="#10191C" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg>24 px</div>
+        <div class="size"><svg width="32" height="32" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke at 32 pixels"><rect width="160" height="160" fill="#EDE7DB"/><path fill="#10191C" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg>32 px</div>
+        <div class="size"><svg width="48" height="48" viewBox="0 0 160 160" role="img" aria-label="Folded Stroke at 48 pixels"><rect width="160" height="160" fill="#EDE7DB"/><path fill="#10191C" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg>48 px</div>
+      </div>
+      <p>Use the 16 px drawing only as a browser favicon candidate. Provisional recommended minimum for the un-reduced monogram is 24 px.</p>
+    </section>
+
+    <section aria-labelledby="clear-heading">
+      <h2 id="clear-heading">Clear space and palette</h2>
+      <p>Working clear-space unit: N = full monogram height; preserve at least 0.5N outside the lockup and between mark components. Provisional minima: primary lockup 200 px wide, wordmark 140 px, descriptor/tagline lockup 240 px, standalone monogram 24 px. Confirm after font-loaded review.</p>
+      <div class="clearspace" aria-label="Diagram of clear space around a sample lockup"><div class="clearspace-inner"><strong>0.5N</strong><svg width="40" height="40" viewBox="0 0 160 160" aria-hidden="true"><path fill="#10191C" d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></svg><span class="word">NOIRÉ</span><strong>0.5N</strong></div></div>
+      <div class="palette" aria-label="Established six-color palette">
+        <div class="swatch" style="background:#10191C;color:#EDE7DB"><span>Midnight Noir</span><span>#10191C</span></div>
+        <div class="swatch" style="background:#24231F;color:#EDE7DB"><span>Charcoal</span><span>#24231F</span></div>
+        <div class="swatch" style="background:#EDE7DB;color:#10191C"><span>Ivory</span><span>#EDE7DB</span></div>
+        <div class="swatch" style="background:#68452F;color:#fff"><span>Walnut</span><span>#68452F</span></div>
+        <div class="swatch" style="background:#B6A58E;color:#10191C"><span>Antique Bronze</span><span>#B6A58E</span></div>
+        <div class="swatch" style="background:#4B5143;color:#fff"><span>Muted Olive</span><span>#4B5143</span></div>
+      </div>
+      <p>Local color ratios: Midnight Noir/Ivory 14.48:1; Charcoal/Ivory 12.77:1; Bronze/Ivory 1.95:1 (decorative only); Bronze/Midnight Noir 7.44:1. This is not a full accessibility audit.</p>
+    </section>
+  </main>
+  <footer>NOIRÉ and the fragrance catalogue are fictional demonstration content. No package files or font files are included in this page. The SVG assets are editable source drafts; the wordmark remains live text. No font outline, final typography, or production suitability is claimed. Trademark and domain availability remain unverified.</footer>
+  <script>
+    // Local review guard only: no network services, dependencies, or skill code.
+    (async () => {
+      const status = document.getElementById('font-status');
+      try {
+        const groups = await Promise.all([
+          document.fonts.load('400 48px "NOIRE Cormorant"', 'NOIRÉ'),
+          document.fonts.load('400 16px "NOIRE Manrope"', 'An invisible signature.')
+        ]);
+        if (groups.some(group => group.length === 0 || group.some(face => face.status !== 'loaded'))) {
+          throw new Error('Required font face unavailable');
+        }
+        document.documentElement.classList.add('fonts-ready');
+        status.textContent = 'Both local font faces loaded. This confirms browser loading only; provenance, lettering, small sizes, and visual approval require separate checks.';
+      } catch {
+        status.textContent = 'FONT LOADING BLOCKED: one or both required local fonts are missing or unreadable. Brand previews are hidden; no system-font logo substitute is shown. See assets/brand/fonts/README.md.';
+      }
+    })();
+  </script>
+</body>
+</html>

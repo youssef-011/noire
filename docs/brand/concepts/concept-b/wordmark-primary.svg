@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ — Midnight Signature primary wordmark concept</title>
+  <desc id="desc">Provisional compact serif wordmark in ivory on midnight noir.</desc>
+  <rect width="900" height="180" fill="#10191C"/>
+  <text x="450" y="119" text-anchor="middle" fill="#EDE7DB" font-family="Georgia, 'Times New Roman', serif" font-size="94" font-weight="400" letter-spacing="13">NOIRÉ</text>
+  <path d="M630 43l15-11" stroke="#B6A58E" stroke-width="2"/>
+</svg>

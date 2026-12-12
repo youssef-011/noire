@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ Close Reading label and carton study</title>
+  <desc id="desc">Flat concept illustration of a midnight carton and ivory-labeled rectangular fragrance vessel with compact serif lettering; fictional review artwork only.</desc>
+  <rect width="680" height="380" fill="#EDE7DB"/>
+  <path d="M96 52h190v268H96z" fill="#10191C"/>
+  <path d="M111 69h160v233H111z" fill="#10191C" stroke="#B6A58E"/>
+  <text x="191" y="146" text-anchor="middle" fill="#EDE7DB" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="28" letter-spacing="2">NOIRÉ</text>
+  <text x="191" y="179" text-anchor="middle" fill="#B6A58E" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2">MAISON DE PARFUM</text>
+  <path d="M158 218h66" stroke="#B6A58E"/>
+  <text x="191" y="254" text-anchor="middle" fill="#EDE7DB" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="2">NOCTURNE</text>
+  <rect x="401" y="86" width="126" height="40" fill="#68452F"/>
+  <path d="M389 126h150v175q-75 28-150 0z" fill="#24231F"/>
+  <path d="M404 164h120v100H404z" fill="#EDE7DB"/>
+  <text x="464" y="195" text-anchor="middle" fill="#10191C" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="16" letter-spacing="1">NOIRÉ</text>
+  <text x="464" y="226" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1.5">NOCTURNE</text>
+  <text x="340" y="354" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="2">FLAT CONCEPT MOCKUP · NOT A PRODUCTION SPECIFICATION</text>
+</svg>

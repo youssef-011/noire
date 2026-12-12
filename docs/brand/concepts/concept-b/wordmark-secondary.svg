@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ — Midnight Signature secondary lockup concept</title>
+  <desc id="desc">Provisional serif wordmark with a fine divider and tracked sans-serif descriptor on midnight noir.</desc>
+  <rect width="780" height="180" fill="#10191C"/>
+  <text x="64" y="106" fill="#EDE7DB" font-family="Georgia, 'Times New Roman', serif" font-size="67" letter-spacing="9">NOIRÉ</text>
+  <path d="M372 56v62" stroke="#B6A58E" stroke-width="1.5"/>
+  <text x="408" y="94" fill="#EDE7DB" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="3.8">MAISON DE PARFUM</text>
+</svg>

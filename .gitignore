@@ -1,0 +1,64 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Caches and temporary artifacts
+.cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.impeccable/
+.taste-skill/
+
+# Private prompts and OS files
+CODEX_PROMPTS.md
+.DS_Store
+Thumbs.db
+
+# Third-party skill installations and local agent state
+.agents/skills/
+.codex/
+
+# Credentials and local machine configuration
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+.aws/
+.azure/
+*.local
+
+# Unreviewed external assets: explicit licensing/provenance review before tracking
+assets/brand/fonts/*
+!assets/brand/fonts/README.md
+assets/unverified/
+assets/unlicensed/
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.zip
+tmp/
+temp/
+*.bak

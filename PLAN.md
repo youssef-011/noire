@@ -1,0 +1,19 @@
+# NOIRÉ phase plan
+
+Phases are checkpoints, not authorization to begin implementation. Define task-level work when a phase is approved.
+
+**G00 — Version control:** Initial local baseline prepared on main. GitHub lookup failed through the configured proxy; remote existence/authentication, private repository creation, and push remain pending. See [manual completion steps](docs/research/G00_GIT_SETUP.md). This baseline records existing work together and does not invent historical milestones.
+
+**Current gate — B01.3 pending:** Local inspection found only README.md in assets/brand/fonts; the acquired fonts and notices are not visible in this workspace. Font-loaded browser QA, label/carton review, small-size validation, and final visual approval are incomplete. See [remaining verification steps](docs/brand/B01_3_VISUAL_QA.md). B01 is not finalized; B02 has not started.
+
+| Phase | Purpose | Status |
+|---|---|---|
+| **S — Skills Setup** | Establish the available, safe design guidance. | **S00 accepted; S00.1 complete.** Global skills remain advisory. Brand Identity was reviewed and copied from the approved local commit; its scripts and network-dependent behavior remain disabled. See [audit](docs/research/SKILLS_SETUP.md). |
+| **F — Foundation** | Record project scope, working rules, creative brief, and brand premise. | **F00 accepted and closed.** |
+| **B — Branding** | Resolve the identity system and its customer-facing expression. | **B01 and B01.1 accepted. B01.2 prepared for review:** The Midnight Maison direction, Study I wordmark, Study II Folded Stroke monogram, Cormorant Garamond, Manrope, six-color palette, and tagline are selected for refinement. Font acquisition and browser rendering were blocked in this environment; font-loaded visual verification and final asset approval remain pending. B02 has not started. |
+| **P — Product Strategy** | Define audience, offer structure, and commerce needs without unsupported claims. | Planned. |
+| **D — UX/UI Design** | Shape accessible, responsive customer journeys and interface direction. | Planned. |
+| **A — Architecture** | Select an appropriate technical architecture after product and design needs are reviewed. | Planned; no stack selected. |
+| **E — Engineering** | Implement approved product scope and architecture. | Planned; no application code or dependencies created. |
+| **Q — Quality Assurance** | Verify accessibility, behavior, security, performance, and presentation. | Planned. |
+| **C — Commercial Presentation** | Prepare the fictional demonstration for review without public deployment or paid resources. | Planned. |

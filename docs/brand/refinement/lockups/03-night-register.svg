@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ Night Register secondary lockup</title>
+  <desc id="desc">Editorial split wordmark, fine rule, and two-part descriptor on ivory.</desc>
+  <rect width="800" height="230" fill="#EDE7DB"/>
+  <text x="374" y="121" text-anchor="end" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="78" letter-spacing="7">NOI</text>
+  <text x="421" y="121" text-anchor="start" fill="#24231F" font-family="Georgia, 'Times New Roman', serif" font-size="78" letter-spacing="7">RÉ</text>
+  <path d="M276 154h248" stroke="#68452F"/>
+  <text x="400" y="186" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">MAISON / DE PARFUM</text>
+</svg>

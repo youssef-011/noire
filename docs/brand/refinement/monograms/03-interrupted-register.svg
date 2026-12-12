@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ N monogram — Interrupted Register</title>
+  <desc id="desc">Custom serifed N with offset terminals and a double interruption in its diagonal.</desc>
+  <path d="M26 30h32v7H48v86h10v7H26v-7h10V37H26zM102 30h32v7h-9v86h9v7h-32v-7h10V37h-10z" fill="#10191C"/>
+  <path d="M47 42l20 20-8 7-18-20zM75 70l12 12-8 8-12-12zM97 91l24 26-9 7-23-25z" fill="#10191C"/>
+  <path d="M68 67l7 7M86 86l7 7" stroke="#EDE7DB" stroke-width="4"/>
+</svg>

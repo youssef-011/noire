@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ one-color white lockup — review draft</title>
+  <desc id="desc">Folded Stroke monogram and live Cormorant Garamond wordmark in one white ink on black. Font-dependent lettering awaits review.</desc>
+  <rect width="1200" height="300" fill="#000000"/>
+  <g transform="translate(315 70)" fill="#FFFFFF"><path d="M27 34h30v7h-8v73h8v8H27v-8h8V41h-8zM101 28h32v8h-8v78h8v8h-32v-8h8V36h-8zM47 43c19 15 36 33 55 52 9 9 15 15 22 18l-5 8c-11-5-21-16-31-26-17-17-31-31-48-44zM110 109l13 4-7 10z"/></g>
+  <text x="505" y="151" fill="#FFFFFF" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="400" letter-spacing="16">NOIRÉ</text>
+  <text x="510" y="195" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="13" letter-spacing="4">MAISON DE PARFUM</text>
+</svg>

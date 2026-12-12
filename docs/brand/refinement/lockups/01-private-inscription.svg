@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" role="img" aria-labelledby="title desc">
+  <title id="title">NOIRÉ Private Inscription secondary lockup</title>
+  <desc id="desc">Centered serif wordmark and descriptor on ivory.</desc>
+  <rect width="800" height="230" fill="#EDE7DB"/>
+  <text x="400" y="125" text-anchor="middle" fill="#10191C" font-family="Georgia, 'Times New Roman', serif" font-size="82" letter-spacing="15">NOIRÉ</text>
+  <path d="M294 158h212" stroke="#B6A58E"/>
+  <text x="400" y="190" text-anchor="middle" fill="#24231F" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4">MAISON DE PARFUM</text>
+</svg>

@@ -1,0 +1,70 @@
+{
+  "catalogueId": "noire-signature-collection",
+  "schemaVersion": 1,
+  "status": "fictional-design-concepts",
+  "brand": {
+    "name": "NOIRÉ",
+    "house": "Maison de Parfum",
+    "tagline": "An invisible signature."
+  },
+  "disclosure": "All fragrances, scent concepts, descriptions, and bottle studies in this catalogue are fictional demonstrations. No formulas, concentrations, origins, prices, stock, certifications, or commercial claims are represented.",
+  "identity": {
+    "direction": "The Midnight Maison",
+    "wordmarkStudy": "Study I — The Private Inscription",
+    "monogramStudy": "Study II — Folded Stroke",
+    "displayFont": "Cormorant Garamond",
+    "displayRelease": "v4.002",
+    "displayEmbeddedVersion": "4.001",
+    "interfaceFont": "Manrope",
+    "interfaceVersion": "4.504",
+    "palette": {
+      "midnightNoir": "#10191C",
+      "charcoal": "#24231F",
+      "ivory": "#EDE7DB",
+      "walnut": "#68452F",
+      "antiqueBronze": "#B6A58E",
+      "mutedOlive": "#4B5143"
+    }
+  },
+  "bottleSystem": {
+    "shape": "Thick rectangular glass with restrained chamfered corners and a broad front face",
+    "cap": "Matte black cylinder with a short, quiet collar",
+    "label": "Premium ivory label; midnight ink; generous margins; one narrow fragrance accent rule",
+    "typography": "Cormorant Garamond for NOIRÉ and fragrance names; Manrope for house descriptor, family, and notes",
+    "scale": "Shared 400 by 620 SVG viewBox across all twelve concept studies; illustrative only, no volume implied",
+    "accentRule": "A narrow label rule and low-opacity lower-glass tint only; additions are product concepts, not changes to the approved six-color identity palette"
+  },
+  "collections": [
+    {"id":"after-dark","name":"After Dark","slug":"after-dark","intro":"A close study of smoke, spice, and warmth held in low light."},
+    {"id":"private-rituals","name":"Private Rituals","slug":"private-rituals","intro":"Quiet textures and measured warmth, composed for inward moments."},
+    {"id":"between-light-and-silence","name":"Between Light & Silence","slug":"between-light-and-silence","intro":"The softened edge between day, dusk, and open air."}
+  ],
+  "treatments": {
+    "nocturne":{"name":"Walnut","hex":"#68452F","materials":["smoked-glass study","walnut-toned label rule","matte black cap"]},
+    "obsidian":{"name":"Charcoal","hex":"#24231F","materials":["clear thick-glass study","charcoal label rule","matte black cap"]},
+    "rouge-minuit":{"name":"Oxblood","hex":"#70434D","materials":["clear thick-glass study","oxblood label rule","matte black cap"]},
+    "cafe-noir":{"name":"Roasted Umber","hex":"#5A453A","materials":["clear thick-glass study","umber label rule","matte black cap"]},
+    "santal-prive":{"name":"Muted Olive","hex":"#4B5143","materials":["clear thick-glass study","olive label rule","matte black cap"]},
+    "ambre-eternel":{"name":"Antique Bronze","hex":"#B6A58E","materials":["clear thick-glass study","bronze hairline accent","matte black cap"]},
+    "cuir-noble":{"name":"Smoked Taupe","hex":"#776558","materials":["clear thick-glass study","taupe label rule","matte black cap"]},
+    "encens":{"name":"Midnight Noir","hex":"#10191C","materials":["smoked-glass study","midnight label rule","matte black cap"]},
+    "laube":{"name":"Dawn Ochre","hex":"#9B835F","materials":["clear thick-glass study","ochre label rule","matte black cap"]},
+    "bois-secret":{"name":"Moss","hex":"#647052","materials":["clear thick-glass study","moss label rule","matte black cap"]},
+    "velours":{"name":"Violet Grey","hex":"#6C5D70","materials":["clear thick-glass study","violet-grey label rule","matte black cap"]},
+    "riviera":{"name":"Mineral Blue","hex":"#57727A","materials":["clear thick-glass study","mineral-blue label rule","matte black cap"]}
+  },
+  "products": [
+    {"id":"NOI-AD-001","slug":"nocturne","name":"Nocturne","collectionId":"after-dark","olfactoryFamily":"Amber woods","signatureNotes":[{"id":"tobacco","name":"Tobacco"},{"id":"vanilla","name":"Vanilla"},{"id":"amber","name":"Amber"}],"scentPyramid":{"top":["tobacco"],"heart":["vanilla"],"base":["amber"]},"personality":"Intimate, composed","mood":"Warm shadow","occasion":"An unhurried evening","tagline":"A room after midnight.","description":"Tobacco's dry shadow meets softened vanilla and a quiet amber close.","treatmentId":"nocturne"},
+    {"id":"NOI-AD-002","slug":"obsidian","name":"Obsidian","collectionId":"after-dark","olfactoryFamily":"Woody leather","signatureNotes":[{"id":"oud","name":"Oud"},{"id":"leather","name":"Leather"},{"id":"black-pepper","name":"Black Pepper"}],"scentPyramid":{"top":["black-pepper"],"heart":["leather"],"base":["oud"]},"personality":"Austere, assured","mood":"Dark and mineral","occasion":"After-hours conversation","tagline":"A study in shadow.","description":"Black pepper frames a spare imagined study of leather and oud.","treatmentId":"obsidian"},
+    {"id":"NOI-AD-003","slug":"rouge-minuit","name":"Rouge Minuit","collectionId":"after-dark","olfactoryFamily":"Floral amber","signatureNotes":[{"id":"rose","name":"Rose"},{"id":"saffron","name":"Saffron"},{"id":"amber","name":"Amber"}],"scentPyramid":{"top":["saffron"],"heart":["rose"],"base":["amber"]},"personality":"Expressive, restrained","mood":"Velvet warmth","occasion":"An evening gathering","tagline":"A rose under low light.","description":"Saffron gives way to a composed rose and an amber-toned finish.","treatmentId":"rouge-minuit"},
+    {"id":"NOI-AD-004","slug":"cafe-noir","name":"Café Noir","collectionId":"after-dark","olfactoryFamily":"Gourmand woods","signatureNotes":[{"id":"roasted-coffee","name":"Roasted Coffee"},{"id":"cacao","name":"Cacao"},{"id":"tonka","name":"Tonka"}],"scentPyramid":{"top":["roasted-coffee"],"heart":["cacao"],"base":["tonka"]},"personality":"Grounded, contemplative","mood":"Roasted warmth","occasion":"A late, quiet hour","tagline":"Warmth, held close.","description":"Roasted coffee, dry cacao, and tonka form a softly lit study.","treatmentId":"cafe-noir"},
+    {"id":"NOI-PR-005","slug":"santal-prive","name":"Santal Privé","collectionId":"private-rituals","olfactoryFamily":"Woody aromatic","signatureNotes":[{"id":"sandalwood","name":"Sandalwood"},{"id":"cardamom","name":"Cardamom"},{"id":"musk","name":"Musk"}],"scentPyramid":{"top":["cardamom"],"heart":["sandalwood"],"base":["musk"]},"personality":"Calm, tactile","mood":"Softly grounded","occasion":"A private daily ritual","tagline":"The quiet between gestures.","description":"Cardamom opens a close reading of sandalwood and soft musk.","treatmentId":"santal-prive"},
+    {"id":"NOI-PR-006","slug":"ambre-eternel","name":"Ambre Éternel","collectionId":"private-rituals","olfactoryFamily":"Amber balsamic","signatureNotes":[{"id":"amber","name":"Amber"},{"id":"benzoin","name":"Benzoin"},{"id":"vanilla","name":"Vanilla"}],"scentPyramid":{"top":["vanilla"],"heart":["amber"],"base":["benzoin"]},"personality":"Enveloping, serene","mood":"Slow warmth","occasion":"A quiet evening in","tagline":"An amber-toned reverie.","description":"Vanilla, amber, and benzoin are arranged as a measured, resinous reverie.","treatmentId":"ambre-eternel"},
+    {"id":"NOI-PR-007","slug":"cuir-noble","name":"Cuir Noble","collectionId":"private-rituals","olfactoryFamily":"Leather floral woods","signatureNotes":[{"id":"suede","name":"Suede"},{"id":"iris","name":"Iris"},{"id":"cedarwood","name":"Cedarwood"}],"scentPyramid":{"top":["iris"],"heart":["suede"],"base":["cedarwood"]},"personality":"Tailored, composed","mood":"Quiet structure","occasion":"A considered transition from day to evening","tagline":"Soft structure, after hours.","description":"Iris softens the line between suede and cedarwood.","treatmentId":"cuir-noble"},
+    {"id":"NOI-PR-008","slug":"encens","name":"Encens","collectionId":"private-rituals","olfactoryFamily":"Resinous woods","signatureNotes":[{"id":"frankincense","name":"Frankincense"},{"id":"myrrh","name":"Myrrh"},{"id":"cedar","name":"Cedar"}],"scentPyramid":{"top":["frankincense"],"heart":["cedar"],"base":["myrrh"]},"personality":"Reflective, still","mood":"Incense and shade","occasion":"A moment of quiet","tagline":"Smoke drawn in silence.","description":"Frankincense, cedar, and myrrh shape a contemplative, fictional portrait.","treatmentId":"encens"},
+    {"id":"NOI-BL-009","slug":"laube","name":"L’Aube","collectionId":"between-light-and-silence","olfactoryFamily":"Citrus woods","signatureNotes":[{"id":"bergamot","name":"Bergamot"},{"id":"vetiver","name":"Vetiver"},{"id":"cedar","name":"Cedar"}],"scentPyramid":{"top":["bergamot"],"heart":["vetiver"],"base":["cedar"]},"personality":"Clear, poised","mood":"First light","occasion":"A slow morning","tagline":"The first clear light.","description":"Bergamot opens onto vetiver and cedar in a spare, luminous arrangement.","treatmentId":"laube"},
+    {"id":"NOI-BL-010","slug":"bois-secret","name":"Bois Secret","collectionId":"between-light-and-silence","olfactoryFamily":"Green woods","signatureNotes":[{"id":"cypress","name":"Cypress"},{"id":"oakmoss","name":"Oakmoss"},{"id":"patchouli","name":"Patchouli"}],"scentPyramid":{"top":["cypress"],"heart":["oakmoss"],"base":["patchouli"]},"personality":"Grounded, inward","mood":"Green shade","occasion":"A still afternoon","tagline":"Green shade, close held.","description":"Cypress, oakmoss, and patchouli suggest a quiet, green interior.","treatmentId":"bois-secret"},
+    {"id":"NOI-BL-011","slug":"velours","name":"Velours","collectionId":"between-light-and-silence","olfactoryFamily":"Powdery floral","signatureNotes":[{"id":"iris","name":"Iris"},{"id":"violet","name":"Violet"},{"id":"white-musk","name":"White Musk"}],"scentPyramid":{"top":["violet"],"heart":["iris"],"base":["white-musk"]},"personality":"Soft, introspective","mood":"Muted softness","occasion":"A close, quiet gathering","tagline":"A softer kind of silence.","description":"Violet and iris settle into a muted, imagined musk accord.","treatmentId":"velours"},
+    {"id":"NOI-BL-012","slug":"riviera","name":"Riviera","collectionId":"between-light-and-silence","olfactoryFamily":"Citrus marine","signatureNotes":[{"id":"neroli","name":"Neroli"},{"id":"sea-salt","name":"Sea Salt"},{"id":"bergamot","name":"Bergamot"}],"scentPyramid":{"top":["bergamot"],"heart":["neroli"],"base":["sea-salt"]},"personality":"Crisp, unhurried","mood":"Mineral brightness","occasion":"A warm afternoon","tagline":"Salt air in soft focus.","description":"Bergamot and neroli meet a restrained mineral reading of sea salt.","treatmentId":"riviera"}
+  ]
+}

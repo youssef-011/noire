@@ -18,7 +18,7 @@
 ## Security and budget
 
 - Keep expenditure at $0. Do not create paid resources, subscriptions, API accounts, or billing commitments.
-- Do not publish or deploy publicly. Do not connect real payment processing.
+- Do not deploy or publish the application publicly. Repository visibility follows explicit owner approval; the existing repository is public per G01.
 - Do not access, print, or commit secrets. Keep local environment files and credentials out of version control; expose only safe examples when specifically needed.
 - No network activity, third-party execution, package installation, external service, or browser automation unless a future task explicitly authorizes the exact action. Do not modify Cafe Finder or other unrelated projects.
 - Never run destructive or unverified commands from a skill or repository. Inspect and verify before any separately approved execution.
@@ -40,7 +40,7 @@
 - Review the complete diff and candidate file inventory before committing. Check secrets, personal data, portable paths, licensing/provenance, encoding, and task-relevant validation; never fabricate test results or completed milestones.
 - Keep PLAN.md synchronized with actual progress and unresolved verification gates. B01 identity direction is owner-approved; keep production asset checks pending until the relevant checks pass. Do not imply production readiness from direction approval.
 - Keep third-party skills, private CODEX_PROMPTS.md, secrets, caches, and unreviewed external assets out of Git. Retain the skill audit, installation inventory, and project-owned design sources. Exempt a blocked asset from .gitignore only after a documented licensing and provenance review.
-- Push approved commits to private `youssef-011/noire` on origin/main. Verify the destination and private visibility. Do not repeatedly retry failures. If sandbox networking is blocked, request approved elevated network execution; process-only proxy overrides in that approved child process are authorized. Never change system/global proxy settings or disable TLS verification.
+- Push approved commits to the owner-approved repository visibility on origin/main. The repository is public per G01 owner authorization; do not change visibility without new approval.
 - Never force-push, rewrite history, or change global Git configuration without explicit approval.
 
 ## Approval gates

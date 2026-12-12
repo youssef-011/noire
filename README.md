@@ -6,7 +6,7 @@ NOIRÉ is a fictional luxury fragrance house and the concept for a commercially 
 
 ## Status
 
-F00 is accepted. The owner approved The Midnight Maison identity and the displayed desktop variants on 2026-12-12. Editable SVG masters are preserved; mobile, physical packaging, native favicon sizes, and outlined production exports remain unverified. B01 identity selection is closed without a claim of full production readiness. GitHub version control is established at youssef-011/noire on main. No application code, dependencies, technology stack, real payment processing, or public deployment has been selected or created.
+F00 is accepted. B01 identity selection is approved and closed. B02 has a twelve-fragrance fictional collection design system prepared for owner review; no production product specifications or application code are claimed. See [product design system](docs/products/PRODUCT_DESIGN_SYSTEM.md) and [local collection review](docs/brand/collections/signature-collection-review.html). GitHub version control is established at youssef-011/noire on main.
 
 ## Demonstration scope
 

@@ -53,3 +53,8 @@ Selected logo contrast calculations are recorded in [the identity specification]
 ## Current approval status
 
 The Midnight Maison direction, Study I wordmark, Study II monogram, palette, typography, and tagline are approved by the owner for the displayed desktop identity. Identity selection is closed. Responsive/mobile, physical packaging, native favicon, and outlined production checks remain open and are carried into later phases. Trademark and domain availability remain unverified.
+
+
+## B02 — The Signature Collection
+
+The owner-approved Midnight Maison identity is carried through a shared bottle system for twelve fictional fragrance concepts in three collection chapters. The bottle studies use thick rectangular glass, a matte black cylindrical cap, an ivory label, a shared scale, and one restrained product accent. The approved wordmark, monogram, typography, six-color palette, and tagline are unchanged. Product names, copy, notes, and treatment references are maintained in the [JSON catalogue](data/catalogue/signature-collection.json); the [product design system](docs/products/PRODUCT_DESIGN_SYSTEM.md) documents their concept-only status. The [local review](docs/brand/collections/signature-collection-review.html) and editable SVG studies are ready for owner review. B02 remains pending visual approval; no commercial claims, formulas, pricing, stock, origin, or production specifications are defined.

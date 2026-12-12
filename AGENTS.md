@@ -33,11 +33,14 @@
 
 ## Git workflow
 
+- Codex owns routine Git operations: inspect status and changes, perform task verification and secret/licensing checks, prepare Conventional Commits for approved milestones, push them, and compare remote main with the local commit SHA. Do not delegate routine Git work to the user.
+- Verify CI status after pushes once CI is introduced; report failures or pending checks accurately. Keep PLAN.md synchronized with verified progress. Request user action only for necessary authentication or explicit permission.
+
 - Keep one approved task per logical commit, using Conventional Commit messages. The initial baseline records the actual existing state; never fabricate historical commits or backdate work.
 - Review the complete diff and candidate file inventory before committing. Check secrets, personal data, portable paths, licensing/provenance, encoding, and task-relevant validation; never fabricate test results or completed milestones.
 - Keep PLAN.md synchronized with actual progress and unresolved verification gates. B01 remains pending font acquisition and visual QA until those checks genuinely pass.
 - Keep third-party skills, private CODEX_PROMPTS.md, secrets, caches, and unreviewed external assets out of Git. Retain the skill audit, installation inventory, and project-owned design sources. Exempt a blocked asset from .gitignore only after a documented licensing and provenance review.
-- Push approved commits to the private origin/main when connectivity permits. Verify the repository owner, name, and private visibility before the first push. Stop on an existing unrelated repository or network/authentication failure; do not repeatedly retry or change proxy settings.
+- Push approved commits to private `youssef-011/noire` on origin/main. Verify the destination and private visibility. Do not repeatedly retry failures. If sandbox networking is blocked, request approved elevated network execution; process-only proxy overrides in that approved child process are authorized. Never change system/global proxy settings or disable TLS verification.
 - Never force-push, rewrite history, or change global Git configuration without explicit approval.
 
 ## Approval gates

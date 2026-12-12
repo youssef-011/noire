@@ -6,7 +6,7 @@ NOIRÉ is a fictional luxury fragrance house and the concept for a commercially 
 
 ## Status
 
-F00 is accepted. Brand exploration and refinement are preserved; B01 remains pending font acquisition and rendered visual QA. G00 establishes the local version-control baseline; GitHub setup is pending connectivity. No application code, dependencies, technology stack, real payment processing, or public deployment has been selected or created.
+F00 is accepted. Brand exploration and refinement are preserved; B01 remains pending font acquisition and rendered visual QA. Private GitHub version control is established at youssef-011/noire on main. No application code, dependencies, technology stack, real payment processing, or public deployment has been selected or created.
 
 ## Demonstration scope
 

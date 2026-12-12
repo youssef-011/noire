@@ -2,7 +2,7 @@
 
 Phases are checkpoints, not authorization to begin implementation. Define task-level work when a phase is approved.
 
-**G00 — Version control:** Initial local baseline prepared on main. GitHub lookup failed through the configured proxy; remote existence/authentication, private repository creation, and push remain pending. See [manual completion steps](docs/research/G00_GIT_SETUP.md). This baseline records existing work together and does not invent historical milestones.
+**G00 / G00.1 — Version control:** Private repository `youssef-011/noire` created with main as default branch. Baseline `9d487000f461c21379931bfe029d444239d7a79b` pushed and verified against remote main. Codex owns routine commits, pushes, remote verification, and CI checks when introduced. See [setup record](docs/research/G00_GIT_SETUP.md). B01 remains pending; B02 has not started.
 
 **Current gate — B01.3 pending:** Local inspection found only README.md in assets/brand/fonts; the acquired fonts and notices are not visible in this workspace. Font-loaded browser QA, label/carton review, small-size validation, and final visual approval are incomplete. See [remaining verification steps](docs/brand/B01_3_VISUAL_QA.md). B01 is not finalized; B02 has not started.
 

@@ -1,5 +1,13 @@
 # G00 Git foundation
 
+## G00.1 completion
+
+Approved elevated execution with HTTP_PROXY, HTTPS_PROXY, and ALL_PROXY cleared only in the child process restored connectivity. Existing GitHub CLI keyring authentication verified as youssef-011. No global/system proxy, TLS, or credential settings were changed. No sufficient repository-management connector was available; GitHub CLI was used.
+
+Repository lookup returned 404; `https://github.com/youssef-011/noire` was then created and verified private, with default branch main. Origin uses its HTTPS URL. Baseline `9d487000f461c21379931bfe029d444239d7a79b` was pushed unchanged and independently matched to remote main through the GitHub API. The responsibility/documentation update is a separate subsequent commit. No CI is introduced. B01 remains pending and B02 is unstarted. Cost: $0.
+
+The original G00 blocker and manual fallback below are retained as historical context; routine operations now belong to Codex and do not require manual user execution.
+
 The workspace was not inside any Git repository. Local author configuration resolves to `youssef-011` and the GitHub noreply address `212447366+youssef-011@users.noreply.github.com`; global configuration is unchanged.
 
 Baseline scope: project documentation, skill audit and SHA-256 installation inventory, and original SVG/HTML design review artifacts. Third-party skill installations, private prompts, secrets, caches, font binaries/notices awaiting provenance review, and unreviewed external media are excluded. Machine-specific documentation paths were made portable. No acquired fonts were present during this review. B01 remains pending font acquisition and genuine visual QA.

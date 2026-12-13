@@ -1,0 +1,13 @@
+{% extends "studio/base.html" %}
+{% block workspace %}
+<h1>Orders</h1>
+<form class="studio-filter" method="get">
+  <label for="status">Order status</label>
+  <select id="status" name="status"><option value="">All statuses</option>
+    {% for key,label in statuses %}<option value="{{ key }}" {% if selected == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button>Filter</button>{% if selected %}<a href="{% url 'studio-orders' %}">Clear</a>{% endif %}
+</form>
+{% include "studio/order_table.html" with rows=page %}
+{% include "studio/pages.html" %}
+{% endblock %}

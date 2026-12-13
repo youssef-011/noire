@@ -4,7 +4,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **G00 / G00.1 — Version control:** Repository youssef-011/noire on main; G00 baseline and subsequent approved progress are pushed and remote-verified. See [setup record](docs/research/G00_GIT_SETUP.md).
 
-**Current gate — E03 owner review.** E02 is accepted as the functional baseline. D02 remains the visual baseline. The owner approved [A01](docs/architecture/A01_ARCHITECTURE.md) for local development and fictional demonstration. B03 remains open.
+**Current gate — E04 owner review.** The owner approved E03 after manually completing checkout and verifying the order in Studio. D02 remains the visual baseline. The owner approved [A01](docs/architecture/A01_ARCHITECTURE.md) for local development and fictional demonstration. B03 remains open.
 
 **E02.1 review.** The owner signed in to live Studio and verified 12 products, 24 variants, 144 inventory units and zero orders. Carry forward hero crop review, missing collection and product photography, the duplicate-disclosure check, and final visual accessibility review.
 
@@ -18,7 +18,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 | **P — Product Strategy** | Define the reusable platform, audiences, business workflows, demo content, and boundaries without unsupported claims. | **P01 first-release scope owner-approved for D01.** MoSCoW scope, journeys, rules, acceptance criteria, and commercial gaps are in [P01](docs/product/P01_PRODUCT_STRATEGY.md). Exact demo values and policies remain open. |
 | **D — UX/UI Design** | Storefront and Studio experience. | D01 approved. D02 accepted as the implementation baseline. Hero cropping, collection and product photography, duplicate footer disclosure and final visual accessibility review remain open. |
 | **A — Architecture** | Choose platform architecture from the approved product and UX requirements. | A01 approved for local development and fictional demonstration. |
-| **E — Engineering** | Implement the approved commerce platform in incremental milestones. | E01 and E02 accepted. E03 guest bag, simulated checkout and private confirmation await owner review. Studio remains read-only. Operational editing requires later authorization. |
+| **E — Engineering** | Implement the approved commerce platform in incremental milestones. | E01 through E03 accepted. E04 catalogue, inventory and order operations await owner review. |
 | **Q — Quality Assurance** | Verify accessibility, behavior, security, performance, and presentation. | Planned; verify native favicon sizes, mobile rendering, font loading, and production exports. |
 | **C — Commercial Presentation** | Prepare the fictional demonstration for review without public deployment or paid resources. | Planned; use curated, consistent AI-generated demo product imagery only after review. Retain fictional disclosure; physical packaging, print, and production photography are not required for the platform demonstration. |
 
@@ -30,5 +30,6 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 4. **E01 — Engineering:** Verified hash-locked installation, loopback startup, migrations, repeatable 3/12/24 seed, constraint tests, domain type checks and an independent database restore. Owner accepted E01. Synthetic retention applies only to disposable demo data. Automatic cleanup remains deferred.
 5. **E02 — Discovery and Studio.** Owner accepted database-backed discovery and protected Studio access.
 6. **E03 — Guest commerce.** Verified bag edits, server pricing, decline and retry, session-bound receipts and Studio visibility on disposable data. Tested rollback, stale reviews, replay, SQLite contention and last-unit competition. Chromium covered 1440, 768 and 390 px.
+7. **E04 — Studio operations.** Administrator forms manage products, sizes, prices and collection ordering. Inventory corrections require a reason. Order changes record the operator and previous status. Cancellation restores recorded debits once in the same transaction. Isolated tests covered permissions, CSRF, validation, rollback and concurrent edits and cancellations. Chromium verified the workflows at 1440, 768 and 390 px. See [Studio operations](README.md#studio-operations).
 
 Minimum remaining brand work: mobile logo/favicon and contrast checks for actual UI use, font licensing and load verification in the chosen implementation, and twelve consistent fictional product images with provenance, crop, alt-text, and disclosure review. No 3D or physical packaging deliverable is a prerequisite.

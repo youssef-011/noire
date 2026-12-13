@@ -112,6 +112,7 @@ class StockAdjustment(models.Model):
     line = models.ForeignKey(OrderLine, null=True, on_delete=models.PROTECT)
     event_key = models.CharField(max_length=120, unique=True)
     reason = models.CharField(max_length=16)
+    note = models.CharField(max_length=180, null=True, blank=True)
     delta = models.IntegerField()
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)

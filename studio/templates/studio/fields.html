@@ -1,0 +1,20 @@
+{% if form.errors %}
+  <div class="studio-error" role="alert">
+    {% if form.non_field_errors %}{{ form.non_field_errors }}{% else %}Correct the highlighted fields before saving.{% endif %}
+    {% for field in form.hidden_fields %}{{ field.errors }}{% endfor %}
+    {% if conflict %}<a href="{{ request.path }}">Reload current record</a>{% endif %}
+  </div>
+{% endif %}
+{% csrf_token %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+  <div class="field{% if field.errors %} invalid{% endif %}">
+    {% if field.field.widget.input_type == "checkbox" %}
+      <label class="check">{{ field }} {{ field.label }}</label>
+    {% else %}
+      {{ field.label_tag }}{{ field }}
+    {% endif %}
+    {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+    {{ field.errors }}
+  </div>
+{% endfor %}

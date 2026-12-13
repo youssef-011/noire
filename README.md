@@ -34,15 +34,17 @@ The seed uses the catalogue and prototype prices. Opening balances of eight 50 m
 
 ## Local storefront and Studio
 
-Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for the read-only operations view. Product sizes have shareable URLs, for example `/fragrances/nocturne/?size=100`.
+Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for store administration. Product sizes have shareable URLs, for example `/fragrances/nocturne/?size=100`.
 
 ### Guest demo orders
 
-For an existing E02 installation, run `& $python manage.py migrate` before starting the updated server. The migration adds synthetic delivery records and protects saved order prices. The existing catalogue needs no reseeding.
+For an existing installation, run `& $python manage.py migrate` before starting the updated server. E03 adds synthetic delivery records and protects saved order prices. E04 adds display ordering and stock correction notes. The existing catalogue needs no reseeding.
 
 Choose a size and quantity, then use `/bag/` and `/checkout/`. Contact and delivery options are fictional presets. A simulated decline preserves the bag. Approval creates a confirmed order in Studio and reduces stock in the active database. The receipt URL works only in the originating session. There is no payment processor or fulfillment integration.
 
 The signed checkout review lasts one hour. Changes to items, prices, shipping, currency or availability require review. Retrying an identical submission returns its recorded outcome. A busy database returns HTTP 503 with the original review for retry. Run `& $python manage.py test` to exercise these flows and the independent SQLite races on disposable databases.
+
+### Studio operations
 
 For initial local administrator setup, use a second PowerShell window at the repository root. Use the same virtual environment and set the required environment secret as described above. Run the interactive command below, choose your own username and strong password, and leave the optional email blank. The account is stored only in this local database.
 
@@ -51,3 +53,7 @@ For initial local administrator setup, use a second PowerShell window at the rep
 ```
 
 Studio accepts active superusers or active staff explicitly assigned to the **Studio administrators** group. Sign-in is limited to five attempts per peer address per five-minute window in the single local process. Sign-out requires a CSRF-protected form submission. Keep the local server bound to loopback.
+
+- **Products and collections.** Create or edit listings, assign collection membership and set display order. Lower numbers appear first. Codes, URL slugs and bottle sizes stay fixed after creation. Edit each SKU and price separately. Hide a product or retire a size to preserve its history.
+- **Inventory.** New sizes start at zero. Enter a signed quantity change and reason. Check the variant history for the operator, timestamp, sales and returns. Reload a conflicting record and reconcile your draft before resubmitting.
+- **Orders.** Filter by status, open the reference, select the next status and confirm. Checkout confirms orders. Studio advances Confirmed → Processing → Shipped → Delivered. Pending, Confirmed and Processing may move to Cancelled. Cancellation returns only recorded sale quantities, including retired sizes. Delivered and Cancelled are final.

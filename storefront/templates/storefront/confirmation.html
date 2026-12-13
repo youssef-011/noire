@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load merchandise %}
-{% block title %}Order confirmed — {{ brand.brand_name }}{% endblock %}
+{% block title %}Order {{ order.status }} — {{ brand.brand_name }}{% endblock %}
 {% block content %}
 <section class="section commerce-page">
   <p class="kicker">Simulated order</p>
-  <h1>Order confirmed</h1>
+  <h1>Order {{ order.status }}</h1>
   <p class="reference">Reference <strong>{{ order.reference }}</strong></p>
   <div class="commerce-grid">
     <div>

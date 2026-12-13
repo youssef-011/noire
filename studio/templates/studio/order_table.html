@@ -1,0 +1,14 @@
+{% load merchandise %}
+{% if rows %}
+<table class="records" aria-label="Orders">
+  <thead><tr><th scope="col">Reference</th><th scope="col">Placed · UTC</th><th scope="col">Status</th><th scope="col">Total</th></tr></thead>
+  <tbody>{% for order in rows %}
+    <tr>
+      <th scope="row"><a href="{% url 'studio-order' order.reference %}">{{ order.reference }}</a></th>
+      <td data-label="Placed · UTC">{{ order.created_at|date:"d M Y · H:i" }}</td>
+      <td data-label="Status"><strong>{{ order.get_status_display }}</strong></td>
+      <td data-label="Total">{{ order.currency }} {{ order.total_cents|money }}</td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% elif selected %}<p>No orders match this status.</p>{% else %}<p>No demonstration orders have been recorded.</p>{% endif %}

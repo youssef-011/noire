@@ -1,7 +1,17 @@
-{% extends "studio/base.html" %}{% load merchandise %}
-{% block content %}<section class="section"><p class="kicker">Fictional store · Read-only</p><h1>Operations overview</h1>
-<dl class="metrics"><div><dt>Catalogue products</dt><dd>{{ products }}</dd></div><div><dt>Variants</dt><dd>{{ variants.count }}</dd></div>
-<div><dt>Inventory units</dt><dd>{{ variants.units }}</dd></div><div><dt>Orders</dt><dd>{{ orders }}</dd></div></dl>
-<h2>Recent orders</h2>{% if recent %}<ul>{% for o in recent %}<li>{{ o.reference }} · {{ o.get_status_display }} · {{ o.currency }} {{ o.total_cents|money }}</li>{% endfor %}</ul>{% else %}<p>No demonstration orders have been recorded.</p>{% endif %}
-<h2>Collection inventory</h2><table><thead><tr><th scope="col">Collection</th><th scope="col">Products</th></tr></thead><tbody>
-{% for c in chapters %}<tr><th scope="row">{{ c.name }}</th><td>{{ c.count }}</td></tr>{% endfor %}</tbody></table></section>{% endblock %}
+{% extends "studio/base.html" %}
+{% block workspace %}
+<h1>Operations overview</h1>
+<dl class="metrics">
+  <div><dt>Products</dt><dd><a href="{% url 'studio-products' %}">{{ products }}</a></dd></div>
+  <div><dt>Variants</dt><dd>{{ variants.count }}</dd></div>
+  <div><dt>Inventory units</dt><dd><a href="{% url 'studio-inventory' %}">{{ variants.units }}</a></dd></div>
+  <div><dt>Orders</dt><dd><a href="{% url 'studio-orders' %}">{{ orders }}</a></dd></div>
+</dl>
+<div class="work-heading"><h2>Recent orders</h2><a href="{% url 'studio-orders' %}">All orders →</a></div>
+{% include "studio/order_table.html" with rows=recent %}
+<div class="work-heading"><h2>Collections</h2><a href="{% url 'studio-collections' %}">Manage collections →</a></div>
+<table aria-label="Collection inventory">
+  <thead><tr><th scope="col">Collection</th><th scope="col">Products</th></tr></thead>
+  <tbody>{% for c in chapters %}<tr><th scope="row"><a href="{% url 'collection-edit' c.pk %}">{{ c.name }}</a></th><td>{{ c.count }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

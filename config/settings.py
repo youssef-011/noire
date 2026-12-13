@@ -26,7 +26,9 @@ MIDDLEWARE = [
 ]
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
               "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
-              "OPTIONS": {"context_processors": ["django.template.context_processors.request", "commerce.branding.presentation.brand_context"]}}]
+              "OPTIONS": {"context_processors": ["django.template.context_processors.request",
+                                                 "django.contrib.messages.context_processors.messages",
+                                                 "commerce.branding.presentation.brand_context"]}}]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": DATA_DIR / "noire.sqlite3",
                          "OPTIONS": {"timeout": 5, "transaction_mode": "IMMEDIATE"}}}

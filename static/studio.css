@@ -1,0 +1,129 @@
+/* Studio shares the storefront ink, paper and type, with denser controls. */
+.studio {
+  --edge: clamp(1.1rem, 4.5vw, 5rem);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.studio-header, .operations, .studio-header nav, .work-heading, .studio-filter, .controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.studio-header, .work-heading { justify-content: space-between; }
+.studio-header {
+  padding: .8rem var(--edge);
+  color: var(--surface);
+  background: var(--ink);
+}
+.studio-header nav { gap: 1.5rem; font-size: .85rem; }
+.studio-signature { display: flex; gap: 1rem; align-items: center; text-decoration: none; }
+.studio-signature span { font: 400 1.85rem/1 var(--display); letter-spacing: .16em; }
+.studio .studio-header button { border-color: var(--rule); padding: .52rem 1rem; }
+.studio-header :focus-visible { outline-color: var(--surface); box-shadow: none; }
+.operations {
+  padding-inline: var(--edge);
+  gap: 0 clamp(.9rem, 3.2vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.operations a {
+  padding-block: .95rem;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+.operations a[aria-current] { color: var(--accent); border-bottom-color: currentColor; }
+.operations a:hover, .studio button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.workspace { max-width: 91rem; margin: 0 auto; padding: 2.2rem var(--edge) 5rem; }
+.workspace > .kicker { margin: 0 0 .6rem; color: var(--focus); }
+.studio h1 { font-size: clamp(1.65rem, 3.4vw, 2.35rem); letter-spacing: -.035em; }
+.studio h2 { margin: 2rem 0 .85rem; letter-spacing: -.02em; }
+.work-heading { margin: 0 0 1.4rem; }
+.work-heading > h2 { margin: 0; }
+.work-heading > a:not(.action), .controls a { color: var(--accent); }
+.studio .metrics { margin: 1.8rem 0 2.4rem; padding-block: 1.4rem; }
+.studio .metrics dd { font-size: 2.1rem; font-weight: 600; line-height: 1.35; }
+.metrics a { text-decoration-thickness: 1px; text-underline-offset: .1em; }
+.studio .workspace table { width: 100%; }
+.studio thead th {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--focus);
+  border-top: 1px solid var(--rule);
+}
+.studio :is(td, th) { padding: .95rem .65rem; }
+.studio tbody th { font-weight: 600; }
+.studio tbody tr:focus-within, .studio tbody tr:hover { background: color-mix(in srgb, var(--rule) 14%, transparent); }
+.studio table + .work-heading { margin-top: 2.3rem; }
+.studio small { display: block; color: var(--focus); font-size: .82rem; font-weight: 500; margin-top: .2rem; }
+.studio .prices { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.studio a:hover { text-decoration-thickness: 2px; }
+.studio-filter { margin: 1.5rem 0; gap: .7rem; }
+.studio-filter :is(input, select) { max-width: 21rem; }
+.studio :is(input, select, textarea, button, .action) {
+  min-height: 2.8rem;
+  font: 600 .9rem/1.4 var(--body);
+  padding: .65rem 1rem;
+}
+.studio .action { letter-spacing: normal; text-transform: none; }
+.studio :is(input, select, textarea) {
+  background: color-mix(in srgb, var(--surface) 55%, white);
+  border: 1px solid var(--focus);
+  color: var(--ink);
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+}
+.studio :disabled { opacity: .7; }
+.studio textarea { display: block; resize: vertical; }
+.workspace :focus-visible, .studio .login :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.work-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: 1.65rem;
+}
+.work-split > * { border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+.work-split h2:first-child { margin-top: 0; }
+.field { margin-bottom: 1rem; }
+.field label { margin-bottom: .34rem; }
+.field .check { display: flex; align-items: center; gap: .7rem; min-height: 2.6rem; }
+.field input[type="checkbox"] { width: 1.2rem; height: 1.2rem; min-height: 0; accent-color: var(--ink); }
+.studio .links { padding: 0; list-style: none; }
+.studio .links li { border-bottom: 1px solid var(--rule); padding: .8rem 0; }
+.links strong + a { margin-inline-start: .5rem; }
+.links p { margin-block: .4rem; }
+.studio-notice, .studio-error { border-left: 3px solid var(--focus); padding: .65rem 1rem; margin-bottom: 1.2rem; }
+.studio-error, .invalid { color: var(--accent); border-color: currentColor; }
+.invalid :is(input, select, textarea) { border: 2px solid var(--accent); }
+.errorlist { list-style: none; font-size: .9rem; padding: 0; margin: .35rem 0; font-weight: 600; }
+@media (max-width: 850px) {
+  .work-split { grid-template-columns: minmax(0, 1fr); }
+  .workspace { padding-top: 1.5rem; }
+  .operations { font-size: .87rem; }
+  .studio .pagination { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .studio-header nav { gap: .85rem; }
+  .studio-signature { gap: .65rem; }
+  .studio-signature span { font-size: 1.55rem; }
+  .operations { column-gap: .5rem; justify-content: space-between; font-size: .82rem; }
+  .operations a { padding-block: .7rem; }
+  .studio-filter label { width: 100%; }
+  .studio-filter :is(input, select) { flex: 1 1 10rem; }
+  .studio .records, .records tbody { display: block; }
+  .records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .records tr { display: block; border-top: 1px solid var(--rule); padding: .85rem 0; }
+  .studio .records :is(td, th) { display: block; padding: .35rem 0; border: 0; }
+  .studio .records td[data-label] { display: grid; grid-template-columns: 36% minmax(0,1fr); gap: .4rem; }
+  .records td[data-label]::before { content: attr(data-label); font-size: .83rem; color: var(--focus); }
+  .studio .records td[data-label] > * { min-width: 0; }
+  .studio .prices { flex-direction: column; }
+  .studio :is(input, select, textarea) { font-size: 1rem; }
+}
+@media (max-width: 370px) {
+  .operations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: start; }
+  .studio-header nav { flex: 1 0 100%; justify-content: space-between; }
+}

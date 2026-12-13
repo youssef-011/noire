@@ -7,9 +7,14 @@ class Collection(models.Model):
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=120)
     intro = models.TextField()
+    position = models.PositiveSmallIntegerField(default=0)
+
+    def __str__(self):
+        return self.name
 
 
 class Product(models.Model):
+    listing_order = ("collection__position", "collection__code", "position", "code")
     code = models.CharField(max_length=32, unique=True)
     collection = models.ForeignKey(Collection, on_delete=models.PROTECT)
     slug = models.SlugField(unique=True)
@@ -19,6 +24,7 @@ class Product(models.Model):
     description = models.TextField()
     editorial = models.JSONField()
     active = models.BooleanField(default=True)
+    position = models.PositiveSmallIntegerField(default=0)
 
 
 class Variant(models.Model):

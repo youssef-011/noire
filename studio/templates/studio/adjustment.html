@@ -1,0 +1,23 @@
+{% extends "studio/base.html" %}
+{% block workspace %}
+<div class="work-heading"><h1>{{ variant.product.name }} · {{ variant.size_ml }} ml</h1><a href="{% url 'studio-inventory' %}">← Inventory</a></div>
+<p>{{ variant.sku }} · <strong>{{ variant.stock }} units on hand</strong></p>
+<div class="work-split history">
+  <form method="post" class="editor">
+    <h2>Adjust inventory</h2>
+    {% include "studio/fields.html" %}
+    <button {% if conflict %}disabled{% endif %}>Record adjustment</button>
+  </form>
+  <section class="context">
+    <h2>Stock history</h2>
+    <ol class="links">{% for event in page %}
+      <li><strong>{% if event.delta > 0 %}+{% endif %}{{ event.delta }} · {{ event.reason|capfirst }}</strong>
+        {% if event.note %}<p>{{ event.note }}</p>{% endif %}
+        {% if event.line_id %}<a href="{% url 'studio-order' event.line.order.reference %}">Order {{ event.line.order.reference|stringformat:"s"|slice:":8" }}</a>{% endif %}
+        <small>{{ event.created_at|date:"d M Y · H:i" }} UTC · {% if event.actor_id %}Administrator #{{ event.actor_id }}{% else %}System{% endif %}</small>
+      </li>
+    {% empty %}<li>No stock movements recorded.</li>{% endfor %}</ol>
+    {% include "studio/pages.html" %}
+  </section>
+</div>
+{% endblock %}

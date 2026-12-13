@@ -16,12 +16,12 @@ def normalize(value):
 def public_products():
     return Product.objects.filter(active=True).select_related("collection").prefetch_related(
         Prefetch("variant_set", queryset=Variant.objects.filter(active=True).order_by("size_ml"), to_attr="sizes")
-    ).order_by("code")
+    ).order_by(*Product.listing_order)
 
 
 @require_safe
 def home(request):
-    chapters = Collection.objects.annotate(count=Count("product", filter=Q(product__active=True))).filter(count__gt=0).order_by("id")
+    chapters = Collection.objects.annotate(count=Count("product", filter=Q(product__active=True))).filter(count__gt=0).order_by("position", "id")
     return render(request, "storefront/home.html", {"chapters": chapters})
 
 
@@ -46,7 +46,7 @@ def shop(request):
         product.start_price = min((v.price_cents for v in product.sizes), default=None)
     return render(request, "storefront/shop.html", {
         "page": page, "q": query, "collection": collection, "family": family,
-        "chapters": Collection.objects.filter(product__active=True).distinct().order_by("id"),
+        "chapters": Collection.objects.filter(product__active=True).distinct().order_by("position", "id"),
         "families": Product.objects.filter(active=True).values_list("family", flat=True).distinct().order_by("family"),
     })
 

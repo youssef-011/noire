@@ -1,4 +1,4 @@
-"""Run competing checkout commands on independent connections to a disposable SQLite file."""
+"""Run competing commerce commands on independent connections to a disposable SQLite file."""
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -81,6 +81,58 @@ def exercise():
         assert Variant.objects.get(pk=v.pk).stock == initial - 1
 
 
+@override_settings(ALLOWED_HOSTS=["testserver"])
+def studio_races():
+    from django.contrib.auth.models import User
+    from commerce.catalogue.models import Variant
+    from commerce.orders.models import Order, StockAdjustment
+
+    operator = User.objects.create_user("operator", is_superuser=True)
+    clients = [Client(), Client()]
+    for client in clients:
+        client.force_login(operator)
+
+    def race(url, submissions):
+        gate = Barrier(2)
+
+        def worker(pair):
+            client, data = pair
+            try:
+                gate.wait(timeout=5)
+                return client.post(url, data).status_code
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            statuses = list(pool.map(worker, zip(clients, submissions)))
+        assert sorted(statuses) == [302, 409], statuses
+
+    order = Order.objects.latest("pk")
+    line = order.orderline_set.get()
+    variant = line.variant
+    starting_stock = variant.stock
+    cancel = {"expected": "confirmed", "target": "cancelled", "confirm": "on"}
+    race(f"/studio/orders/{order.reference}/", [cancel, cancel])
+    variant.refresh_from_db()
+    assert variant.stock == starting_stock + line.quantity
+    assert StockAdjustment.objects.filter(line=line, reason="return").count() == 1
+    assert order.ordertransition_set.filter(current="cancelled").count() == 1
+
+    inventory = f"/studio/inventory/{variant.pk}/"
+    revision = clients[0].get(inventory).context["form"]["revision"].value()
+    edit = {"revision": revision, "delta": 2, "note": "Stock count"}
+    race(inventory, [edit, edit])
+    assert Variant.objects.get(pk=variant.pk).stock == variant.stock + 2
+    assert StockAdjustment.objects.filter(variant=variant, reason="correction").count() == 1
+
+    prices = f"/studio/products/{variant.product_id}/variants/{variant.pk}/"
+    revision = clients[0].get(prices).context["form"]["revision"].value()
+    data = {"revision": revision, "sku": variant.sku, "active": "on"}
+    race(prices, [dict(data, price="105"), dict(data, price="115")])
+    variant.refresh_from_db()
+    assert variant.price_cents in (10500, 11500)
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as scratch:
         settings.DATABASES["default"]["NAME"] = Path(scratch) / "race.sqlite3"
@@ -91,5 +143,6 @@ if __name__ == "__main__":
         try:
             exercise_locked_retry()
             exercise()
+            studio_races()
         finally:
             connections.close_all()

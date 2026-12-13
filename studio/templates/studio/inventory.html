@@ -1,0 +1,17 @@
+{% extends "studio/base.html" %}
+{% block workspace %}
+<h1>Inventory</h1>
+{% include "studio/filters.html" %}
+<table class="records" aria-label="Stock by variant">
+  <thead><tr><th scope="col">Product</th><th scope="col">SKU</th><th scope="col">On hand</th><th scope="col">Availability</th><th scope="col">Action</th></tr></thead>
+  <tbody>{% for v in page %}
+    <tr>
+      <th scope="row">{{ v.product.name }} · {{ v.size_ml }} ml</th>
+      <td data-label="SKU">{{ v.sku }}</td><td data-label="On hand">{{ v.stock }}</td>
+      <td data-label="Availability">{% if not v.product.active or not v.active %}Hidden{% elif v.stock %}Available{% else %}Out of stock{% endif %}</td>
+      <td><a href="{% url 'stock-adjust' v.pk %}">Adjust &amp; history<span class="sr-only"> for {{ v.product.name }} {{ v.size_ml }} ml</span></a></td>
+    </tr>
+  {% empty %}<tr><td colspan="5">No variants found.</td></tr>{% endfor %}</tbody>
+</table>
+{% include "studio/pages.html" %}
+{% endblock %}

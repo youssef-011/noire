@@ -1,0 +1,38 @@
+{% extends "studio/base.html" %}
+{% load merchandise static %}
+{% block workspace %}
+<div class="work-heading">
+  <h1>{{ heading }}{% if product %} · {{ product.name }}{% endif %}</h1>
+  <a href="{{ back }}">← {% if product %}Product{% else %}{{ section }}{% endif %}</a>
+</div>
+<div class="work-split">
+  <form class="editor" method="post" data-track-edits>
+    {% include "studio/fields.html" %}
+    <div class="controls"><button {% if conflict %}disabled{% endif %}>Save changes</button><a href="{{ back }}">Cancel</a></div>
+  </form>
+  <aside class="context">
+    {% if product %}
+      <h2>Inventory</h2>
+      {% if form.instance.pk %}
+        <p>{{ form.instance.stock }} units on hand</p>
+        <a href="{% url 'stock-adjust' form.instance.pk %}">Adjust inventory →</a>
+      {% else %}<p>New sizes start at zero units. Add stock in Inventory after saving.</p>{% endif %}
+    {% elif section == "Products" %}
+      <h2>Sizes &amp; pricing</h2>
+      {% if form.instance.pk %}
+        <ul class="links">{% for v in variants %}
+          <li><a href="{% url 'variant-edit' form.instance.pk v.pk %}">{{ v.size_ml }} ml · {{ brand.currency }} {{ v.price_cents|money }}</a>
+            <small>{{ v.sku }} · {{ v.active|yesno:"Active,Retired" }}</small></li>
+        {% empty %}<li>No sizes configured.</li>{% endfor %}</ul>
+        {% if variants|length < 2 %}<a href="{% url 'variant-new' form.instance.pk %}">Add size →</a>{% endif %}
+      {% else %}<p>Save the product before adding sizes. Leave it hidden until the listing is ready.</p>{% endif %}
+    {% else %}
+      <h2>Products in this collection</h2>
+      <p>Use the product editor to change membership and display order.</p>
+      <ul class="links">{% for p in members %}<li><a href="{% url 'product-edit' p.pk %}">{{ p.name }}</a><small>Order {{ p.position }} · {{ p.active|yesno:"Published,Hidden" }}</small></li>{% endfor %}</ul>
+      <a href="{% url 'studio-products' %}">Manage products →</a>
+    {% endif %}
+  </aside>
+</div>
+<script defer src="{% static 'studio.js' %}"></script>
+{% endblock %}

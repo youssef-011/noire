@@ -1,0 +1,6 @@
+<form method="get" role="search" class="studio-filter">
+  <label for="q">Search {{ section|lower }}</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Product name or SKU" maxlength="120">
+  <button>Search</button>
+  {% if q %}<a href="{{ request.path }}">Clear</a>{% endif %}
+</form>

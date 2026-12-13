@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ brand.brand_name|default:"NOIRÉ" }} — Maison de Parfum{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'foundation.css' %}">
+{% block styles %}{% endblock %}
 <style>:root{--ink:{{ theme.midnightNoir }};--surface:{{ theme.ivory }};--secondary:{{ theme.charcoal }};--accent:{{ theme.walnut }};--rule:{{ theme.antiqueBronze }};--focus:{{ theme.mutedOlive }};--display:"{{ display }}",Georgia,serif;--body:"{{ interface }}",sans-serif}</style>
 </head><body class="{% block surface %}storefront{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>

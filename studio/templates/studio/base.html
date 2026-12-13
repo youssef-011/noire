@@ -1,7 +1,31 @@
 {% extends "base.html" %}
-{% block title %}{{ brand.brand_name }} Studio{% endblock %}
+{% load static %}
+{% block title %}{{ section|default:"Sign in" }} — {{ brand.brand_name }} Studio{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'studio.css' %}">{% endblock %}
 {% block surface %}studio{% endblock %}
-{% block header %}<header class="mast"><a class="studio-name" href="{% url 'studio' %}">{{ brand.brand_name }} Studio</a>
-<nav aria-label="Studio navigation"><a href="{% url 'foundation' %}">Storefront</a>
-{% if overview %}<form method="post" action="{% url 'studio-logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}</nav></header>{% endblock %}
+{% block header %}
+<header class="studio-header">
+  <a class="studio-signature" href="{% url 'studio' %}"><span>{{ brand.brand_name }}</span> Studio</a>
+  <nav aria-label="Store access">
+    <a href="{% url 'foundation' %}">Storefront <span aria-hidden="true">↗</span></a>
+    {% if section %}<form method="post" action="{% url 'studio-logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}
+  </nav>
+</header>
+{% if section %}
+<nav class="operations" aria-label="Studio navigation">
+  <a href="{% url 'studio' %}" {% if section == 'Overview' %}aria-current="page"{% endif %}>Overview</a>
+  <a href="{% url 'studio-products' %}" {% if section == 'Products' %}aria-current="page"{% endif %}>Products</a>
+  <a href="{% url 'studio-collections' %}" {% if section == 'Collections' %}aria-current="page"{% endif %}>Collections</a>
+  <a href="{% url 'studio-inventory' %}" {% if section == 'Inventory' %}aria-current="page"{% endif %}>Inventory</a>
+  <a href="{% url 'studio-orders' %}" {% if section == 'Orders' %}aria-current="page"{% endif %}>Orders</a>
+</nav>
+{% endif %}
+{% endblock %}
+{% block content %}
+<section class="workspace">
+  <p class="kicker">Fictional store · Studio</p>
+  {% for message in messages %}<p class="studio-notice" role="status">{{ message }}</p>{% endfor %}
+  {% block workspace %}{% endblock %}
+</section>
+{% endblock %}
 {% block footer %}{% endblock %}

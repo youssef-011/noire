@@ -1,0 +1,39 @@
+{% extends "studio/base.html" %}
+{% load merchandise %}
+{% block workspace %}
+<div class="work-heading"><h1>Order details</h1><a href="{% url 'studio-orders' %}">← Orders</a></div>
+<p>{{ order.reference }} · {{ order.created_at|date:"d M Y · H:i" }} UTC</p>
+<div class="work-split">
+  <section>
+    <h2>Order summary</h2>
+    <table class="records" aria-label="Purchased variants">
+      <thead><tr><th scope="col">Product</th><th scope="col">Units</th><th scope="col">Unit price</th></tr></thead>
+      <tbody>{% for line in order.orderline_set.all %}
+        <tr><th scope="row">{{ line.product_name }} · {{ line.size_ml }} ml<small>{{ line.sku }}</small></th>
+          <td data-label="Units">{{ line.quantity }}</td>
+          <td data-label="Unit price">{{ order.currency }} {{ line.unit_cents|money }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% include "storefront/totals.html" with quote=order only %}
+    {% if order.demodelivery %}<h2>Demo delivery</h2><p>{{ order.demodelivery.destination }} · {{ order.demodelivery.contact }}</p>{% endif %}
+    <h2>Status history</h2>
+    <ol class="links">{% for event in history %}
+      <li>{{ event.get_previous_display }} → {{ event.get_current_display }}
+        <small>{{ event.created_at|date:"d M Y · H:i" }} UTC · {% if event.actor_id %}Administrator #{{ event.actor_id }}{% else %}System{% endif %}</small>
+      </li>
+    {% empty %}<li>No transitions recorded.</li>{% endfor %}</ol>
+  </section>
+  <aside class="context">
+    <h2>Status · {{ order.get_status_display }}</h2>
+    {% if can_change and not conflict %}
+      {% if can_cancel %}<p>Cancellation is final. It returns previously deducted units to inventory.</p>{% endif %}
+      <form method="post" class="editor">
+        {% include "studio/fields.html" %}
+        <button>Update status</button>
+      </form>
+    {% else %}
+      {% if conflict %}<p role="alert">This order changed. <a href="{{ request.path }}">Reload current order</a></p>{% else %}<p>This is a final status.</p>{% endif %}
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

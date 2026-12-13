@@ -1,0 +1,11 @@
+{% extends "studio/base.html" %}
+{% block workspace %}
+<div class="work-heading"><h1>Collections</h1><a class="action solid" href="{% url 'collection-new' %}">New collection</a></div>
+<p>Open a collection to edit its introduction and view its products. Empty collections stay off the storefront.</p>
+<table aria-label="Collections">
+  <thead><tr><th scope="col">Collection</th><th scope="col">Display order</th><th scope="col">Products</th></tr></thead>
+  <tbody>{% for c in chapters %}
+    <tr><th scope="row"><a href="{% url 'collection-edit' c.pk %}">{{ c.name }}</a></th><td>{{ c.position }}</td><td>{{ c.count }}</td></tr>
+  {% empty %}<tr><td colspan="3">No collections yet.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

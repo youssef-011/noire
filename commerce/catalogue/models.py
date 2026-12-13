@@ -22,6 +22,7 @@ class Product(models.Model):
 
 
 class Variant(models.Model):
+    objects = models.Manager()
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
     sku = models.CharField(max_length=48, unique=True)
     size_ml = models.PositiveSmallIntegerField()

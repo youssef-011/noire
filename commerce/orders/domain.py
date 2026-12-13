@@ -1,4 +1,4 @@
-"""Integer-cent quotes used by the future server-side pricing service."""
+"""Integer-cent quotes for bag and checkout pricing."""
 from dataclasses import dataclass
 
 MAX_QUANTITY = 99

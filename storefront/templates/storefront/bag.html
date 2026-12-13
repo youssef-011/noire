@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load merchandise %}
+{% block title %}Shopping bag — {{ brand.brand_name }}{% endblock %}
+{% block content %}
+<section class="section commerce-page">
+  <p class="kicker">The Signature Collection</p>
+  <h1>Your shopping bag</h1>
+  {% if error %}<p class="feedback" role="alert">{{ error }}</p>{% endif %}
+  {% for message in notices %}<p role="status">{{ message }}</p>{% endfor %}
+  {% if quote.items %}
+    <div class="commerce-grid">
+      <div>
+        {% for item in quote.items %}
+          <article class="bag-line">
+            <div>
+              <h2>{{ item.name }}</h2>
+              <p>{{ item.size }} ml · {{ quote.currency }} {{ item.price|money }} each</p>
+              {% if not item.available %}
+                <p class="feedback" role="alert">Requested quantity unavailable. Update or remove this item.</p>
+              {% endif %}
+            </div>
+            <div>
+              <form method="post" action="{% url 'bag-edit' item.variant_id 'update' %}">
+                {% csrf_token %}
+                <label>Quantity<span class="sr-only"> for {{ item.name }} {{ item.size }} ml</span>
+                  <input type="number" name="quantity" min="1" max="99" required value="{{ item.quantity }}">
+                </label>
+                <button>Update<span class="sr-only"> {{ item.name }} {{ item.size }} ml</span></button>
+              </form>
+              <form method="post" action="{% url 'bag-edit' item.variant_id 'remove' %}">
+                {% csrf_token %}
+                <button class="quiet">Remove<span class="sr-only"> {{ item.name }} {{ item.size }} ml</span></button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+        <a href="{% url 'shop' %}">Continue shopping →</a>
+      </div>
+      <aside class="summary">
+        <h2>Bag summary</h2>
+        {% include "storefront/totals.html" %}
+        {% if quote.ready %}
+          <a class="action solid" href="{% url 'checkout' %}">Continue to checkout</a>
+        {% else %}
+          <p>Resolve unavailable items to continue.</p>
+        {% endif %}
+      </aside>
+    </div>
+  {% else %}
+    <p>Your bag is empty.</p>
+    <a href="{% url 'shop' %}">Continue shopping →</a>
+  {% endif %}
+</section>
+{% endblock %}

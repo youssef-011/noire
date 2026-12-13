@@ -1,0 +1,95 @@
+"""Run competing checkout commands on independent connections to a disposable SQLite file."""
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Barrier
+from uuid import uuid4
+
+import django
+from django.conf import settings
+from django.core.management import call_command
+from django.db import connection, connections
+from django.test import Client
+from django.test.utils import override_settings, setup_test_environment
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"])
+def exercise_locked_retry():
+    from commerce.catalogue.models import Variant
+    from commerce.orders.models import CheckoutAttempt, Order
+    from commerce.orders.services import CONTACTS, DESTINATIONS
+
+    client = Client()
+    variant = Variant.objects.first()
+    client.post(f"/bag/{variant.pk}/add/", {"quantity": 1})
+    token = client.get("/checkout/").context["token"]
+    data = {"review": token, "contact": CONTACTS[0], "destination": DESTINATIONS[0], "outcome": "approved"}
+    # Shorten just this connection's lock wait to exercise a real SQLite timeout.
+    with connection.cursor() as cursor:
+        cursor.execute("PRAGMA busy_timeout = 75")
+    blocker = sqlite3.connect(connection.settings_dict["NAME"])
+    try:
+        blocker.execute("BEGIN IMMEDIATE")
+        response = client.post("/checkout/", data)
+        assert response.status_code == 503 and response.context["token"] == token
+        assert not Order.objects.exists() and not CheckoutAttempt.objects.exists()
+    finally:
+        blocker.close()
+    assert client.post("/checkout/", data).status_code == 302
+    assert Order.objects.count() == 1
+
+
+def exercise():
+    from commerce.catalogue.models import Variant
+    from commerce.orders.models import Cart, Order, StockAdjustment
+    from commerce.orders.services import CONTACTS, DESTINATIONS, CommerceError, Submission, change_bag, quote, submit
+
+    v = Variant.objects.first()
+    for same_cart, same_key in ((False, False), (True, False), (True, True)):
+        initial = 2 if same_cart else 1
+        Variant.objects.filter(pk=v.pk).update(stock=initial)
+        commands = []
+        owners = [uuid4().hex, uuid4().hex]
+        if same_cart:
+            owners[1] = owners[0]
+        for owner in dict.fromkeys(owners):
+            change_bag(owner, v.pk, "add", 1)
+        for owner in owners:
+            cart = Cart.objects.get(session_key=owner, closed=False)
+            key = commands[0].key if same_key and commands else uuid4()
+            commands.append(Submission(cart.pk, key, quote(cart).digest, CONTACTS[0], DESTINATIONS[0], "approved"))
+        gate = Barrier(2)
+
+        def worker(args):
+            try:
+                gate.wait(timeout=5)
+                return submit(*args).pk
+            except CommerceError:
+                return None
+            finally:
+                connections.close_all()
+
+        orders_before = Order.objects.count()
+        sales_before = StockAdjustment.objects.filter(reason="sale").count()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes = list(pool.map(worker, zip(owners, commands)))
+        assert len(set(x for x in outcomes if x is not None)) == 1
+        assert outcomes.count(None) == (0 if same_key else 1)
+        assert Order.objects.count() == orders_before + 1
+        assert StockAdjustment.objects.filter(reason="sale").count() == sales_before + 1
+        assert Variant.objects.get(pk=v.pk).stock == initial - 1
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as scratch:
+        settings.DATABASES["default"]["NAME"] = Path(scratch) / "race.sqlite3"
+        django.setup()
+        setup_test_environment()
+        call_command("migrate", verbosity=0)
+        call_command("seed_catalogue", verbosity=0)
+        try:
+            exercise_locked_retry()
+            exercise()
+        finally:
+            connections.close_all()

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load merchandise %}
+{% block title %}Order confirmed — {{ brand.brand_name }}{% endblock %}
+{% block content %}
+<section class="section commerce-page">
+  <p class="kicker">Simulated order</p>
+  <h1>Order confirmed</h1>
+  <p class="reference">Reference <strong>{{ order.reference }}</strong></p>
+  <div class="commerce-grid">
+    <div>
+      {% for line in order.orderline_set.all %}
+        <article class="bag-line">
+          <div>
+            <h2>{{ line.product_name }}</h2>
+            <p>{{ line.size_ml }} ml × {{ line.quantity }} · {{ order.currency }} {{ line.unit_cents|money }} each</p>
+          </div>
+        </article>
+      {% endfor %}
+      <a href="{% url 'shop' %}">Return to the collection →</a>
+    </div>
+    <aside class="summary">
+      <h2>Order receipt</h2>
+      {% include "storefront/totals.html" with quote=order only %}
+      <p>No payment or shipment will be made.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -36,6 +36,14 @@ The seed uses the catalogue and prototype prices. Opening balances of eight 50 m
 
 Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for the read-only operations view. Product sizes have shareable URLs, for example `/fragrances/nocturne/?size=100`.
 
+### Guest demo orders
+
+For an existing E02 installation, run `& $python manage.py migrate` before starting the updated server. The migration adds synthetic delivery records and protects saved order prices. The existing catalogue needs no reseeding.
+
+Choose a size and quantity, then use `/bag/` and `/checkout/`. Contact and delivery options are fictional presets. A simulated decline preserves the bag. Approval creates a confirmed order in Studio and reduces stock in the active database. The receipt URL works only in the originating session. There is no payment processor or fulfillment integration.
+
+The signed checkout review lasts one hour. Changes to items, prices, shipping, currency or availability require review. Retrying an identical submission returns its recorded outcome. A busy database returns HTTP 503 with the original review for retry. Run `& $python manage.py test` to exercise these flows and the independent SQLite races on disposable databases.
+
 For initial local administrator setup, use a second PowerShell window at the repository root. Use the same virtual environment and set the required environment secret as described above. Run the interactive command below, choose your own username and strong password, and leave the optional email blank. The account is stored only in this local database.
 
 ```powershell

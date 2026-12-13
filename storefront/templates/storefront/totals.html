@@ -1,0 +1,6 @@
+{% load merchandise %}
+<dl class="totals">
+  <div><dt>Subtotal</dt><dd>{{ quote.currency }} {{ quote.subtotal_cents|money }}</dd></div>
+  <div><dt>Shipping</dt><dd>{{ quote.currency }} {{ quote.shipping_cents|money }}</dd></div>
+  <div><dt>Total</dt><dd>{{ quote.currency }} {{ quote.total_cents|money }}</dd></div>
+</dl>

@@ -7,6 +7,17 @@ from django.utils.text import slugify
 register = template.Library()
 
 
+@register.simple_tag(takes_context=True)
+def bag_count(context):
+    from commerce.orders.models import CartLine
+    from django.db.models import Sum
+
+    owner = context["request"].session.get("guest_bag")
+    if not owner:
+        return 0
+    return CartLine.objects.filter(cart__session_key=owner, cart__closed=False).aggregate(n=Sum("quantity", default=0))["n"]
+
+
 @register.filter
 def money(cents):
     return format(Decimal(cents) / 100, ",.2f")

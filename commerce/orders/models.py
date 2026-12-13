@@ -9,6 +9,7 @@ from .domain import MAX_QUANTITY
 
 
 class Cart(models.Model):
+    objects = models.Manager()
     session_key = models.CharField(max_length=40)
     closed = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
@@ -19,6 +20,7 @@ class Cart(models.Model):
 
 
 class CartLine(models.Model):
+    objects = models.Manager()
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
     variant = models.ForeignKey(Variant, on_delete=models.PROTECT)
     quantity = models.PositiveSmallIntegerField()
@@ -40,6 +42,7 @@ class Status(models.TextChoices):
 
 
 class Order(models.Model):
+    objects = models.Manager()
     reference = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     cart = models.ForeignKey(Cart, on_delete=models.PROTECT)
     status = models.CharField(max_length=12, choices=Status, default=Status.PENDING)
@@ -60,7 +63,15 @@ class Order(models.Model):
         ]
 
 
+class DemoDelivery(models.Model):
+    objects = models.Manager()
+    order = models.OneToOneField(Order, on_delete=models.PROTECT)
+    contact = models.CharField(max_length=40)
+    destination = models.CharField(max_length=32)
+
+
 class OrderLine(models.Model):
+    objects = models.Manager()
     order = models.ForeignKey(Order, on_delete=models.PROTECT)
     variant = models.ForeignKey(Variant, on_delete=models.PROTECT)
     product_name = models.CharField(max_length=120)
@@ -75,6 +86,7 @@ class OrderLine(models.Model):
 
 
 class CheckoutAttempt(models.Model):
+    objects = models.Manager()
     key = models.UUIDField(unique=True)
     cart = models.ForeignKey(Cart, on_delete=models.PROTECT)
     quote_digest = models.CharField(max_length=64)
@@ -86,6 +98,7 @@ class CheckoutAttempt(models.Model):
 
 
 class OrderTransition(models.Model):
+    objects = models.Manager()
     order = models.ForeignKey(Order, on_delete=models.PROTECT)
     previous = models.CharField(max_length=12, choices=Status, blank=True)
     current = models.CharField(max_length=12, choices=Status)
@@ -94,6 +107,7 @@ class OrderTransition(models.Model):
 
 
 class StockAdjustment(models.Model):
+    objects = models.Manager()
     variant = models.ForeignKey(Variant, on_delete=models.PROTECT)
     line = models.ForeignKey(OrderLine, null=True, on_delete=models.PROTECT)
     event_key = models.CharField(max_length=120, unique=True)

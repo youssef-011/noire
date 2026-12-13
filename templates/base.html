@@ -1,4 +1,4 @@
-{% load static %}<!doctype html>
+{% load static merchandise %}<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ brand.brand_name|default:"NOIRÉ" }} — Maison de Parfum{% endblock %}</title>
@@ -9,7 +9,7 @@
 {% block header %}
 <div class="notice">Fictional fragrance house · Demonstration only</div>
 <header class="mast"><a class="wordmark" href="{% url 'foundation' %}">{{ brand.brand_name|default:"NOIRÉ" }}</a>
-<nav aria-label="Main navigation"><a href="{% url 'shop' %}">Shop</a><a href="{% url 'foundation' %}#chapters">Collections</a></nav></header>
+<nav aria-label="Main navigation"><a href="{% url 'shop' %}">Shop</a><a href="{% url 'foundation' %}#chapters">Collections</a><a href="{% url 'bag' %}">Bag · {% bag_count %}</a></nav></header>
 {% endblock %}
 <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
 {% block footer %}<footer><a class="wordmark" href="{% url 'foundation' %}">{{ brand.brand_name|default:"NOIRÉ" }}</a><a href="{% url 'studio' %}">Studio sign-in</a></footer>{% endblock %}

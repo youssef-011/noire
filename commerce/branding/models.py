@@ -3,6 +3,7 @@ from django.db.models import Q
 
 
 class StoreConfig(models.Model):
+    objects = models.Manager()
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     brand_name = models.CharField(max_length=120)
     tagline = models.CharField(max_length=200)

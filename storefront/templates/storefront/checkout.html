@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load merchandise static %}
+{% block title %}Guest checkout — {{ brand.brand_name }}{% endblock %}
+{% block content %}
+<section class="section commerce-page">
+  <p class="kicker">Guest checkout</p>
+  <h1>Review your order</h1>
+  {% if error %}<p class="feedback" role="alert">{{ error }}</p>{% endif %}
+  {% if quote.items %}
+    <form method="post" class="commerce-grid" data-checkout>
+      {% csrf_token %}
+      <input type="hidden" name="review" value="{{ token|default:'' }}">
+      <div class="checkout-form">
+        <h2>Delivery &amp; payment</h2>
+        <p>Choose fictional delivery details. No payment will be collected or shipment sent.</p>
+        <label>Demo contact
+          <select name="contact" required>
+            {% for c in contacts %}<option {% if c == choices.contact %}selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Demo delivery address
+          <select name="destination" required>
+            {% for d in destinations %}<option {% if d == choices.destination %}selected{% endif %}>{{ d }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Simulated payment
+          <select name="outcome" required>
+            <option value="approved">Approve demo payment</option>
+            <option value="declined" {% if choices.outcome == 'declined' %}selected{% endif %}>Decline demo payment</option>
+          </select>
+        </label>
+      </div>
+      <aside class="summary">
+        <h2>Order summary</h2>
+        {% for item in quote.items %}
+          <div class="summary-line">
+            <span>{{ item.name }} · {{ item.size }} ml × {{ item.quantity }}</span>
+            <span>{{ quote.currency }} {{ item.amount|money }}</span>
+          </div>
+          {% if not item.available %}<p class="feedback">Unavailable. Update this item in your bag.</p>{% endif %}
+        {% endfor %}
+        {% include "storefront/totals.html" %}
+        <button {% if not quote.ready %}disabled{% endif %}>Place demo order</button>
+        <span role="status" data-status></span>
+      </aside>
+    </form>
+  {% else %}
+    <p>Your bag is empty.</p>
+  {% endif %}
+  <a href="{% url 'bag' %}">Return to bag</a>
+</section>
+<script defer src="{% static 'checkout.js' %}"></script>
+{% endblock %}

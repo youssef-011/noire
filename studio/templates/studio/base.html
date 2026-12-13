@@ -18,6 +18,7 @@
   <a href="{% url 'studio-collections' %}" {% if section == 'Collections' %}aria-current="page"{% endif %}>Collections</a>
   <a href="{% url 'studio-inventory' %}" {% if section == 'Inventory' %}aria-current="page"{% endif %}>Inventory</a>
   <a href="{% url 'studio-orders' %}" {% if section == 'Orders' %}aria-current="page"{% endif %}>Orders</a>
+  <a href="{% url 'studio-settings' %}" {% if section == 'Settings' %}aria-current="page"{% endif %}>Settings</a>
 </nav>
 {% endif %}
 {% endblock %}

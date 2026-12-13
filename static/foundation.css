@@ -32,12 +32,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mast a, .chapter, .product-link { text-decoration: none; }
 .mast nav a:hover, .product-link:hover h2 { text-decoration: underline; }
 .wordmark { font: 400 2rem/1.1 var(--display); letter-spacing: .18em; }
+.mast, footer { flex-wrap: wrap; }
+.wordmark, .hero-copy, .heading h2, .information, .kicker { overflow-wrap: anywhere; }
+.wordmark img { display: block; width: 9rem; height: 2.35rem; object-fit: contain; object-position: left; }
+.information { max-width: 60rem; margin: auto; }
+.information h2 { font-size: 2rem; margin-top: 1.7rem; }
+.information address { display: flex; gap: 1rem; flex-wrap: wrap; font-style: normal; }
 footer { border-top: 1px solid var(--rule); font-size: .85rem; }
 h1, h2, h3, .price, .lead { font: 400 clamp(2.6rem, 5vw, 5rem)/1 var(--display); margin: 0; }
 h2 { font-size: clamp(2rem, 3vw, 3.5rem); }
 h3 { font-size: clamp(1.8rem, 2.5vw, 3rem); }
 .hero { position: relative; isolation: isolate; background: #0b0908; color: #f7f1e8; overflow: hidden; }
 .hero img { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-width: 100%; object-fit: cover; z-index: -1; mask-image: linear-gradient(to right,transparent,#000 20%); }
+@media (min-width: 601px) {
+  .custom-hero img { object-position: 75% center; mask-image: linear-gradient(to right, #0004 52%, #000 74%); }
+}
 .hero-copy { padding: clamp(2.6rem, 4vw, 5rem) 0; margin-left: 9%; width: 39%; }
 .hero h1 { font-size: clamp(3.5rem, 5.8vw, 6rem); max-width: 10ch; line-height: .94; }
 .hero-copy > p:not(.kicker) { max-width: 37ch; margin-block: 1.25rem; }

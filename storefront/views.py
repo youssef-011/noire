@@ -2,10 +2,29 @@ import unicodedata
 
 from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch, Q
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_safe
 
+from commerce.branding.models import BrandImage
+from commerce.branding.images import LIMITS
 from commerce.catalogue.models import Collection, Product, Variant
+
+
+@require_safe
+def information(request):
+    return render(request, "storefront/information.html")
+
+
+@require_safe
+def brand_image(request, slot, digest):
+    if slot not in LIMITS or len(digest) != 64:
+        raise Http404
+    image = get_object_or_404(BrandImage, slot=slot, digest=digest)
+    response = HttpResponse(image.content, content_type="image/png")
+    response["Cache-Control"] = "public, max-age=86400, immutable"
+    response["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    return response
 
 
 def normalize(value):

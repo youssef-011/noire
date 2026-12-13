@@ -3,7 +3,7 @@
 {% block title %}Shopping bag — {{ brand.brand_name }}{% endblock %}
 {% block content %}
 <section class="section commerce-page">
-  <p class="kicker">The Signature Collection</p>
+  <p class="kicker">{{ brand.collection_heading }}</p>
   <h1>Your shopping bag</h1>
   {% if error %}<p class="feedback" role="alert">{{ error }}</p>{% endif %}
   {% for message in notices %}<p role="status">{{ message }}</p>{% endfor %}

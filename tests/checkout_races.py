@@ -132,6 +132,12 @@ def studio_races():
     variant.refresh_from_db()
     assert variant.price_cents in (10500, 11500)
 
+    shipping = "/studio/settings/shipping/"
+    revision = clients[0].get(shipping).context["form"]["revision"].value()
+    race(shipping, [{"revision": revision, "shipping": fee} for fee in ("8.75", "9.25")])
+    from commerce.branding.models import StoreConfig
+    assert StoreConfig.objects.get().shipping_cents in (875, 925)
+
 
 if __name__ == "__main__":
     with TemporaryDirectory() as scratch:

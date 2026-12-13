@@ -97,8 +97,15 @@ class VariantForm(CatalogueForm):
     def __init__(self, *args, currency, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["price"].label = f"Unit price ({currency})"
+        # A price form opened before a currency switch must not relabel an amount.
+        snapshot = f"{currency}:{self.instance.product_id}:{self.initial.get('revision', '')}"
+        self.initial["revision"] = salted_hmac("variant-price", snapshot).hexdigest()
         if self.instance.pk:
             self.initial["price"] = Decimal(self.instance.price_cents) / 100
+
+    @property
+    def stale(self):
+        return self.data.get("revision") != self.initial["revision"]
 
     def clean_size_ml(self):
         size = self.cleaned_data["size_ml"]

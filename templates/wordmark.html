@@ -1,0 +1,3 @@
+<a class="wordmark" href="{% url 'foundation' %}">
+  {% if images.logo %}<img src="{{ images.logo }}" alt="{{ brand.brand_name }}">{% else %}{{ brand.brand_name }}{% endif %}
+</a>

@@ -82,7 +82,8 @@ class OperationsTests(TestCase):
         p = Product.objects.get(code="DEMO")
         self.assertFalse(p.active)
         size = reverse("variant-new", args=[p.pk])
-        variant = dict(sku="DEMO-50", size_ml=50, price="111.99", active="on", stock=900)
+        variant = dict(sku="DEMO-50", size_ml=50, price="111.99", active="on", stock=900,
+                       revision=self.revision(size))
         self.assertEqual(self.client.post(size, variant).status_code, 302)
         created = p.variant_set.get()
         self.assertEqual((created.stock, created.price_cents), (0, 11199))

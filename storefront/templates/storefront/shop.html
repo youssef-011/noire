@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load merchandise %}
 {% block title %}Shop fragrances — {{ brand.brand_name }}{% endblock %}
 {% block content %}<section class="section">
-<p class="kicker">The Signature Collection</p><h1>Shop fragrances</h1>
+<p class="kicker">{{ brand.collection_heading }}</p><h1>Shop fragrances</h1>
 <form class="filters" method="get">
 <label>Search<input name="q" value="{{ q }}" type="search" maxlength="120" placeholder="Name or fragrance note"></label>
 <label><span id="collection-label">Collection</span><select name="collection" aria-labelledby="collection-label"><option value="">All collections</option>{% for c in chapters %}<option value="{{ c.slug }}" {% if c.slug == collection %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>

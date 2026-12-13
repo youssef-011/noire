@@ -38,7 +38,7 @@ Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for st
 
 ### Guest demo orders
 
-For an existing installation, run `& $python manage.py migrate` before starting the updated server. E03 adds synthetic delivery records and protects saved order prices. E04 adds display ordering and stock correction notes. The existing catalogue needs no reseeding.
+For an existing installation, run `& $python manage.py migrate` before starting the updated server. E03 adds synthetic delivery records and protects saved order prices. E04 adds display ordering and stock correction notes. E05 adds store settings and local brand images. The existing catalogue needs no reseeding.
 
 Choose a size and quantity, then use `/bag/` and `/checkout/`. Contact and delivery options are fictional presets. A simulated decline preserves the bag. Approval creates a confirmed order in Studio and reduces stock in the active database. The receipt URL works only in the originating session. There is no payment processor or fulfillment integration.
 
@@ -57,3 +57,12 @@ Studio accepts active superusers or active staff explicitly assigned to the **St
 - **Products and collections.** Create or edit listings, assign collection membership and set display order. Lower numbers appear first. Codes, URL slugs and bottle sizes stay fixed after creation. Edit each SKU and price separately. Hide a product or retire a size to preserve its history.
 - **Inventory.** New sizes start at zero. Enter a signed quantity change and reason. Check the variant history for the operator, timestamp, sales and returns. Reload a conflicting record and reconcile your draft before resubmitting.
 - **Orders.** Filter by status, open the reference, select the next status and confirm. Checkout confirms orders. Studio advances Confirmed → Processing → Shipped → Delivered. Pending, Confirmed and Processing may move to Cancelled. Cancellation returns only recorded sale quantities, including retired sizes. Delivered and Cancelled are final.
+
+### Brand and store settings
+
+Sign in and open `/studio/settings/`. Each panel saves independently for this one business. A stale save requires reloading current values and reconciling the draft. Re-select files after validation errors.
+
+- **Identity and homepage.** Set the name, six semantic colors, local Cormorant Garamond or Manrope, copy and imagery. Text, accent and focus colors need at least 4.5:1 against the surface. Check the preview before saving. Studio controls retain Manrope.
+- **Images.** Use non-interlaced, 8-bit RGB or RGBA PNG. Logo up to 1600 × 800 (2 MiB), square favicon 16–512 px (1 MiB), 16:9 hero up to 2400 × 1350 (8 MiB). Validated images are re-encoded and stored in SQLite. Removing an override restores the text wordmark or the bundled NOIRÉ assets where applicable. Renaming the store hides the bundled icon and photograph.
+- **Contact and policies.** Enter fictional email, HTTPS Instagram or Pinterest profile links and plain-text demo shipping, returns and privacy terms. The footer links to `/information/` when details exist.
+- **Shipping and currency.** Edit the flat fee separately or switch among USD, EUR and GBP by entering a new fee and all variant prices, including retired sizes. Confirm to apply them together without automatic conversion. Open bags use current prices. Changed checkout reviews require reconfirmation. Recorded orders retain their original amounts and currency.

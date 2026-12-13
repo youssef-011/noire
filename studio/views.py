@@ -5,11 +5,11 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.cache import cache
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import OperationalError, transaction
 from django.db.models import Count, Q, Sum
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
@@ -17,6 +17,8 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from commerce.branding.models import StoreConfig
+from commerce.branding.images import LIMITS, sanitize_png
+from commerce.branding.presentation import bundled_image
 from commerce.catalogue.models import Collection, Product, Variant
 from commerce.operations import (
     NEXT_STATUS, StaleWrite, adjust_stock, administrator, inventory_revision, require_administrator, transition_order,
@@ -24,6 +26,7 @@ from commerce.operations import (
 from commerce.orders.models import Order, Status, StockAdjustment
 from commerce.orders.services import CommerceError
 from .forms import AdjustmentForm, CollectionForm, ProductForm, TransitionForm, VariantForm
+from .settings_forms import EDITORS
 
 logger = logging.getLogger("django.studio")
 
@@ -133,6 +136,46 @@ def failure(request, form, issue=None):
     logger.warning("Studio write rejected: route=%s actor=%s status=%s fields=%s",
                    request.resolver_match.url_name, request.user.pk, status, list(form.errors))
     return status
+
+
+@studio_only
+@require_POST
+def image_preview(request, slot):
+    if slot not in LIMITS or slot not in request.FILES:
+        raise Http404
+    try:
+        content = sanitize_png(request.FILES[slot], slot)
+    except ValidationError as error:
+        return HttpResponse(error.messages[0], status=400, content_type="text/plain")
+    return HttpResponse(content, content_type="image/png")
+
+
+@studio_only
+@sensitive_post_parameters()
+@require_http_methods(["GET", "POST"])
+def store_settings(request, panel="identity"):
+    if panel not in EDITORS:
+        raise Http404
+    form = EDITORS[panel](request.POST if request.method == "POST" else None, request.FILES or None,
+                          instance=get_object_or_404(StoreConfig, pk=1))
+    status = 200
+    if form.is_bound:
+        if form.is_valid():
+            try:
+                form.publish(request.user)
+            except (StaleWrite, OperationalError) as exc:
+                status = failure(request, form, exc)
+            else:
+                logger.info("Settings saved: panel=%s actor=%s", panel, request.user.pk)
+                messages.success(request, f"{form.title} saved.")
+                return redirect(request.path)
+        else:
+            status = failure(request, form)
+    return render(request, "studio/settings.html", {
+        "section": "Settings", "form": form, "panel": panel, "conflict": status == 409,
+        "panels": [(key, editor.title) for key, editor in EDITORS.items()],
+        "originals": {slot: bundled_image(form.instance, slot) for slot in form.slots},
+    }, status=status)
 
 
 @studio_only

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load merchandise %}
+{% block title %}Store information — {{ brand.brand_name }}{% endblock %}
+{% block content %}
+<article class="information section">
+  <p class="kicker">{{ brand.brand_name }}</p>
+  <h1>Store information</h1>
+  <p>Fictional demonstration only. No real purchases, deliveries or returns take place.</p>
+  {% if brand.contact_email or social_links %}
+    <h2>Contact</h2>
+    <address>
+      {% if brand.contact_email %}<a href="mailto:{{ brand.contact_email|urlencode }}">{{ brand.contact_email }}</a>{% endif %}
+      {% for label, url in social_links %}<a href="{{ url }}" rel="noreferrer">{{ label }} ↗</a>{% endfor %}
+    </address>
+  {% endif %}
+  <h2>Shipping</h2>
+  <p>Flat demo fee per order · {{ brand.currency }} {{ brand.shipping_cents|money }}</p>
+  {% if brand.shipping_policy %}<p>{{ brand.shipping_policy|linebreaksbr }}</p>{% endif %}
+  {% if brand.returns_policy %}<h2>Returns</h2><p>{{ brand.returns_policy|linebreaksbr }}</p>{% endif %}
+  {% if brand.privacy_policy %}<h2>Privacy</h2><p>{{ brand.privacy_policy|linebreaksbr }}</p>{% endif %}
+  <a href="{% url 'shop' %}">Shop fragrances →</a>
+</article>
+{% endblock %}

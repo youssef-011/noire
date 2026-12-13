@@ -1,0 +1,65 @@
+{% extends "studio/base.html" %}{% load static merchandise %}
+{% block workspace %}
+<div class="work-heading">
+  <h1>Brand &amp; store</h1>
+  <a href="{% url 'foundation' %}">View storefront ↗</a>
+</div>
+<nav class="panels" aria-label="Store settings">
+  {% for key, title in panels %}
+    <a href="{% if key == 'identity' %}{% url 'studio-settings' %}{% else %}{% url 'settings-panel' key %}{% endif %}"
+       {% if panel == key %}aria-current="page"{% endif %}>{{ title }}</a>
+  {% endfor %}
+</nav>
+<div class="work-split settings">
+  <form class="editor {{ panel }}" method="post" enctype="multipart/form-data" data-track-edits>
+    <h2>{{ form.title }}</h2>
+    {% if panel == 'currency' %}
+      <p>Enter the new flat fee and every unit price, including retired sizes. All amounts use the new currency. No exchange rate is applied.</p>
+    {% elif panel == 'information' %}
+      <p>Optional, fictional details only. Empty fields stay hidden. Use plain text for policies.</p>
+    {% endif %}
+    {% include "studio/fields.html" %}
+    {% if form.errors and form.slots %}<p>Re-select any new files before saving.</p>{% endif %}
+    <div class="controls"><button {% if conflict %}disabled{% endif %}>Save {{ form.title|lower }}</button>
+      <a href="{{ request.path }}">Discard edits</a>
+    </div>
+  </form>
+  <aside class="settings-guide">
+    {% if panel == 'identity' %}
+      <h2>Identity preview</h2>
+      <div class="type-proof">
+        <img data-slot="logo" alt="Logo preview" {% if images.logo %}src="{{ images.logo }}"{% else %}hidden{% endif %}>
+        <span data-text="brand_name">{{ brand.brand_name }}</span>
+        <p data-text="tagline">{{ brand.tagline }}</p>
+        <small>Storefront text · {{ brand.currency }}</small>
+      </div>
+      <p class="icon-proof"><img data-slot="favicon" data-original="{{ originals.favicon }}" width="24" height="24" alt="Icon preview" {% if images.favicon %}src="{{ images.favicon }}"{% else %}hidden{% endif %}> Browser icon</p>
+      <p>Enter colors as #RRGGBB. Use a light surface and dark text. The decorative rule separates sections.</p>
+      <p>Without a logo, the store displays the brand name. Renaming the house hides its bundled photograph and icon.</p>
+    {% elif panel == 'homepage' %}
+      <h2>Homepage preview</h2>
+      <div class="hero-proof">
+        <img data-slot="hero" data-original="{{ originals.hero }}" alt="Hero preview" {% if images.hero %}src="{{ images.hero }}"{% else %}hidden{% endif %}>
+        <div><span data-text="eyebrow">{{ brand.eyebrow }}</span>
+          <p data-text="tagline">{{ brand.tagline }}</p>
+          <span data-text="introduction">{{ brand.introduction }}</span>
+          <strong data-text="action">{{ brand.action }}</strong></div>
+      </div>
+      <p>Keep the left half quiet for copy. On phones, the image sits above the headline.</p>
+      <a href="{% url 'studio-collections' %}">Manage collections →</a>
+    {% elif panel == 'information' %}
+      <h2>Store information</h2>
+      <p>Saved details appear together in a page linked from the footer. The shipping fee follows store settings.</p>
+      <a href="{% url 'information' %}">View saved information ↗</a>
+    {% else %}
+      <h2>Current terms</h2>
+      <p>Flat fee · {{ brand.currency }} {{ brand.shipping_cents|money }} per nonempty bag</p>
+      <p>Changes apply to open bags. Guests must review any changed total before placing an order. Existing orders keep their original currency and prices.</p>
+      <a href="{% url 'studio-products' %}">Manage individual prices →</a>
+    {% endif %}
+    <p role="status" data-image-message></p>
+  </aside>
+</div>
+<script defer src="{% static 'studio.js' %}"></script>
+<script defer src="{% static 'settings.js' %}"></script>
+{% endblock %}

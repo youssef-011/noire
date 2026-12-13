@@ -20,7 +20,8 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",
+    "django.middleware.common.CommonMiddleware", "commerce.branding.images.bound_uploads",
+    "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware", "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -34,7 +35,9 @@ DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "OPTIONS": {"timeout": 5, "transaction_mode": "IMMEDIATE"}}}
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static", ("fonts", BASE_DIR / "assets/brand/fonts"),
+                    ("icons", BASE_DIR / "assets/brand/logos/favicons"),
                     ("images", BASE_DIR / "docs/design/prototype/images")]
+DATA_UPLOAD_MAX_NUMBER_FILES = 2
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "UTC"

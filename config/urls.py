@@ -4,6 +4,8 @@ from storefront import commerce
 
 urlpatterns = [
     path("", views.home, name="foundation"),
+    path("information/", views.information, name="information"),
+    path("brand/<slug:slot>/<slug:digest>.png", views.brand_image, name="brand-image"),
     path("shop/", views.shop, name="shop"),
     path("bag/", commerce.bag, name="bag"),
     path("bag/<int:variant_id>/<slug:action>/", commerce.edit, name="bag-edit"),

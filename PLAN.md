@@ -6,6 +6,8 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **Current gate — V01.3 full collection photography owner review.** The owner approved V01.2 and supplied the remaining AI-generated images. Q01 passed local technical review. E05 passed technical review. E04 manual acceptance remains deferred. E03 was approved after the owner completed checkout and verified the order in Studio. D02 remains the visual baseline. [A01](docs/architecture/A01_ARCHITECTURE.md) is approved for local development and fictional demonstration. B03 remains open.
 
+**V02 local technical review complete; owner visual decision pending.** Focused mobile navigation, Shop filters, image presentation and storefront hierarchy changes pass the 41-test Django regression suite. The 44-route browser matrix found no horizontal overflow or broken loaded imagery at observed desktop, tablet, phone, and smallest-supported widths. Exact 320 CSS px, measured CLS, authenticated Studio visual acceptance, and V01.3 full-collection owner approval remain pending manual checks; see [V02 visual review](docs/design/V02_VISUAL_REVIEW.md).
+
 **E02.1 review.** The owner signed in to live Studio and verified 12 products, 24 variants, 144 inventory units and zero orders. Carry forward hero crop review, missing collection and product photography, the duplicate-disclosure check, and final visual accessibility review.
 
 **Owner decision, 2026-12-13:** Custom 3D did not meet the visual bar and is not needed to validate the reusable commerce platform. Preserve it as a rejected proof while directing effort to the storefront, commerce operations, and consistent fictional demo imagery.

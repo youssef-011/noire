@@ -1,0 +1,3 @@
+<img src="{{ photo.src }}" srcset="{{ photo.srcset }}" sizes="{% if not detail %}auto, {% endif %}{{ photo.sizes }}"
+     width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" decoding="async"
+     {% if detail %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>

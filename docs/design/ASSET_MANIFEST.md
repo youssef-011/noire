@@ -1,26 +1,59 @@
-# NOIRÉ demo image asset manifest
+# NOIRÉ · Django photography handoff
 
-All images are owner-supplied fictional demonstration assets. Save to the paths below, relative to `docs/design/prototype/`. Use sRGB JPEG, no embedded lettering or logos, and keep the principal subject within the central 84% safe area. Maintain a consistent rectangular bottle, camera family, label design, and soft directional studio light across the set. Preserve genuine material texture; avoid artificial glow and generic luxury props.
+Put any subset of the 15 originals directly in `D:\NOIRE\incoming`. Use the exact lowercase names below. Supply upright sRGB JPEG files, up to 16 MiB each, without EXIF rotation. Keep unrelated files out of the folder. Retain your masters and usage permissions separately.
 
-**Owner-approved label branding:** The fictional NOIRÉ identity and wordmark may appear on the photographed physical bottle labels. Keep the label spelling faithful to the approved identity; this approval covers fictional demonstration imagery, not a manufacturing or commercial claim.
+## Import from PowerShell
 
-| File and destination | Pixels | Aspect | Crop / placement | Photography direction | Alt text |
-|---|---:|---:|---|---|---|
-| `images/products/nocturne-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail and derived listing crop | Front three-quarter bottle, tobacco amber, warm key against charcoal | NOIRÉ Nocturne fictional fragrance bottle with an amber tone. |
-| `images/products/obsidian-4x5.jpg` | 1600×2000 | 4:5 | Master; center bottle in safe area | Front view, smoked glass and quiet dark stone | NOIRÉ Obsidian fictional fragrance bottle with smoked glass. |
-| `images/products/rouge-minuit-4x5.jpg` | 1600×2000 | 4:5 | Master; keep cap and base inside safe area | Muted garnet accent, restrained chiaroscuro | NOIRÉ Rouge Minuit fictional fragrance bottle with a muted garnet accent. |
-| `images/products/cafe-noir-4x5.jpg` | 1600×2000 | 4:5 | Master; derived square crop must retain full bottle | Roasted umber, soft warm side light | NOIRÉ Café Noir fictional fragrance bottle in a warm umber setting. |
-| `images/products/santal-prive-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Natural ivory and muted olive cue, matte surfaces | NOIRÉ Santal Privé fictional fragrance bottle with a muted olive accent. |
-| `images/products/ambre-eternel-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Soft amber light, restrained antique bronze cue | NOIRÉ Ambre Éternel fictional fragrance bottle in soft amber light. |
-| `images/products/cuir-noble-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Smoked taupe, tactile shadow | NOIRÉ Cuir Noble fictional fragrance bottle against a smoked taupe setting. |
-| `images/products/encens-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Dark resin tones, no literal smoke effect | NOIRÉ Encens fictional fragrance bottle in a dark setting. |
-| `images/products/laube-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Pale ochre, cool dawn side light | NOIRÉ L’Aube fictional fragrance bottle in soft morning light. |
-| `images/products/bois-secret-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Cypress green cue, textured shade | NOIRÉ Bois Secret fictional fragrance bottle with a muted green accent. |
-| `images/products/velours-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Violet grey, soft fabric texture | NOIRÉ Velours fictional fragrance bottle against a violet-grey setting. |
-| `images/products/riviera-4x5.jpg` | 1600×2000 | 4:5 | Master; product detail | Mineral blue-grey, clean daylight | NOIRÉ Riviera fictional fragrance bottle in a mineral blue-grey setting. |
-| `images/collections/after-dark-4x5.jpg` | 1800×2250 | 4:5 | Homepage chapter image; 8% safe crop | Four After Dark concepts, asymmetrical still life, low warm light | Four fictional NOIRÉ After Dark fragrance concepts arranged in a shadowed still life. |
-| `images/collections/private-rituals-4x5.jpg` | 1800×2250 | 4:5 | Homepage chapter image; 8% safe crop | Four Private Rituals concepts, tactile ivory and soft light | Four fictional NOIRÉ Private Rituals fragrance concepts in a quiet still life. |
-| `images/collections/between-light-and-silence-4x5.jpg` | 1800×2250 | 4:5 | Homepage chapter image; 8% safe crop | Four concepts at the transition of daylight and shade | Four fictional NOIRÉ Between Light & Silence fragrance concepts in soft daylight. |
-| `images/home/noire-home-hero-16x9.jpg` | 2400×1350 | 16:9 | Full-bleed hero background, subject on right, left 45% clear for copy; provide 4:5 crop | One recognizable bottle in cinematic low light, restrained reflections, no text | Decorative image; use empty alt. |
+```powershell
+Set-Location "$HOME\Projects\NOIRE"
+$python = 'D:\NOIRE\dev\venv\Scripts\python.exe'
+$inbox = 'D:\NOIRE\incoming'
+& $python -m storefront.import_photos $inbox --check
+if ($LASTEXITCODE -eq 0) {
+    & $python -m storefront.import_photos $inbox
+}
+```
 
-For Shop, derive a 1200×1200 center-safe thumbnail from each product master; keep the whole bottle visible. Product detail uses the 4:5 master. Homepage collection slots use the three chapter images. The hero uses its 16:9 master and existing dark overlay. Missing files must retain the current solid-color slot and readable label. Asset provenance, permission, spelling, label accuracy, crop quality, and fictional disclosure require review before use.
+Check mode decodes and resizes privately. The second command publishes validated derivatives locally. Refresh the page, then move imported originals out of the inbox. For an intentional replacement, put only the files to change in the inbox and run `& $python -m storefront.import_photos $inbox --replace`. Existing slots otherwise stay protected. No database, login or server restart is required.
+
+## Fragrances · 1600 × 2000 px · 4:5
+
+Keep the full cap, label and base within the central 76% of the height. The square Shop crop removes 200 px at both top and bottom. Use consistent bottle scale, glass, label and soft studio lighting. The owner approves NOIRÉ lettering on the physical label only. No added text or graphics.
+
+| Input file | Fragrance | Visual cue for the image description |
+|---|---|---|
+| `nocturne-4x5.jpg` | Nocturne | Amber glass, warm key against charcoal |
+| `obsidian-4x5.jpg` | Obsidian | Smoked glass and dark stone |
+| `rouge-minuit-4x5.jpg` | Rouge Minuit | Muted garnet accent |
+| `cafe-noir-4x5.jpg` | Café Noir | Warm umber and side light |
+| `santal-prive-4x5.jpg` | Santal Privé | Ivory and muted olive |
+| `ambre-eternel-4x5.jpg` | Ambre Éternel | Soft amber light and restrained bronze |
+| `cuir-noble-4x5.jpg` | Cuir Noble | Smoked taupe and tactile shadow |
+| `encens-4x5.jpg` | Encens | Dark resin tones |
+| `laube-4x5.jpg` | L’Aube | Soft morning light |
+| `bois-secret-4x5.jpg` | Bois Secret | Muted green and textured shade |
+| `velours-4x5.jpg` | Velours | Violet-grey fabric |
+| `riviera-4x5.jpg` | Riviera | Mineral blue-grey and clear daylight |
+
+## Homepage campaigns · 1800 × 2250 px · 4:5
+
+Each chapter shows its four concepts. The existing tiles crop from the center. Keep the identifying detail in the middle horizontal band and the lower left quiet for live text. Check wide and phone crops.
+
+| Input file | Composition |
+|---|---|
+| `after-dark-4x5.jpg` | Asymmetric still life in low, warm light |
+| `private-rituals-4x5.jpg` | Quiet still life with textured ivory |
+| `between-light-and-silence-4x5.jpg` | Still life in soft daylight and shade |
+
+## Output and review
+
+The [asset registry](../../storefront/photography.py) maps slugs to filenames, renditions and alt text. Confirm that each description matches the supplied image. Check spelling, provenance, rights, fictional disclosure and crops before approval. The importer checks files and dimensions only.
+
+| Django static directory | JPEG derivatives |
+|---|---|
+| `static/catalogue/products/<slug>/` | `shop-{320,640,1200}.jpg` square and `detail-{480,960,1600}.jpg` at 4:5 |
+| `static/catalogue/collections/<slug>/` | `chapter-{480,960,1800}.jpg` at 4:5 |
+
+Numbers are widths in pixels. Each folder includes an integrity index. Move the entire slug folder outside `static/` to withdraw a slot and restore its fallback. Derivatives stay outside Git.
+
+The approved decorative 2400 × 1350 (16:9) hero remains at `docs/design/prototype/images/home/noire-home-hero-16x9.jpg`, with the bottle on the right and clear space on the left. This importer never writes to that file or to Studio overrides.

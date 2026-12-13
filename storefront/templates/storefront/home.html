@@ -6,9 +6,9 @@
 <p>{{ brand.introduction }}</p>
 <a class="action reverse" href="{% url 'shop' %}">{{ brand.action }}</a></div></section>
 <section class="section" id="chapters"><div class="heading"><h2>{{ brand.collection_heading }}</h2><a href="{% url 'shop' %}">Shop all fragrances →</a></div>
-<div class="chapters">{% for c in chapters %}{% photograph "collections" c.slug as photo %}
-<a class="chapter tone-{{ c.code }}" href="{% url 'shop' %}?collection={{ c.slug|urlencode }}">
-{% if photo %}<img src="{{ photo }}" alt="" loading="lazy">{% endif %}
-<div><span class="kicker">{{ c.count }} fragrance{{ c.count|pluralize }}</span><h3>{{ c.name }}</h3><p>{{ c.intro }}</p></div><span aria-hidden="true">↗</span></a>
+<div class="chapters">{% for c in chapters %}{% photograph "chapter" c as photo %}
+<a class="chapter tone-{{ c.code }}" href="{% url 'shop' %}?collection={{ c.slug|urlencode }}" aria-labelledby="chapter-{{ c.pk }}">
+{% if photo %}{% include "storefront/photo.html" %}{% endif %}
+<div><span class="kicker">{{ c.count }} fragrance{{ c.count|pluralize }}</span><h3 id="chapter-{{ c.pk }}">{{ c.name }}</h3><p>{{ c.intro }}</p></div><span aria-hidden="true">↗</span></a>
 {% empty %}<p>The collection is currently unavailable.</p>{% endfor %}</div></section>
 {% endblock %}

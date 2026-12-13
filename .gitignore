@@ -45,6 +45,7 @@ credentials*.json
 *.local
 
 # Unreviewed external assets: explicit licensing/provenance review before tracking
+/static/catalogue/
 assets/brand/fonts/*
 !assets/brand/fonts/README.md
 assets/unverified/

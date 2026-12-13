@@ -35,9 +35,10 @@ DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": DATA_DIR / "noire.sqlite3",
                          "OPTIONS": {"timeout": 5, "transaction_mode": "IMMEDIATE"}}}
 STATIC_URL = "/static/"
+CATALOGUE_IMAGES = BASE_DIR / "static/catalogue"
 STATICFILES_DIRS = [BASE_DIR / "static", ("fonts", BASE_DIR / "assets/brand/fonts"),
                     ("icons", BASE_DIR / "assets/brand/logos/favicons"),
-                    ("images", BASE_DIR / "docs/design/prototype/images")]
+                    (str(Path("images/home")), BASE_DIR / "docs/design/prototype/images/home")]
 DATA_UPLOAD_MAX_NUMBER_FILES = 2
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True

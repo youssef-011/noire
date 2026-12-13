@@ -71,10 +71,12 @@ input, select { width: 100%; min-width: 0; padding: .65rem; color: var(--ink); b
 .filters > a { align-self: center; }.count { padding-top: 1rem; border-top: 1px solid var(--rule); }
 .products { grid-template-columns: repeat(4,minmax(0,1fr)); row-gap: 2rem; }
 .products article p { margin: .35rem 0; font-size: .86rem; }
-.plate { aspect-ratio: 4/5; display: grid; place-items: center; overflow: hidden; }
+.plate { display: grid; place-items: center; overflow: hidden; }
+.plate img { position: absolute; inset: 0; }
+.products .plate { aspect-ratio: 1; }
 /* A text fallback may grow taller than the reserved photograph at large text sizes. */
 .products .plate:has(.specimen) { aspect-ratio: auto; grid-template-columns: minmax(0,1fr); }
-.products .plate:has(.specimen)::before { content: ""; grid-area: 1/1; width: 100%; aspect-ratio: 4/5; }
+.products .plate:has(.specimen)::before { content: ""; grid-area: 1/1; width: 100%; aspect-ratio: 1; }
 .products .specimen { grid-area: 1/1; padding-block: .35rem; }
 .specimen { width: 85%; text-align: center; }
 .specimen span { display: block; font: 400 clamp(1.6rem,2.6vw,3.3rem)/1 var(--display); margin: .7em 0; }
@@ -82,7 +84,7 @@ input, select { width: 100%; min-width: 0; padding: .65rem; color: var(--ink); b
 .product-line { margin-top: .75rem; }.product-line h2 { font-size: clamp(1.5rem,2vw,2.25rem); }
 .pagination { margin-top: 2rem; justify-content: center; }
 .detail { margin-top: 1.4rem; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 6vw; }
-.detail .plate { max-height: 70vh; width: 100%; }.detail-copy { max-width: 46ch; }
+.detail .plate { width: min(100%,56vh); aspect-ratio: 4/5; justify-self: center; }.detail-copy { max-width: 46ch; }
 .lead, .price { font-size: 2rem; margin-block: 1rem; }
 .sizes { display: flex; gap: .65rem; margin-block: .6rem; }
 .sizes a { padding: .6rem 1rem; border: 1px solid var(--focus); text-decoration: none; }
@@ -124,11 +126,13 @@ button:disabled { opacity: .65; cursor: default; }
   .chapter { padding: 1rem; }.chapters { gap: .65rem; }
 }
 @media (max-width: 600px) {
+  .products .specimen small { display: block; }
+  .products .specimen span { margin-block: .35em; }
   .hero { display: flex; flex-direction: column; }
   .hero img { position: static; width: 100%; height: auto; order: 0; mask-image: none; }
   .hero-copy { width: auto; margin: 0; padding: 1.25rem var(--gutter) 2rem; }.hero h1 { font-size: 3.4rem; }
   .chapters, .detail, .filters { grid-template-columns: 1fr; }.chapter { min-height: 9rem; }
-  .metrics { grid-template-columns: repeat(2,1fr); }.filters { gap: .6rem; }.detail .plate { max-height: none; }
+  .metrics { grid-template-columns: repeat(2,1fr); }.filters { gap: .6rem; }.detail .plate { width: 100%; }
   .studio .mast { flex-wrap: wrap; }.specimen small { letter-spacing: .05em; }
 }
 /* Allow for wider system glyphs while both local fonts load. */

@@ -1,8 +1,9 @@
 from decimal import Decimal
 from django import template
-from django.contrib.staticfiles import finders
+from django.conf import settings
 from django.templatetags.static import static
-from django.utils.text import slugify
+
+from storefront.photography import HOUSE, asset
 
 register = template.Library()
 
@@ -23,10 +24,15 @@ def money(cents):
     return format(Decimal(cents) / 100, ",.2f")
 
 
-@register.simple_tag
-def photograph(group, slug):
-    if group in {"collections", "products"} and slug == slugify(slug):
-        path = f"images/{group}/{slug}-4x5.jpg"
-        if finders.find(path):
-            return static(path)
-    return ""
+@register.simple_tag(takes_context=True)
+def photograph(context, placement, item):
+    # Physical bottle labels belong to the original house only.
+    if getattr(context.get("brand"), "brand_name", None) != HOUSE:
+        return None
+    photo = asset(settings.CATALOGUE_IMAGES, placement, item.slug, item.name)
+    if not photo:
+        return None
+    sources = [(width, f"{static(path)}?v={version}") for width, path, version in photo.pop("sources")]
+    photo["src"] = sources[-1][1]
+    photo["srcset"] = ", ".join(f"{url} {width}w" for width, url in sources)
+    return photo

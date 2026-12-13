@@ -24,10 +24,12 @@ class RegistryTests(SimpleTestCase):
         for group, slots in SLOTS.items():
             self.assertEqual(set(slots), {item["slug"] for item in data[group]})
             for slug in slots:
-                self.assertIn(f"`{slug}-4x5.jpg`", manifest)
+                suffix = "4x5" if group == "products" else "16x9"
+                self.assertIn(f"`{slug}-{suffix}.jpg`", manifest)
         self.assertIn(("shop-1200.jpg", 1200, 1200), list(renditions("products")))
         self.assertIn(("detail-1600.jpg", 1600, 2000), list(renditions("products")))
-        self.assertIn(("chapter-1800.jpg", 1800, 2250), list(renditions("collections")))
+        self.assertIn(("chapter-1800.jpg", 1800, 1013), list(renditions("collections")))
+        self.assertIn(("chapter-480.jpg", 480, 270), list(renditions("collections")))
 
     def test_nocturne_square_frames_bottle_and_keeps_portrait(self):
         with TemporaryDirectory() as temp:

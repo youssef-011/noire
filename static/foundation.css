@@ -61,7 +61,7 @@ button { background: var(--ink); color: var(--surface); }
 .tone-private-rituals { --ground: #393b30; }
 .tone-between-light-and-silence { --ground: #344449; }
 .chapter, .plate { position: relative; background: var(--ground,var(--secondary)); color: #fff8eb; }
-.chapter { isolation: isolate; padding: clamp(1rem, 2vw, 2.25rem); min-height: 13rem; display: flex; align-items: end; gap: 1rem; justify-content: space-between; }
+.chapter { isolation: isolate; padding: clamp(1rem, 2vw, 2.25rem); min-height: 13rem; aspect-ratio: 16 / 9; display: flex; align-items: end; gap: 1rem; justify-content: space-between; }
 .chapter h3 { margin-top: .5rem; }.chapter p { margin-bottom: 0; font-size: .9rem; }
 .chapter img, .plate img { width: 100%; height: 100%; object-fit: cover; }
 .chapter img { position: absolute; inset: 0; z-index: -1; filter: brightness(.38); }

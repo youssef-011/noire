@@ -95,7 +95,7 @@ def import_photos(source, output=OUTPUT, *, replace=False, check=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Folder of new 4:5 JPEG masters")
+    parser.add_argument("source", type=Path, help="Folder of registered JPEG masters")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="Validate and encode without publishing")
     modes.add_argument("--replace", action="store_true", help="Replace the supplied slots only")

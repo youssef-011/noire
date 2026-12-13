@@ -6,20 +6,20 @@ import json
 from pathlib import Path
 
 HOUSE = "NOIRÉ"
-# Master filename = <slug>-4x5.jpg. Appearance describes the approved brief.
+# Product masters use 4:5; collection still lifes retain their landscape framing.
 SLOTS = {
     "products": {
         "nocturne": "in amber glass with a black cap and ivory label, resting on dark stone",
         "obsidian": "with smoked glass",
         "rouge-minuit": "with a muted garnet accent",
         "cafe-noir": "in a warm umber setting",
-        "santal-prive": "with a muted olive accent",
+        "santal-prive": "in warm amber light against textured wood",
         "ambre-eternel": "in soft amber light",
         "cuir-noble": "against a smoked taupe setting",
         "encens": "in a dark setting",
         "laube": "in soft morning light",
         "bois-secret": "with a muted green accent",
-        "velours": "against a violet-grey setting",
+        "velours": "against burgundy fabric",
         "riviera": "in a mineral blue-grey setting",
     },
     "collections": {
@@ -28,10 +28,13 @@ SLOTS = {
         "between-light-and-silence": "in soft daylight",
     },
 }
-MASTERS = {"products": (1600, 2000), "collections": (1800, 2250)}
+MASTERS = {"products": (1600, 2000), "collections": (1800, 1013)}
 # Top of the 1600 px Shop square in the portrait master. Keep the cap and base in frame.
 SHOP_CROP_TOP = {"nocturne": 88}
-NAMES = {f"{slug}-4x5.jpg": (group, slug) for group, slots in SLOTS.items() for slug in slots}
+NAMES = {
+    f"{slug}-{'4x5' if group == 'products' else '16x9'}.jpg": (group, slug)
+    for group, slots in SLOTS.items() for slug in slots
+}
 
 
 @dataclass(frozen=True)
@@ -42,10 +45,11 @@ class Slot:
     square: bool = False
 
     def height(self, width):
-        return width if self.square else width * 5 // 4
+        master_width, master_height = MASTERS[self.group]
+        return width if self.square else round(width * master_height / master_width)
 
 
-# The Shop uses the approved square crop. The other two placements retain the full portrait.
+# Shop uses a square crop; detail retains its portrait, chapter its landscape.
 SIZES = {
     "shop": Slot("products", (320, 640, 1200), "(max-width: 900px) 45vw, 22vw", square=True),
     "detail": Slot("products", (480, 960, 1600), "(max-width: 600px) 90vw, 42vw"),

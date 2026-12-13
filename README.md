@@ -10,7 +10,7 @@ F00 is accepted; B01 identity and B02 product concepts are owner-approved and cl
 
 ## Demonstration scope
 
-The house, products, and proposed scent notes are fictional. Consistent, curated AI-generated product imagery is planned as fictional demonstration content, subject to later asset review. Disclose the demonstration wherever a visitor could mistake it for a real offer. Do not invent final prices, formulas, stock, origins, safety statements, or commercial claims. Trademark and domain availability have not been verified.
+The house, products, and proposed scent notes are fictional. The local storefront uses curated AI-generated product and collection imagery for demonstration; [the asset manifest](docs/design/ASSET_MANIFEST.md) records its provenance and pending visual and redistribution review. The image files remain outside Git. Disclose the demonstration wherever a visitor could mistake it for a real offer. Do not invent final prices, formulas, stock, origins, safety statements, or commercial claims. Trademark and domain availability have not been verified.
 
 See [the brand foundation](docs/brand/BRAND_FOUNDATION.md), [the design brief](DESIGN.md), [the phase plan](PLAN.md), and [the S00 skills audit](docs/research/SKILLS_SETUP.md).
 

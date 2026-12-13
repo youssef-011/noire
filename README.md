@@ -56,21 +56,7 @@ tests/                Django regression and file-backed concurrency checks
 
 The verified development baseline is **Windows, 64-bit Python 3.14.7, and a local `D:` drive**. The project pins Django 5.2.20 and its development dependencies by hash in [`requirements-dev.lock`](requirements-dev.lock). The approved Cormorant Garamond and Manrope font binaries are local prerequisites for the intended typography; see the [font inventory](assets/brand/fonts/README.md). They are not in this repository. The storefront can render its fallback presentation without imported photographs.
 
-From a **fresh checkout with no existing local database**, run in PowerShell:
-
-```powershell
-Set-Location "$HOME\Projects\NOIRE"
-py -3.14 -m venv D:\NOIRE\dev\venv
-$python = 'D:\NOIRE\dev\venv\Scripts\python.exe'
-& $python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
-New-Item -ItemType Directory -Force 'D:\NOIRE\dev\data' | Out-Null
-$env:NOIRE_SECRET_KEY = (& $python -c "import secrets; print(secrets.token_urlsafe(48))")
-& $python manage.py migrate
-& $python manage.py seed_catalogue
-& $python manage.py runserver 127.0.0.1:8000
-```
-
-Open [the local storefront](http://127.0.0.1:8000/) and [Studio](http://127.0.0.1:8000/studio/). Keep the secret in the process environment; do not paste it into chat or commit it. A new secret invalidates existing signed sessions. The setup block creates or updates local data, so use a disposable database for hands-on order and Studio demonstrations. Stop the server with **Ctrl+C**.
+Follow the [first-run local demo guide](docs/portfolio/LOCAL_DEMO.md#first-run-on-a-disposable-database) to create an isolated database under D:\NOIRE\dev\portfolio-demo. Its commands stop if that database already exists and never point at an existing operational database.
 
 The [local demo guide](docs/portfolio/LOCAL_DEMO.md) covers prerequisites, a complete shopper-to-Studio walkthrough, a safe disposable-data approach, repeated starts, checks, and the optional offline [photography import workflow](docs/design/ASSET_MANIFEST.md). Imported images are not required to exercise commerce behavior.
 

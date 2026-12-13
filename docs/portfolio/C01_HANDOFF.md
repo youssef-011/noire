@@ -13,3 +13,21 @@ The local disposable database passed Django system checks, migrations, repeatabl
 ## Publication gates
 
 Owner review of the local presentation, redistribution rights for AI-generated photography and screenshot derivatives, final accessibility/device review, and approval of release notes remain open. Captures display synthetic Q02 order references. Review them before any public use. No public change, release tag, or deployment has been made.
+
+## C01.1 final presentation package
+
+Open D:/NOIRE/reviews/C01.1/index.html or extract D:/NOIRE/reviews/C01.1-review.zip and open index.html. This supersedes the earlier gallery; original C01 files remain preserved. The bundle contains all referenced assets, including the social preview PNG/SVG and screenshot walkthrough GIFs. No FINAL-folder, external local directory or network dependency remains.
+
+The concise gallery retains desktop/mobile home, discovery and inventory views. Inventory contains fictional product/SKU/stock data with no customer contact information. NOIRÉ and Aster House are compared side by side at equal width; their existing screenshots come from separate disposable datasets. Walkthroughs are explicitly labeled screenshot sequences, not live recordings.
+
+Validation: extracted ZIP checked in Chromium at 1440 and 390 px; every referenced image decoded, no horizontal overflow or console/page errors, GIF play/stop passed. ZIP integrity and local references passed. The 1280 × 640 software-focused social preview was rendered and visually inspected. Application behavior was unchanged; application tests were not rerun for presentation-only edits.
+
+Publication checklist:
+- [ ] Owner approves exact gallery, comparison and social preview.
+- [ ] Photography and screenshot derivative redistribution approved.
+- [ ] Review all GIF frames for synthetic data and readable disclosures.
+- [ ] Resolve remaining Q02/release acceptance gates.
+- [ ] Approve release notes and final source SHA.
+- [ ] Separately authorize push, merge and publication.
+
+All screenshot-derived media stays outside Git. Spend: $0.

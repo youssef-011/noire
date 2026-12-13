@@ -1,67 +1,9 @@
-# Minimal CI proposal — disabled
+# Portfolio regression CI — C03
 
-GitHub currently reports zero workflows. This proposal is documentation only. Before activation, verify and pin checkout/setup-python to reviewed immutable commit SHAs, confirm free public-repository runner eligibility and billing limits, and approve publication clearance. Do not upload artifacts or local photography. Hosted behavior is unverified.
+The former disabled proposal is implemented in [the workflow](../../.github/workflows/portfolio-regression.yml). One standard windows-latest job runs for main-targeting pull requests and manual dispatch. A public-repository guard prevents execution after a visibility change to private. [GitHub documents standard public-repository runners as free](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
-Use a single Windows job because the importer uses the built-in Windows JPEG codec. Create a solid synthetic JPEG solely as the existing tests' fixture; do not publish it or substitute it for product imagery. Run on pull_request and manual workflow_dispatch; never pull_request_target. Limit permissions to contents: read, disable persisted checkout credentials, and set a 10-minute timeout. No secrets or live databases are required.
+Reviewed on 2026-12-14: official release tags and action metadata resolve checkout v7.0.1 to 3d3c42e5aac5ba805825da76410c181273ba90b1 and setup-python v7.1.0 to 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0. Both use Node 24 on current hosted runners. The official actions/python-versions manifest lists stable Python 3.14.7 for Windows x64. PyPI metadata matches all five requirements-dev.lock wheel hashes and Python requirements, including the Windows AMD64 ty wheel.
 
-Proposed workflow (action major tags must be replaced with verified SHAs before enablement):
+The job checks out the exact PR head with depth one and no persisted credentials; permissions are contents: read. It installs only hash-locked wheels, creates a solid 2400 × 1350 JPEG fixture with the Windows codec, and runs system/migration checks, repeatable seeding, the complete Django suite, pip check and the existing domain type check. The ephemeral signing key is generated in memory and never printed. All databases are disposable. No private images, font binaries, screenshots or application database are supplied. No caches or artifact uploads are configured. A 10-minute timeout and concurrency cancellation bound execution.
 
-```yaml
-name: Local-demo regression
-on: [pull_request, workflow_dispatch]
-permissions:
-  contents: read
-jobs:
-  regression:
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14.7'
-      - name: Install locked development packages
-        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
-      - name: Synthetic JPEG fixture
-        shell: pwsh
-        run: |
-          $fixture = Join-Path $PWD 'docs/design/prototype/images/home/noire-home-hero-16x9.jpg'
-          if (Test-Path -LiteralPath $fixture) { throw 'Refusing to overwrite an existing asset' }
-          New-Item -ItemType Directory -Force (Split-Path $fixture) | Out-Null
-          Add-Type -AssemblyName System.Drawing
-          $bitmap = [System.Drawing.Bitmap]::new(2400, 1350)
-          try { $bitmap.Save($fixture, [System.Drawing.Imaging.ImageFormat]::Jpeg) }
-          finally { $bitmap.Dispose() }
-      - name: Verify with disposable data
-        shell: python
-        run: |
-          import os, secrets, tempfile
-          from pathlib import Path
-          os.environ['NOIRE_SECRET_KEY'] = secrets.token_urlsafe(64)
-          os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
-          from django.conf import settings
-          with tempfile.TemporaryDirectory() as work:
-              settings.DATABASES['default']['NAME'] = Path(work) / 'demo.sqlite3'
-              import django
-              django.setup()
-              from django.core.management import call_command
-              from django.db import connections
-              call_command('check')
-              call_command('migrate', verbosity=0)
-              call_command('migrate', check=True)
-              call_command('makemigrations', check=True, dry_run=True)
-              call_command('seed_catalogue')
-              call_command('seed_catalogue')
-              call_command('test', interactive=False)
-              connections.close_all()
-      - name: Dependency and existing domain type checks
-        shell: pwsh
-        run: |
-          python -m pip check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ty check commerce/orders/domain.py
-```
-
-Fresh source checkouts exclude private fonts and photography. The JPEG fixture is required by existing photography tests; without it those tests cannot be claimed reproducible from source alone. Browser/media QA remains a separate local procedure. No package installation or hosted execution was performed for this proposal.
+The synthetic JPEG exists only to satisfy the existing image tests and is not product imagery. Review the PR's exact-head run for results; CI does not verify browser appearance, image rights, production readiness or deferred integrations. No merge/tag/release permission is implied.

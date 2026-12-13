@@ -1,4 +1,6 @@
 from secrets import token_urlsafe
+from time import time
+from unittest.mock import patch
 
 from django.contrib.auth.models import Group, User
 from django.core.cache import cache
@@ -49,6 +51,15 @@ class DiscoveryTests(TestCase):
         self.assertNotContains(self.client.get("/shop/"), url)
         self.assertEqual(self.client.post("/shop/").status_code, 405)
 
+    def test_shop_offers_only_available_prices_and_bounded_quantities(self):
+        sizes = Variant.objects.filter(product__slug="nocturne")
+        sizes.filter(size_ml=50).update(stock=0)
+        sizes.filter(size_ml=100).update(stock=120)
+        self.assertContains(self.client.get("/shop/?q=nocturne"), "From USD 185.00")
+        self.assertContains(self.client.get("/fragrances/nocturne/"), 'max="99"')
+        sizes.update(stock=0)
+        self.assertContains(self.client.get("/shop/?q=nocturne"), "Unavailable")
+
     def test_theme_validation(self):
         StoreConfig.objects.update(brand_name="Demo House", palette={"walnut": "#523126"}, display_font="Manrope")
         r = self.client.get("/")
@@ -75,16 +86,23 @@ class StudioTests(TestCase):
 
     def test_csrf_session_and_logout(self):
         self.assertRedirects(self.browser.get("/studio/"), "/studio/login/")
+        anonymous_session = self.browser.session.session_key
         self.browser.get("/studio/login/")
         data = {"username": self.admin.username, "password": self.password}
         self.assertEqual(self.browser.post("/studio/login/", data).status_code, 403)
         data["csrfmiddlewaretoken"] = self.browser.cookies["csrftoken"].value
         self.assertRedirects(self.browser.post("/studio/login/?next=https://example.invalid", data), "/studio/")
+        self.assertNotEqual(self.browser.session.session_key, anonymous_session)
+        self.assertTrue(self.browser.cookies["sessionid"]["httponly"])
+        self.assertEqual(self.browser.cookies["sessionid"]["samesite"], "Lax")
         overview = self.browser.get("/studio/")
         self.assertContains(overview, "Operations overview")
         self.assertEqual(overview.context["products"], 12)
         self.assertEqual(overview.context["variants"], {"count": 24, "units": 144})
         self.assertIn("no-store", overview["Cache-Control"])
+        self.assertEqual(overview["X-Frame-Options"], "DENY")
+        self.assertEqual(overview["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(overview["Referrer-Policy"], "same-origin")
         self.assertEqual(self.browser.get("/studio/logout/").status_code, 405)
         self.assertEqual(self.browser.post("/studio/logout/").status_code, 403)
         self.assertRedirects(self.browser.post("/studio/logout/", {"csrfmiddlewaretoken": self.browser.cookies["csrftoken"].value}), "/studio/login/")
@@ -109,4 +127,10 @@ class StudioTests(TestCase):
     def test_login_throttle(self):
         for _ in range(5):
             self.client.post("/studio/login/", {"username": "missing", "password": self.password})
-        self.assertEqual(self.client.post("/studio/login/", {"username": self.admin.username, "password": self.password}).status_code, 429)
+        credentials = {"username": self.admin.username, "password": self.password}
+        limited = self.client.post("/studio/login/", credentials)
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited["Retry-After"], "300")
+        self.assertNotIn("_auth_user_id", self.client.session)
+        with patch("time.time", return_value=time() + 301):
+            self.assertRedirects(self.client.post("/studio/login/", credentials), "/studio/")

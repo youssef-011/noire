@@ -65,16 +65,19 @@ class Quote:
 
 
 def quote(cart: Cart | None) -> Quote:
-    store = StoreConfig.objects.get(pk=1)
-    if cart is None:
-        return Quote((), store.currency, 0)
-    rows = CartLine.objects.filter(cart=cart).select_related("variant__product").order_by("variant_id")
+    # Scalar subqueries share the price read's SQLite snapshot without taking a write lock.
+    store = StoreConfig.objects.filter(pk=1)
+    rows = CartLine.objects.filter(cart=cart).select_related("variant__product").annotate(
+        currency=store.values("currency"), fee=store.values("shipping_cents"),
+    ).order_by("variant_id")
+    if cart is None or not rows:
+        return Quote((), store.get().currency, 0)
     items = []
     for row in rows:
         v = row.variant
         items.append(Item(v.pk, v.sku, v.product.name, v.size_ml, row.quantity, v.price_cents,
                           v.active and v.product.active and v.stock >= row.quantity))
-    return Quote(tuple(items), store.currency, store.shipping_cents if items else 0)
+    return Quote(tuple(items), rows[0].currency, rows[0].fee)
 
 
 @transaction.atomic

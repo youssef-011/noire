@@ -4,14 +4,14 @@
 <div class="work-heading"><h1>Products</h1><a class="action solid" href="{% url 'product-new' %}">New product</a></div>
 {% include "studio/filters.html" %}
 <table class="records" aria-label="Product catalogue">
-  <thead><tr><th scope="col">Product</th><th scope="col">Collection</th><th scope="col">Sizes · {{ brand.currency }}</th><th scope="col">Listing</th></tr></thead>
+  <thead><tr><th scope="col">Product</th><th scope="col">Collection</th><th scope="col">Sizes &amp; prices</th><th scope="col">Listing</th></tr></thead>
   <tbody>{% for p in page %}
     <tr>
       <th scope="row"><a href="{% url 'product-edit' p.pk %}">{{ p.name }}</a><small>{{ p.code }}</small></th>
       <td data-label="Collection">{{ p.collection.name }}</td>
-      <td data-label="Sizes · {{ brand.currency }}"><div class="prices">
+      <td data-label="Sizes &amp; prices"><div class="prices">
         {% for v in p.variant_set.all|dictsort:"size_ml" %}
-          <a href="{% url 'variant-edit' p.pk v.pk %}">{{ v.size_ml }} ml · {{ v.price_cents|money }}{% if not v.active %} (off){% endif %}</a>
+          <a href="{% url 'variant-edit' p.pk v.pk %}">{{ v.size_ml }} ml · {{ v.currency }} {{ v.price_cents|money }}{% if not v.active %} (off){% endif %}</a>
         {% empty %}<a href="{% url 'variant-new' p.pk %}">Add a size</a>{% endfor %}
       </div></td>
       <td data-label="Listing">{{ p.active|yesno:"Published,Hidden" }}</td>

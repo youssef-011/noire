@@ -21,7 +21,7 @@ def revision(config, variants):
 
 
 def price_list():
-    return list(Variant.objects.select_related("product").order_by("pk"))
+    return list(Variant.priced().select_related("product").order_by("pk"))
 
 
 class SettingsForm(forms.ModelForm):
@@ -192,7 +192,7 @@ class CurrencyForm(ShippingForm):
         self.fields["shipping"].label = "New flat shipping fee"
         for v in self.variants:
             field = amount(f"{v.product.name} · {v.size_ml} ml", "0.01")
-            field.help_text = f"{v.sku} · {current} {Decimal(v.price_cents) / 100:.2f}"
+            field.help_text = f"{v.sku} · {v.currency} {Decimal(v.price_cents) / 100:.2f}"
             self.fields[f"price_{v.pk}"] = field
         self.order_fields(["currency", "shipping", *(f"price_{v.pk}" for v in self.variants), "confirm"])
 

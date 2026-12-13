@@ -40,6 +40,63 @@ def exercise_locked_retry():
     assert Order.objects.count() == 1
 
 
+@override_settings(ALLOWED_HOSTS=["testserver"])
+def exercise_read_contention():
+    client = Client(raise_request_exception=False)
+    blocker = sqlite3.connect(connection.settings_dict["NAME"])
+    with connection.cursor() as cursor:
+        cursor.execute("PRAGMA busy_timeout = 75")
+    try:
+        blocker.execute("BEGIN EXCLUSIVE")
+        for path in ("/shop/", "/checkout/", "/studio/login/"):
+            response = client.get(path)
+            assert response.status_code == 503, (path, response.status_code)
+            assert response["Retry-After"] == "2" and "no-store" in response["Cache-Control"]
+    finally:
+        blocker.close()
+    assert client.get("/shop/").status_code == 200
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"])
+def exercise_repricing():
+    from commerce.catalogue.models import Variant
+    from commerce.orders.models import Cart
+    from commerce.orders.services import change_bag, quote
+
+    variant = Variant.objects.get(product__slug="nocturne", size_ml=50)
+    Variant.objects.filter(pk=variant.pk).update(stock=4, price_cents=12500)
+    change_bag("pricing", variant.pk, "add", 1)
+    cart = Cart.objects.get(session_key="pricing")
+    writer = sqlite3.connect(connection.settings_dict["NAME"])
+
+    def switch(currency, fee, price):
+        with writer:
+            writer.execute("UPDATE branding_storeconfig SET currency=?,shipping_cents=?,revision=revision+1",
+                           (currency, fee))
+            writer.execute("UPDATE catalogue_variant SET price_cents=?", (price,))
+
+    def interleave(execute, sql, params, many, context):
+        # A second connection commits a complete currency switch at the next read.
+        if sql.lstrip().startswith("SELECT") and trigger in sql and 'FROM "catalogue_variant"' not in sql:
+            switch("EUR", 750, 4550)
+        return execute(sql, params, many, context)
+
+    try:
+        trigger = 'FROM "orders_cartline"'
+        switch("USD", 1000, 12500)
+        with connection.execute_wrapper(interleave):
+            bag = quote(cart)
+        assert (bag.currency, bag.shipping_cents, bag.items[0].price) == ("EUR", 750, 4550), bag
+        trigger = 'FROM "branding_storeconfig"'
+        for path in ("/shop/?q=nocturne", "/fragrances/nocturne/"):
+            switch("USD", 1000, 12500)
+            with connection.execute_wrapper(interleave):
+                body = Client().get(path).content
+            assert b"USD 125.00" in body or b"EUR 45.50" in body, path
+    finally:
+        writer.close()
+
+
 def exercise():
     from commerce.catalogue.models import Variant
     from commerce.orders.models import Cart, Order, StockAdjustment
@@ -150,5 +207,7 @@ if __name__ == "__main__":
             exercise_locked_retry()
             exercise()
             studio_races()
+            exercise_read_contention()
+            exercise_repricing()
         finally:
             connections.close_all()

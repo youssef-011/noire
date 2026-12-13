@@ -8,10 +8,10 @@
 <label><span id="family-label">Fragrance family</span><select name="family" aria-labelledby="family-label"><option value="">All families</option>{% for f in families %}<option {% if f == family %}selected{% endif %}>{{ f }}</option>{% endfor %}</select></label>
 <button>Apply filters</button><a href="{% url 'shop' %}">Clear</a></form>
 <p class="count">{{ page.paginator.count }} fragrance{{ page.paginator.count|pluralize }}</p>
-<div class="products">{% for p in page %}<article><a class="product-link" href="{% url 'detail' p.slug %}">
-{% include "storefront/plate.html" %}<div class="product-line"><h2>{{ p.name }}</h2><span aria-hidden="true">↗</span></div></a>
+<div class="products">{% for p in page %}<article><a class="product-link" href="{% url 'detail' p.slug %}" aria-labelledby="product-{{ p.pk }}">
+{% include "storefront/plate.html" %}<div class="product-line"><h2 id="product-{{ p.pk }}">{{ p.name }}</h2><span aria-hidden="true">↗</span></div></a>
 <p class="notes">{% for n in p.notes %}{{ n.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
-<p>{% if p.start_price != None %}From {{ brand.currency }} {{ p.start_price|money }}{% else %}Unavailable{% endif %}</p></article>
+<p>{% if p.offer %}From {{ p.offer.currency }} {{ p.offer.price_cents|money }}{% else %}Unavailable{% endif %}</p></article>
 {% empty %}<p>No fragrances match these filters. <a href="{% url 'shop' %}">View all fragrances</a></p>{% endfor %}</div>
 {% if page.has_other_pages %}<nav class="pagination" aria-label="Catalogue pages">{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← Previous</a>{% endif %}
 <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next →</a>{% endif %}</nav>{% endif %}

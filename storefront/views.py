@@ -9,6 +9,7 @@ from django.views.decorators.http import require_safe
 from commerce.branding.models import BrandImage
 from commerce.branding.images import LIMITS
 from commerce.catalogue.models import Collection, Product, Variant
+from commerce.orders.domain import MAX_QUANTITY
 
 
 @require_safe
@@ -34,7 +35,7 @@ def normalize(value):
 
 def public_products():
     return Product.objects.filter(active=True).select_related("collection").prefetch_related(
-        Prefetch("variant_set", queryset=Variant.objects.filter(active=True).order_by("size_ml"), to_attr="sizes")
+        Prefetch("variant_set", queryset=Variant.priced().filter(active=True).order_by("size_ml"), to_attr="sizes")
     ).order_by(*Product.listing_order)
 
 
@@ -62,7 +63,7 @@ def shop(request):
         products = [p for p in products if matches(p)]
     page = Paginator(products, 8).get_page(request.GET.get("page"))
     for product in page.object_list:
-        product.start_price = min((v.price_cents for v in product.sizes), default=None)
+        product.offer = min((v for v in product.sizes if v.stock), key=lambda v: v.price_cents, default=None)
     return render(request, "storefront/shop.html", {
         "page": page, "q": query, "collection": collection, "family": family,
         "chapters": Collection.objects.filter(product__active=True).distinct().order_by("position", "id"),
@@ -77,4 +78,6 @@ def detail(request, slug):
     selected = next((v for v in product.sizes if str(v.size_ml) == chosen), None)
     if chosen is None:
         selected = next((v for v in product.sizes if v.stock), next(iter(product.sizes), None))
-    return render(request, "storefront/detail.html", {"p": product, "selected": selected})
+    return render(request, "storefront/detail.html", {
+        "p": product, "selected": selected, "limit": min(selected.stock, MAX_QUANTITY) if selected else 0,
+    })

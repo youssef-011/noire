@@ -21,7 +21,7 @@
       <h2>Sizes &amp; pricing</h2>
       {% if form.instance.pk %}
         <ul class="links">{% for v in variants %}
-          <li><a href="{% url 'variant-edit' form.instance.pk v.pk %}">{{ v.size_ml }} ml · {{ brand.currency }} {{ v.price_cents|money }}</a>
+          <li><a href="{% url 'variant-edit' form.instance.pk v.pk %}">{{ v.size_ml }} ml · {{ v.currency }} {{ v.price_cents|money }}</a>
             <small>{{ v.sku }} · {{ v.active|yesno:"Active,Retired" }}</small></li>
         {% empty %}<li>No sizes configured.</li>{% endfor %}</ul>
         {% if variants|length < 2 %}<a href="{% url 'variant-new' form.instance.pk %}">Add size →</a>{% endif %}

@@ -1,6 +1,8 @@
 from django.db import models
 from django.db.models import Q
 
+from commerce.branding.models import StoreConfig
+
 
 class Collection(models.Model):
     code = models.CharField(max_length=64, unique=True)
@@ -35,6 +37,11 @@ class Variant(models.Model):
     price_cents = models.PositiveIntegerField()
     stock = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
+
+    @classmethod
+    def priced(cls):
+        # A concurrent currency switch must never relabel an already-fetched amount.
+        return cls.objects.annotate(currency=StoreConfig.objects.filter(pk=1).values("currency"))
 
     class Meta:
         constraints = [

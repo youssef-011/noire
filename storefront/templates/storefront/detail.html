@@ -6,10 +6,10 @@
 <p class="lead">{% for n in p.notes %}{{ n.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p><p>{{ p.description }}</p>
 <h2 class="kicker">Bottle size</h2><nav class="sizes" aria-label="Bottle size">{% for v in p.sizes %}
 <a href="?size={{ v.size_ml }}" {% if selected == v %}aria-current="true"{% endif %}>{{ v.size_ml }} ml</a>{% endfor %}</nav>
-{% if selected %}<p class="price">{{ brand.currency }} {{ selected.price_cents|money }}</p>
+{% if selected %}<p class="price">{{ selected.currency }} {{ selected.price_cents|money }}</p>
 <p>{% if selected.stock %}Available in the demo catalogue{% else %}Currently unavailable{% endif %}</p>
 <form class="purchase-form" method="post" action="{% url 'bag-edit' selected.pk 'add' %}">{% csrf_token %}
-<label>Quantity<input type="number" name="quantity" min="1" max="{{ selected.stock }}" value="1" required {% if not selected.stock %}disabled{% endif %}></label>
+<label>Quantity<input type="number" name="quantity" min="1" max="{{ limit }}" value="1" required {% if not selected.stock %}disabled{% endif %}></label>
 <button {% if not selected.stock %}disabled{% endif %}>Add to bag</button></form>
 {% else %}<p>This size is unavailable.</p>{% endif %}
 <p class="fine">Fictional pricing and inventory. Checkout simulates payment.</p></div></div></article>{% endblock %}

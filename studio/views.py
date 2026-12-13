@@ -8,7 +8,7 @@ from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import OperationalError, transaction
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Prefetch, Q, Sum
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -103,7 +103,8 @@ def products(request):
     if query:
         rows = rows.filter(Q(name__icontains=query) | Q(code__icontains=query) | Q(variant__sku__icontains=query)).distinct()
     return render(request, "studio/products.html", {
-        "section": "Products", "q": query, "page": page(request, rows.prefetch_related("variant_set")),
+        "section": "Products", "q": query,
+        "page": page(request, rows.prefetch_related(Prefetch("variant_set", queryset=Variant.priced()))),
     })
 
 
@@ -117,8 +118,9 @@ def collections(request):
 def catalogue_form(editor, pk, product_id, data):
     if editor is VariantForm:
         product = get_object_or_404(Product, pk=product_id)
-        variant = get_object_or_404(Variant, product=product, pk=pk) if pk else Variant(product=product)
-        return editor(data, instance=variant, currency=StoreConfig.objects.get(pk=1).currency)
+        variant = get_object_or_404(Variant.priced(), product=product, pk=pk) if pk else Variant(product=product)
+        currency = variant.currency if pk else StoreConfig.objects.get(pk=1).currency
+        return editor(data, instance=variant, currency=currency)
     instance = get_object_or_404(editor.Meta.model, pk=pk) if pk else None
     return editor(data, instance=instance)
 
@@ -218,7 +220,7 @@ def catalogue_edit(request, editor, pk=None, product_id=None):
     if editor is VariantForm:
         context["product"] = form.instance.product
     elif pk and editor is ProductForm:
-        context["variants"] = Variant.objects.filter(product_id=pk).order_by("size_ml")
+        context["variants"] = Variant.priced().filter(product_id=pk).order_by("size_ml")
     elif pk:
         context["members"] = Product.objects.filter(collection_id=pk).order_by("position", "code")
     return render(request, "studio/editor.html", context, status=status)

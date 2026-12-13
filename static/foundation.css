@@ -28,12 +28,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .notice { background: var(--ink); color: var(--surface); text-align: center; padding: .45rem; }
 .mast, footer, .heading, .product-line, .mast nav, .pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .mast, footer { padding: .85rem var(--gutter); border-bottom: 1px solid var(--rule); }
-.mast nav { gap: clamp(.9rem, 3vw, 3rem); }
+.mast nav { gap: clamp(.9rem, 3vw, 3rem); flex-wrap: wrap; }
 .mast a, .chapter, .product-link { text-decoration: none; }
 .mast nav a:hover, .product-link:hover h2 { text-decoration: underline; }
 .wordmark { font: 400 2rem/1.1 var(--display); letter-spacing: .18em; }
 .mast, footer { flex-wrap: wrap; }
-.wordmark, .hero-copy, .heading h2, .information, .kicker { overflow-wrap: anywhere; }
+.wordmark, .storefront main { overflow-wrap: anywhere; }
 .wordmark img { display: block; width: 9rem; height: 2.35rem; object-fit: contain; object-position: left; }
 .information { max-width: 60rem; margin: auto; }
 .information h2 { font-size: 2rem; margin-top: 1.7rem; }
@@ -72,6 +72,10 @@ input, select { width: 100%; min-width: 0; padding: .65rem; color: var(--ink); b
 .products { grid-template-columns: repeat(4,minmax(0,1fr)); row-gap: 2rem; }
 .products article p { margin: .35rem 0; font-size: .86rem; }
 .plate { aspect-ratio: 4/5; display: grid; place-items: center; overflow: hidden; }
+/* A text fallback may grow taller than the reserved photograph at large text sizes. */
+.products .plate:has(.specimen) { aspect-ratio: auto; grid-template-columns: minmax(0,1fr); }
+.products .plate:has(.specimen)::before { content: ""; grid-area: 1/1; width: 100%; aspect-ratio: 4/5; }
+.products .specimen { grid-area: 1/1; padding-block: .35rem; }
 .specimen { width: 85%; text-align: center; }
 .specimen span { display: block; font: 400 clamp(1.6rem,2.6vw,3.3rem)/1 var(--display); margin: .7em 0; }
 .specimen small { font-size: .62rem; }
@@ -114,7 +118,8 @@ button:disabled { opacity: .65; cursor: default; }
 .login { max-width: 28rem; margin: 8vh auto; padding: 1rem; }.login label { margin: 1rem 0; }
 .metrics { grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--rule); padding: 1rem 0; }.metrics dd { font-size: 2rem; margin: 0; }
 @media (max-width: 900px) {
-  .products, .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .products { grid-template-columns: repeat(auto-fill,minmax(min(100%,max(8rem,47%)),1fr)); }
+  .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-copy { margin-left: var(--gutter); width: 47%; }.hero img { right: -8%; }
   .chapter { padding: 1rem; }.chapters { gap: .65rem; }
 }
@@ -125,4 +130,14 @@ button:disabled { opacity: .65; cursor: default; }
   .chapters, .detail, .filters { grid-template-columns: 1fr; }.chapter { min-height: 9rem; }
   .metrics { grid-template-columns: repeat(2,1fr); }.filters { gap: .6rem; }.detail .plate { max-height: none; }
   .studio .mast { flex-wrap: wrap; }.specimen small { letter-spacing: .05em; }
+}
+/* Allow for wider system glyphs while both local fonts load. */
+@media (max-width: 420px) {
+  .notice { letter-spacing: .09em; }
+  .mast { column-gap: .45rem; }
+  .mast nav { gap: .65rem; }
+}
+@media (max-width: 389px) {
+  .notice { padding-inline: 8%; text-wrap: balance; }
+  .mast nav { flex-basis: 100%; }
 }

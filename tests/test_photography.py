@@ -9,7 +9,7 @@ from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 
 from commerce.branding.models import StoreConfig
-from storefront.import_photos import import_photos
+from storefront.import_photos import import_photos, prepare
 from storefront.photography import HOUSE, NAMES, SLOTS, asset, renditions
 
 HERO = settings.BASE_DIR / "docs/design/prototype/images/home/noire-home-hero-16x9.jpg"
@@ -28,6 +28,19 @@ class RegistryTests(SimpleTestCase):
         self.assertIn(("shop-1200.jpg", 1200, 1200), list(renditions("products")))
         self.assertIn(("detail-1600.jpg", 1600, 2000), list(renditions("products")))
         self.assertIn(("chapter-1800.jpg", 1800, 2250), list(renditions("collections")))
+
+    def test_nocturne_square_frames_bottle_and_keeps_portrait(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            inbox, work = root / "input", root / "stage"
+            inbox.mkdir()
+            work.mkdir()
+            # Preparing jobs reads JPEG bytes but does not run the encoder.
+            (inbox / "nocturne-4x5.jpg").write_bytes(HERO.read_bytes())
+            job, = prepare(inbox, work, root / "output", replace=False)
+            self.assertEqual(job["square_top"], 88)
+            self.assertIn(("detail-1600.jpg", 1600, 2000), job["outputs"])
+            self.assertIn(("shop-1200.jpg", 1200, 1200), job["outputs"])
 
     def test_invalid_input_never_publishes(self):
         with TemporaryDirectory() as temp:

@@ -9,7 +9,7 @@ HOUSE = "NOIRÉ"
 # Master filename = <slug>-4x5.jpg. Appearance describes the approved brief.
 SLOTS = {
     "products": {
-        "nocturne": "with an amber tone",
+        "nocturne": "in amber glass with a black cap and ivory label, resting on dark stone",
         "obsidian": "with smoked glass",
         "rouge-minuit": "with a muted garnet accent",
         "cafe-noir": "in a warm umber setting",
@@ -29,6 +29,8 @@ SLOTS = {
     },
 }
 MASTERS = {"products": (1600, 2000), "collections": (1800, 2250)}
+# Top of the 1600 px Shop square in the portrait master. Keep the cap and base in frame.
+SHOP_CROP_TOP = {"nocturne": 88}
 NAMES = {f"{slug}-4x5.jpg": (group, slug) for group, slots in SLOTS.items() for slug in slots}
 
 

@@ -18,11 +18,11 @@ Check mode decodes and resizes privately. The second command publishes validated
 
 ## Fragrances · 1600 × 2000 px · 4:5
 
-Keep the full cap, label and base within the central 76% of the height. The square Shop crop removes 200 px at both top and bottom. Use consistent bottle scale, glass, label and soft studio lighting. The owner approves NOIRÉ lettering on the physical label only. No added text or graphics.
+Keep the full cap, label and base within the central 76% of the height. The default square Shop crop removes 200 px at both top and bottom. Use consistent bottle scale, glass, label and soft studio lighting. The owner approves NOIRÉ lettering on the physical label only. No added text or graphics.
 
 | Input file | Fragrance | Visual cue for the image description |
 |---|---|---|
-| `nocturne-4x5.jpg` | Nocturne | Amber glass, warm key against charcoal |
+| `nocturne-4x5.jpg` | Nocturne | Amber glass, black cap and ivory label on dark stone |
 | `obsidian-4x5.jpg` | Obsidian | Smoked glass and dark stone |
 | `rouge-minuit-4x5.jpg` | Rouge Minuit | Muted garnet accent |
 | `cafe-noir-4x5.jpg` | Café Noir | Warm umber and side light |
@@ -34,6 +34,12 @@ Keep the full cap, label and base within the central 76% of the height. The squa
 | `bois-secret-4x5.jpg` | Bois Secret | Muted green and textured shade |
 | `velours-4x5.jpg` | Velours | Violet-grey fabric |
 | `riviera-4x5.jpg` | Riviera | Mineral blue-grey and clear daylight |
+
+### Nocturne · V01.2
+
+The owner supplied and approved the AI-generated master for the fictional demonstration. The original `nocturne.png.png` (1122 × 1402) includes OpenAI / ChatGPT generation metadata. Its SHA-256 is `ddf52ec5c4ed8382734f4094af4f9a03f9908aaf862a01bb5e55660b48918405`. The PNG remains intact outside the import folder. This approval covers the source image only. Public redistribution rights remain unverified.
+
+The source had no embedded color profile. The local conversion treated it as sRGB, scaled it uniformly and trimmed one right-edge pixel after rounding. The resulting upright JPEG has an embedded sRGB profile. Product Details uses the full 1600 × 2000 portrait. Nocturne’s 1600 px Shop square starts 88 px from the top to leave space around the cap and base. Both placements await owner review.
 
 ## Homepage campaigns · 1800 × 2250 px · 4:5
 

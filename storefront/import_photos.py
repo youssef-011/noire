@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .photography import MASTERS, NAMES, read_index, renditions, safe_directory
+from .photography import MASTERS, NAMES, SHOP_CROP_TOP, read_index, renditions, safe_directory
 
 OUTPUT = Path(__file__).resolve().parents[1] / "static" / "catalogue"
 
@@ -52,7 +52,9 @@ def prepare(source, work, output, replace):
         # Decode a private copy. Only re-encoded outputs can reach the static directory.
         (work / file.name).write_bytes(data)
         (work / slug).mkdir()
+        width, height = MASTERS[group]
         jobs.append({"file": file.name, "slug": slug, "group": group, "master": MASTERS[group],
+                     "square_top": SHOP_CROP_TOP.get(slug, (height - width) // 2),
                      "outputs": list(renditions(group))})
     if not jobs:
         raise ValueError("The source folder is empty.")

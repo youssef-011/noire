@@ -33,7 +33,7 @@ foreach ($job in $jobs) {
             $frame = $master
             if ($width -eq $height) {
                 $side = $master.PixelWidth
-                $rect = [Windows.Int32Rect]::new(0, ($master.PixelHeight - $side) / 2, $side, $side)
+                $rect = [Windows.Int32Rect]::new(0, [int]$job.square_top, $side, $side)
                 $frame = [Windows.Media.Imaging.CroppedBitmap]::new($master, $rect)
             }
             $ratio = $width / $frame.PixelWidth

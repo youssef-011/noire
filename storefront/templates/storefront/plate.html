@@ -1,0 +1,5 @@
+{% load merchandise %}{% photograph "products" p.slug as photo %}
+<div class="plate tone-{{ p.collection.code }}">
+{% if photo %}<img src="{{ photo }}" width="1600" height="2000" alt="{{ p.name }} fragrance bottle" {% if not detail %}loading="lazy"{% endif %}>
+{% else %}<div class="specimen"><small>{{ p.collection.name }}</small><span>{{ p.name }}</span><small>{{ p.family }}</small></div>{% endif %}
+</div>

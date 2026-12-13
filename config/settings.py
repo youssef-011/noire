@@ -25,12 +25,13 @@ MIDDLEWARE = [
 ]
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
               "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
-              "OPTIONS": {"context_processors": ["django.template.context_processors.request"]}}]
+              "OPTIONS": {"context_processors": ["django.template.context_processors.request", "commerce.branding.presentation.brand_context"]}}]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": DATA_DIR / "noire.sqlite3",
                          "OPTIONS": {"timeout": 5, "transaction_mode": "IMMEDIATE"}}}
 STATIC_URL = "/static/"
-STATICFILES_DIRS = [BASE_DIR / "static", ("fonts", BASE_DIR / "assets/brand/fonts")]
+STATICFILES_DIRS = [BASE_DIR / "static", ("fonts", BASE_DIR / "assets/brand/fonts"),
+                    ("images", BASE_DIR / "docs/design/prototype/images")]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "UTC"

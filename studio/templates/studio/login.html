@@ -1,0 +1,8 @@
+{% extends "studio/base.html" %}{% block content %}
+<section class="login"><p class="kicker">Store administration</p><h1>Studio sign-in</h1>
+{% if throttled %}<p role="alert">Too many attempts. Try again in five minutes.</p>{% else %}
+<form method="post">{% csrf_token %}
+{% if failed %}<p role="alert">Unable to sign in with these credentials.</p>{% endif %}
+<label>Username<input name="username" autocomplete="username" required maxlength="150" value="{{ form.username.value|default:'' }}"></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Sign in</button></form>{% endif %}</section>{% endblock %}

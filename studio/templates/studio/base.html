@@ -1,3 +1,7 @@
 {% extends "base.html" %}
-{% block title %}NOIRÉ Studio{% endblock %}
+{% block title %}{{ brand.brand_name }} Studio{% endblock %}
 {% block surface %}studio{% endblock %}
+{% block header %}<header class="mast"><a class="studio-name" href="{% url 'studio' %}">{{ brand.brand_name }} Studio</a>
+<nav aria-label="Studio navigation"><a href="{% url 'foundation' %}">Storefront</a>
+{% if overview %}<form method="post" action="{% url 'studio-logout' %}">{% csrf_token %}<button>Sign out</button></form>{% endif %}</nav></header>{% endblock %}
+{% block footer %}{% endblock %}

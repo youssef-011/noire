@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load merchandise %}
+{% block title %}{{ p.name }} — {{ brand.brand_name }}{% endblock %}
+{% block content %}<article class="section"><a href="{% url 'shop' %}?collection={{ p.collection.slug }}">← {{ p.collection.name }}</a>
+<div class="detail">{% include "storefront/plate.html" with detail=True %}
+<div class="detail-copy"><p class="kicker">{{ p.family }}</p><h1>{{ p.name }}</h1>
+<p class="lead">{% for n in p.notes %}{{ n.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p><p>{{ p.description }}</p>
+<h2 class="kicker">Bottle size</h2><nav class="sizes" aria-label="Bottle size">{% for v in p.sizes %}
+<a href="?size={{ v.size_ml }}" {% if selected == v %}aria-current="true"{% endif %}>{{ v.size_ml }} ml</a>{% endfor %}</nav>
+{% if selected %}<p class="price">{{ brand.currency }} {{ selected.price_cents|money }}</p>
+<p>{% if selected.stock %}Available in the demo catalogue{% else %}Currently unavailable{% endif %}</p>
+{% else %}<p>This size is unavailable.</p>{% endif %}
+<p class="fine">Fictional pricing and inventory. Purchasing is unavailable in this demonstration.</p></div></div></article>{% endblock %}

@@ -6,7 +6,7 @@ NOIRÉ is a commercially reusable e-commerce software platform demonstrated thro
 
 ## Status
 
-F00 is accepted; B01 identity and B02 product concepts are owner-approved and closed. B03 packaging concepts remain preserved, while further packaging visualization and 3D work are deferred. The Nocturne 3D master is a technically functional, visually rejected proof of concept. [P01 Product Strategy](docs/product/P01_PRODUCT_STRATEGY.md) first-release scope is approved; [D01 UX strategy](docs/design/D01_EXPERIENCE_MAP.md) awaits owner review. See [the phase plan](PLAN.md) for current status. GitHub version control is established at youssef-011/noire on main.
+F00 is accepted; B01 identity and B02 product concepts are owner-approved and closed. B03 packaging concepts remain preserved, while further packaging visualization and 3D work are deferred. The Nocturne 3D master is a technically functional, visually rejected proof of concept. [P01 Product Strategy](docs/product/P01_PRODUCT_STRATEGY.md) first-release scope is approved; [D01 UX strategy](docs/design/D01_EXPERIENCE_MAP.md), the D02 implementation baseline, A01 local architecture, and E01 foundation are accepted. See [the phase plan](PLAN.md) for current status. GitHub version control is established at youssef-011/noire on main.
 
 ## Demonstration scope
 
@@ -30,3 +30,16 @@ $env:NOIRE_SECRET_KEY = (& $python -c "import secrets; print(secrets.token_urlsa
 ```
 
 The seed uses the catalogue and prototype prices. Opening balances of eight 50 ml units and four 100 ml units per fragrance are synthetic fixtures. Repeat imports preserve operational edits. Run `manage.py check` and `manage.py test` with the same interpreter and environment. Run `D:/NOIRE/dev/venv/Scripts/ty.exe check commerce/orders/domain.py` for the typed pricing domain.
+
+
+## Local storefront and Studio
+
+Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for the read-only operations view. Product sizes have shareable URLs, for example `/fragrances/nocturne/?size=100`.
+
+For initial local administrator setup, use a second PowerShell window at the repository root. Use the same virtual environment and set the required environment secret as described above. Run the interactive command below, choose your own username and strong password, and leave the optional email blank. The account is stored only in this local database.
+
+```powershell
+& D:/NOIRE/dev/venv/Scripts/python.exe manage.py createsuperuser
+```
+
+Studio accepts active superusers or active staff explicitly assigned to the **Studio administrators** group. Sign-in is limited to five attempts per peer address per five-minute window in the single local process. Sign-out requires a CSRF-protected form submission. Keep the local server bound to loopback.

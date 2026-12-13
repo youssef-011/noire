@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load merchandise %}
+{% block title %}Shop fragrances — {{ brand.brand_name }}{% endblock %}
+{% block content %}<section class="section">
+<p class="kicker">The Signature Collection</p><h1>Shop fragrances</h1>
+<form class="filters" method="get">
+<label>Search<input name="q" value="{{ q }}" type="search" maxlength="120" placeholder="Name or fragrance note"></label>
+<label><span id="collection-label">Collection</span><select name="collection" aria-labelledby="collection-label"><option value="">All collections</option>{% for c in chapters %}<option value="{{ c.slug }}" {% if c.slug == collection %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label><span id="family-label">Fragrance family</span><select name="family" aria-labelledby="family-label"><option value="">All families</option>{% for f in families %}<option {% if f == family %}selected{% endif %}>{{ f }}</option>{% endfor %}</select></label>
+<button>Apply filters</button><a href="{% url 'shop' %}">Clear</a></form>
+<p class="count">{{ page.paginator.count }} fragrance{{ page.paginator.count|pluralize }}</p>
+<div class="products">{% for p in page %}<article><a class="product-link" href="{% url 'detail' p.slug %}">
+{% include "storefront/plate.html" %}<div class="product-line"><h2>{{ p.name }}</h2><span aria-hidden="true">↗</span></div></a>
+<p class="notes">{% for n in p.notes %}{{ n.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+<p>{% if p.start_price != None %}From {{ brand.currency }} {{ p.start_price|money }}{% else %}Unavailable{% endif %}</p></article>
+{% empty %}<p>No fragrances match these filters. <a href="{% url 'shop' %}">View all fragrances</a></p>{% endfor %}</div>
+{% if page.has_other_pages %}<nav class="pagination" aria-label="Catalogue pages">{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← Previous</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next →</a>{% endif %}</nav>{% endif %}
+</section>{% endblock %}

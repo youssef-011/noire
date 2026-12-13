@@ -1,9 +1,16 @@
 {% load static %}<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}NOIRÉ — Maison de Parfum{% endblock %}</title>
+<title>{% block title %}{{ brand.brand_name|default:"NOIRÉ" }} — Maison de Parfum{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'foundation.css' %}">
+<style>:root{--ink:{{ theme.midnightNoir }};--surface:{{ theme.ivory }};--secondary:{{ theme.charcoal }};--accent:{{ theme.walnut }};--rule:{{ theme.antiqueBronze }};--focus:{{ theme.mutedOlive }};--display:"{{ display }}",Georgia,serif;--body:"{{ interface }}",sans-serif}</style>
 </head><body class="{% block surface %}storefront{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
+{% block header %}
+<div class="notice">Fictional fragrance house · Demonstration only</div>
+<header class="mast"><a class="wordmark" href="{% url 'foundation' %}">{{ brand.brand_name|default:"NOIRÉ" }}</a>
+<nav aria-label="Main navigation"><a href="{% url 'shop' %}">Shop</a><a href="{% url 'foundation' %}#chapters">Collections</a></nav></header>
+{% endblock %}
 <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+{% block footer %}<footer><a class="wordmark" href="{% url 'foundation' %}">{{ brand.brand_name|default:"NOIRÉ" }}</a><a href="{% url 'studio' %}">Studio sign-in</a></footer>{% endblock %}
 </body></html>

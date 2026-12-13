@@ -72,4 +72,4 @@ class FoundationTests(TestCase):
         with self.assertRaises(ValueError):
             QuoteLine(100, 0)
         self.assertContains(self.client.get(reverse("foundation")), "Fictional fragrance")
-        self.assertEqual(self.client.get("/studio/").status_code, 404)
+        self.assertRedirects(self.client.get("/studio/"), "/studio/login/")

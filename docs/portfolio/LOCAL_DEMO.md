@@ -1,13 +1,13 @@
 # C01 · Local demonstration guide
 
-This guide runs NOIRÉ as a fictional **loopback-only** store. Use only synthetic contact choices and a disposable SQLite database for hands-on orders or Studio edits. No payment is collected or shipment sent. The public repository does not include the reviewed photographs, font binaries, credentials, or database.
+This guide runs NOIRÉ as a fictional **loopback-only** store. Use only synthetic contact choices and a disposable SQLite database for hands-on orders or Studio edits. No payment is collected or shipment sent. The portfolio branch includes reviewed responsive photographs and the hero. Font binaries, credentials and databases remain excluded.
 
 ## Prerequisites
 
 - Windows with a local `D:` drive, 64-bit Python 3.14.7 (`py -3.14 --version`), and PowerShell. The verified baseline is documented in [A01](../architecture/A01_ARCHITECTURE.md).
 - A clone at `C:\Users\<you>\Projects\NOIRE`, or another path you use consistently. The commands below assume you are in the repository root.
 - Network access to install the five hash-pinned packages on a fresh machine, or already-verified local wheels. C01 did **not** download or install packages.
-- Optional: the two approved local font binaries and their paired notices, as recorded in the [font inventory](../../assets/brand/fonts/README.md). They remain outside Git. Optional photography requires separate source rights and the masters specified in the [asset manifest](../design/ASSET_MANIFEST.md).
+- Optional: the two approved local font binaries and their paired notices, as recorded in the [font inventory](../../assets/brand/fonts/README.md). They remain outside Git. Bundled photography needs no import step. Replacement photography requires source rights and the masters specified in the [asset manifest](../design/ASSET_MANIFEST.md).
 
 ## First run on a disposable database
 
@@ -78,11 +78,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Photo validation failed; no assets were publis
 & $python -m storefront.import_photos $inbox
 ```
 
-The importer validates and generates responsive local derivatives; it does not use Django, a database, or the network. Existing slots are protected. Do not use `--replace` without an intentional, reviewed replacement. The homepage decorative hero is separate from the importer. No photography or screenshot can be committed or published until the owner approves redistribution rights.
+The importer validates and generates responsive local derivatives; it does not use Django, a database, or the network. Existing slots are protected. Do not use `--replace` without an intentional, reviewed replacement. The homepage decorative hero is separate from the importer. C04 authorizes only the inventoried existing imagery and presentation media; future replacements require their own publication review.
 
 ## Local verification
 
-The existing photography tests read a JPEG at the decorative hero path. A clean source checkout needs an owner-cleared local fixture there, or the disposable synthetic fixture described in the [CI proposal](CI_PROPOSAL.md). Do not infer image redistribution permission from the tests. Use the same interpreter and a random session secret. Django's test command creates an isolated test database; do not run destructive experiments on the original operational database.
+The existing photography tests read a JPEG at the decorative hero path. The C04 checkout includes that approved hero; hosted CI instead supplies a separate disposable synthetic fixture as documented in [CI](CI_PROPOSAL.md). Do not infer image redistribution permission from the tests. Use the same interpreter and a random session secret. Django's test command creates an isolated test database; do not run destructive experiments on the original operational database.
 
 ```powershell
 $python = 'D:\NOIRE\dev\venv\Scripts\python.exe'

@@ -4,17 +4,46 @@
 
 ![Technology foundations](docs/portfolio/technology.svg)
 
+[![Portfolio regression](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release)](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml)
+
 **A reusable, single-business commerce platform, demonstrated as a fictional fragrance house.**
 
 NOIRÉ pairs an editorial storefront with the operational tools a small merchant needs: catalogue management, inventory, order processing, and controlled brand customization. The implementation is a **local-only demonstration**. Its products, prices, stock, contact choices, and payment outcomes are fictional; no money is collected and no shipment is created.
 
-> **Presentation status:** C01.1 presentation is owner-approved. v1.0.0 Portfolio Edition is prepared for publication review; no tag or release exists. The application is not publicly deployed or production-ready. The release candidate excludes product/campaign photography, screenshots, font binaries, databases and credentials. The historical hero remains in existing history; its publication gate is resolved through owner-attested provenance and contracting-Customer authorization recorded in the C02 audit. Other imagery and derivatives remain excluded pending separate clearance. Public use of the AI-generated imagery awaits a separate rights and visual decision.
 
-## Explore the project
+> **Portfolio Edition:** Owner-approved local demonstration; simulated commerce, fictional businesses and AI-generated product imagery. No public application deployment, tag or release. C04 imagery publication is authorized on documented owner attestations. It does not imply legal clearance or production readiness.
 
-[Architecture and ERD](docs/architecture/C01_SYSTEM_MAP.md) · [Local demo](docs/portfolio/LOCAL_DEMO.md) · [Release candidate](docs/portfolio/RELEASE_v1.0.0.md) · [Social preview](docs/portfolio/social-preview.svg) · [Media handoff](docs/portfolio/C01_HANDOFF.md)
+![NOIRÉ editorial storefront on desktop](docs/portfolio/gallery/assets/01-home-desktop.jpg)
 
-The desktop and phone gallery, two demonstration GIFs and proposed social preview are prepared locally pending image redistribution approval.
+## Explore the platform
+
+[Complete gallery and screenshot walkthroughs](docs/portfolio/gallery/index.html) · [Architecture, ERD and journeys](docs/architecture/C01_SYSTEM_MAP.md) · [Run locally](docs/portfolio/LOCAL_DEMO.md) · [Release candidate](docs/portfolio/RELEASE_v1.0.0.md)
+
+The gallery is a self-contained local HTML presentation: open its `index.html` after cloning. GitHub displays the source rather than running it. No website deployment is required.
+
+| Product discovery | Studio inventory operations |
+|---|---|
+| ![Searchable fragrance catalogue](docs/portfolio/gallery/assets/02-shop-page-1-desktop.jpg) | ![Fictional inventory and stock adjustment controls](docs/portfolio/gallery/assets/studio-inventory-desktop.jpg) |
+
+<details>
+<summary>Mobile experience</summary>
+
+<img src="docs/portfolio/gallery/assets/home-mobile-390.jpg" width="260" alt="NOIRÉ mobile homepage with responsive navigation and collection chapters">
+<img src="docs/portfolio/gallery/assets/shop-page-1-mobile-390.jpg" width="260" alt="Mobile fragrance discovery and visible fictional prices">
+
+</details>
+
+### One platform, two identities
+
+| NOIRÉ — original configuration | Aster House — alternate configuration |
+|---|---|
+| ![NOIRÉ fictional fragrance identity](docs/portfolio/gallery/assets/01-home-desktop.jpg) | ![Aster House configured storefront with intentional image fallbacks](docs/portfolio/gallery/aster-1440.png) |
+
+Separate disposable datasets demonstrate the same templates and commerce rules with different branding. Aster House uses image fallbacks because no alternate photography was supplied.
+
+[Storefront screenshot-sequence walkthrough](docs/portfolio/gallery/storefront.gif) · [Studio screenshot-sequence walkthrough](docs/portfolio/gallery/studio.gif) · [Software-focused social preview](docs/portfolio/gallery/social-preview.png)
+
+These GIFs sequence five existing screenshots each; they are **not live recordings**. Gallery playback is opt-in and stoppable. All displayed records are synthetic.
 
 ## What is implemented
 
@@ -64,9 +93,9 @@ The [local demo guide](docs/portfolio/LOCAL_DEMO.md) covers prerequisites, a com
 
 At the Q02 local audit, **41 Django regression tests passed**, including guest checkout, concurrency and rollback, administrator permissions, CSRF, inventory/order history, settings, and photography import validation. Q02 also verified a disposable customer order, authenticated Studio processing and single stock restoration, an isolated Aster House rebrand, a database restore, and local image integrity. See the [Q02 evidence and open gates](docs/qa/Q02_FINAL_ACCEPTANCE.md); these are local results, not hosted-service or production claims.
 
-Before any public operation, the platform needs a deployment architecture, HTTPS and secure-cookie configuration, distributed login abuse protection, operational data and backup policies, representative load and accessibility review, and a real payment/fulfilment design. Exact **320 CSS px** behavior, numeric **CLS**, native screen-reader use, full-collection visual approval, commercial image rights, and trademark/domain clearance remain unverified. The current repository has no approved redistribution license; the separate font notices do not license the NOIRÉ brand or photography.
+Before any public operation, the platform needs a deployment architecture, HTTPS and secure-cookie configuration, distributed login abuse protection, operational data and backup policies, representative load and accessibility review, and a real payment/fulfilment design. Exact **320 CSS px** behavior, numeric **CLS**, native screen-reader use, full-collection visual approval, independent third-party rights verification and trademark/domain clearance remain unresolved. The current repository has no approved redistribution license; the separate font notices do not license the NOIRÉ brand or photography.
 
-A proposed screenshot gallery exists **only in local owner-review storage**. No AI-generated product images or captures containing them are included or linked as repository assets pending redistribution approval. Release publication and public deployment have not occurred. See the [publication audit](docs/portfolio/C02_PUBLICATION_AUDIT.md). Budget to date for the local demonstration: **$0**.
+C04 prepares a curated visual gallery and responsive product/campaign JPEG derivatives while preserving original masters locally. The publication basis and limitations are documented in the [rights record](docs/portfolio/C04_PUBLICATION.md); no blanket source or asset license is introduced. Budget: **$0**.
 
 ## Project records
 

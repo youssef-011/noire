@@ -1,3 +1,5 @@
+> Current status: C04 authorizes the inventoried visual portfolio on owner attestations. See [C04](C04_PUBLICATION.md) and the [self-contained gallery](gallery/index.html). Earlier pending-publication entries below are historical.
+
 # C01 portfolio handoff
 
 Open the owner review gallery at D:/NOIRE/reviews/C01/index.html. It combines 12 preserved FINAL screenshots, two paced GIF walkthroughs, the proposed social preview, and Django-rendered Aster House homepage captures at 1440 and 390 px. The GIFs are screenshot sequences, not live recordings. The gallery and all screenshot derivatives stay outside Git pending rights approval.

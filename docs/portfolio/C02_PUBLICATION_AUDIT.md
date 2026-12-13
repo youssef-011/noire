@@ -1,6 +1,8 @@
 # C02 publication audit — 2026-12-14
 
-## Decision
+Current publication decision: [C04](C04_PUBLICATION.md) extends owner-attested authorization to the inventoried photography and presentation derivatives. The following preserves prior audit evidence; earlier exclusion statements are historical.
+
+## Historical decision (superseded for remaining imagery by C04)
 C02.3 decision: the historical hero blocker is resolved for the candidate branch and its preserved history on the documented owner-attestation basis below. The owner confirms they are the contracting ChatGPT Business Customer and authorizes publication. Source/documentation push and a draft PR are approved. This is not independent verification of generation metadata or legal clearance. Other photography and screenshot derivatives remain uncleared and excluded. Merge, final release and deployment remain unapproved.
 
 The audit found docs/design/prototype/images/home/noire-home-hero-16x9.jpg tracked since commit a90d909 (blob 14fd97661b0375f9ab69b598e2f6b177aefafece). The local file is preserved and removed only from the candidate Git index. Existing history still contains it; a read-only GitHub contents query confirmed the identical blob on remote main. A deletion commit cannot remove historical distribution. The later C02.3 owner attestations resolve the project publication gate for this historical image; no history rewrite was attempted.

@@ -10,6 +10,8 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **Q02 local technical acceptance audit complete; owner decision pending.** The disposable customer checkout, authenticated Studio browser walkthrough, 41 regression tests, isolated Aster House workflow, database restore, and image integrity checks passed. This does not approve public operation or waive the open exact-320, measured CLS, assistive-technology, image-rights and owner visual gates. The 72-capture local gallery is at `D:\NOIRE\reviews\FINAL`; see [Q02 final acceptance](docs/qa/Q02_FINAL_ACCEPTANCE.md).
 
+**C01 local portfolio package prepared on codex/c01-portfolio-release; owner review and publication approval pending.** The README, architecture/ERD and journey maps, reproducible local guide, release draft, and external gallery include existing screenshots, screenshot-sequence GIFs, a proposed social preview, and isolated second-brand render. Screenshot-derived media remains outside Git pending redistribution approval. No public change or release has been made; Q02 owner acceptance and production gates remain open.
+
 **E02.1 review.** The owner signed in to live Studio and verified 12 products, 24 variants, 144 inventory units and zero orders. Carry forward hero crop review, missing collection and product photography, the duplicate-disclosure check, and final visual accessibility review.
 
 **Owner decision, 2026-12-13:** Custom 3D did not meet the visual bar and is not needed to validate the reusable commerce platform. Preserve it as a rejected proof while directing effort to the storefront, commerce operations, and consistent fictional demo imagery.
@@ -24,7 +26,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 | **A — Architecture** | Choose platform architecture from the approved product and UX requirements. | A01 approved for local development and fictional demonstration. |
 | **E — Engineering** | Implement the approved commerce platform in incremental milestones. | E01 through E03 accepted. E04 and E05 passed technical review. E04 manual acceptance is deferred. |
 | **Q — Quality Assurance** | Verify accessibility, behavior, security, performance, and presentation. | [Q01 audit](docs/qa/Q01_AUDIT.md) and [Q02 local technical audit](docs/qa/Q02_FINAL_ACCEPTANCE.md) passed their executable checks, including the authenticated Studio browser walkthrough. Q02 owner acceptance, exact 320 CSS px, measured CLS, native favicon, cross-browser, assistive technology and production checks remain open. |
-| **C — Commercial Presentation** | Prepare the fictional demonstration for review without public deployment or paid resources. | Planned; use curated, consistent AI-generated demo product imagery only after review. Retain fictional disclosure; physical packaging, print, and production photography are not required for the platform demonstration. |
+| **C — Commercial Presentation** | Prepare the fictional demonstration for review without public deployment or paid resources. | **C01 local draft prepared on codex/c01-portfolio-release; publication is not authorized.** The README, [architecture map](docs/architecture/C01_SYSTEM_MAP.md), [local demo guide](docs/portfolio/LOCAL_DEMO.md), release draft and external review gallery are prepared. AI imagery redistribution, screenshot rights and Q02 owner acceptance remain pending. |
 
 ## Shortest path to implementation
 

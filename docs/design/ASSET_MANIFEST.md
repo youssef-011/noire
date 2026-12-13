@@ -88,3 +88,9 @@ The PNGs carried no embedded ICC profile. Conversion assumed sRGB, embedded an s
 | `between-light-and-silence.png` | `974a8ff9c8449e292071184ff125d9866042e434a076232f9cdfc1c8c6f03e55` | `between-light-and-silence-16x9.jpg` | `3fe18c73e2fdf5f35153b5e93ac7cc212773b24d850aacd13db10ae8deebcb39` |
 
 The imagery is approved for local fictional demonstration only. Public redistribution and commercial usage rights have not been independently verified. Source artwork may contain AI-generated lettering inaccuracies; do not treat microtext on bottles as verified product information. Detailed visual findings remain in PLAN.md for owner review.
+
+## Historical homepage hero — C02.3 attestation
+
+Path: docs/design/prototype/images/home/noire-home-hero-16x9.jpg. JPEG SHA-256: be39625ca5f5d9cf5a9e781ed809a11a9b8539a4e86314caec4babcdab595716. Introduced in a90d909; removed from the candidate tree in b20f83b, preserved locally and in history.
+
+The owner attests to ChatGPT Business generation from text only, without uploaded reference images, and a personal visual review finding no apparent third-party similarities. Generation metadata was not independently verified. The owner confirms they are the contracting ChatGPT Business Customer and authorizes public publication. The historical hero publication gate is resolved on that attestation basis; this is not verified generation metadata or a guarantee of third-party rights. See the [publication audit](../portfolio/C02_PUBLICATION_AUDIT.md) for the applicable agreement and current decision. This attestation applies only to the historical hero; it does not clear other photography or screenshot derivatives.

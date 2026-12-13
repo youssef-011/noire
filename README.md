@@ -8,7 +8,7 @@
 
 NOIRÉ pairs an editorial storefront with the operational tools a small merchant needs: catalogue management, inventory, order processing, and controlled brand customization. The implementation is a **local-only demonstration**. Its products, prices, stock, contact choices, and payment outcomes are fictional; no money is collected and no shipment is created.
 
-> **Presentation status:** C01.1 presentation is owner-approved. v1.0.0 Portfolio Edition is prepared for publication review; no tag or release exists. The application is not publicly deployed or production-ready. The release candidate excludes product/campaign photography, screenshots, font binaries, databases and credentials. The C02 audit found a previously tracked hero JPEG in existing history; publication clearance remains blocked pending a rights decision. Public use of the AI-generated imagery awaits a separate rights and visual decision.
+> **Presentation status:** C01.1 presentation is owner-approved. v1.0.0 Portfolio Edition is prepared for publication review; no tag or release exists. The application is not publicly deployed or production-ready. The release candidate excludes product/campaign photography, screenshots, font binaries, databases and credentials. The historical hero remains in existing history; its publication gate is resolved through owner-attested provenance and contracting-Customer authorization recorded in the C02 audit. Other imagery and derivatives remain excluded pending separate clearance. Public use of the AI-generated imagery awaits a separate rights and visual decision.
 
 ## Explore the project
 

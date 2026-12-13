@@ -1,9 +1,9 @@
 # C02 publication audit — 2026-12-14
 
 ## Decision
-Publication clearance is blocked. C01.1 presentation and Portfolio Edition scope are owner-approved. This approval does not grant redistribution rights. No push, PR, tag, release or deployment is performed in C02 while this issue remains unresolved.
+C02.3 decision: the historical hero blocker is resolved for the candidate branch and its preserved history on the documented owner-attestation basis below. The owner confirms they are the contracting ChatGPT Business Customer and authorizes publication. Source/documentation push and a draft PR are approved. This is not independent verification of generation metadata or legal clearance. Other photography and screenshot derivatives remain uncleared and excluded. Merge, final release and deployment remain unapproved.
 
-The audit found docs/design/prototype/images/home/noire-home-hero-16x9.jpg tracked since commit a90d909 (blob 14fd97661b0375f9ab69b598e2f6b177aefafece). The local file is preserved and removed only from the candidate Git index. Existing history still contains it; a read-only GitHub contents query confirmed the identical blob on remote main. A deletion commit cannot remove historical distribution. Obtain explicit evidence/approval covering that image, or separately approve a history/publication remediation plan; no history rewrite was attempted.
+The audit found docs/design/prototype/images/home/noire-home-hero-16x9.jpg tracked since commit a90d909 (blob 14fd97661b0375f9ab69b598e2f6b177aefafece). The local file is preserved and removed only from the candidate Git index. Existing history still contains it; a read-only GitHub contents query confirmed the identical blob on remote main. A deletion commit cannot remove historical distribution. The later C02.3 owner attestations resolve the project publication gate for this historical image; no history rewrite was attempted.
 
 ## Ownership and third-party inventory
 No root LICENSE or blanket redistribution grant exists. No new source license is added; future owner commercial licensing options remain open. Public visibility does not itself establish an open-source license. Project-owned SVG concepts, text technology symbols and the typography-only social-preview SVG contain no embedded photography. C01 screenshot/GIF/PNG derivatives and review ZIPs stay outside Git.
@@ -16,10 +16,10 @@ No root LICENSE or blanket redistribution grant exists. No new source license is
 | tzdata 2026.6 | Apache-2.0, bundled license files | Preserve applicable license/notice obligations |
 | ty 1.4.0 | MIT | Development tool; preserve notice if bundled |
 | Cormorant Garamond / Manrope | Paired SIL OFL 1.1 notices remain local; pinned provenance in font inventory | No font binaries/notices added to Git; any future font bundle must preserve its notices and terms |
-| AI photography / screenshots / GIFs | Local-use approval; redistribution not verified | Excluded from candidate; legacy hero in history blocks clearance |
+| AI photography / screenshots / GIFs | Local-use approval; redistribution not verified | Excluded from candidate; historical hero gate resolved by C02.3 attestation only |
 | Installed design skills | Audit/inventory retained; installations excluded | No skill code bundled or executed |
 
-This inventory records observed licenses, not a new license for NOIRÉ. Trademark/domain clearance, AI image provenance terms and commercial-use rights remain unresolved. Dependency binaries and font assets are not part of the candidate source package.
+This inventory records observed licenses, not a new license for NOIRÉ. Trademark/domain clearance, rights for other AI imagery remain unresolved; historical hero provenance is owner-attested. Dependency binaries and font assets are not part of the candidate source package.
 
 ## Verification
 - Existing 41-test suite passed in 17.667 seconds using a disposable database.
@@ -34,15 +34,16 @@ This inventory records observed licenses, not a new license for NOIRÉ. Trademar
 
 ## Release gates
 - [x] C01.1 visual presentation and Portfolio Edition preparation approved.
-- [ ] Resolve historical hero redistribution and all intended media publication rights.
-- [ ] Review final source diff and authorize publication clearance; then push cleared branch and open draft PR.
+- [x] Resolve historical hero publication gate through C02.3 owner attestation and Customer authorization.
+- [ ] Separately clear other photography and screenshot derivatives before publishing any of them.
+- [x] Owner authorizes the cleared source/documentation branch and draft PR; final merge/release remains gated.
 - [ ] Review and pin CI actions; validate synthetic-data workflow on a clean hosted runner within free usage.
 - [ ] Final release approval and approved commit/tag selection. Do not merge or create v1.0.0 yet.
 - [ ] Preserve exact-320, measured CLS, screen-reader/device and production hardening limitations. A portfolio release does not satisfy these gates.
 
 Spend: $0. No new dependencies or source license.
 
-## C02.2 owner review and resolution — 2026-12-14
+## C02.2 historical assessment — superseded by C02.3
 
 The owner reports a personal visual review found no apparent third-party brand or artwork similarities and wishes to proceed with Portfolio Edition. This is recorded as the owner's visual assessment, not verified legal clearance or proof of the generation inputs.
 
@@ -53,3 +54,15 @@ The [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) assign Open
 Shortest resolution: obtain the owner's asset-specific confirmation of who generated the hero, the provider/account context and whether any uploaded reference material was used and authorized; retain the original generation record/output where available. Review that evidence against the applicable terms and record explicit permission for public redistribution. This route preserves the existing repository and its history.
 
 If provenance cannot be established, the no-history-rewrite fallback requires separate approval: prepare a source-only export/new independent repository from the cleared current tree, excluding Git ancestry and uncleared media. Preserve the original history and assets; separately seek approval to restrict the old repository's visibility. This does not retract existing public copies or itself clear historical rights. No new repository, visibility change, push, PR, release or license was created. The existing branch remains local pending resolution.
+
+## C02.3 owner-attested provenance — 2026-12-14
+
+The owner attests that the historical hero was generated using ChatGPT Business, exclusively from a text prompt with no uploaded reference images. The owner personally reviewed it and found no apparent third-party brand or artwork similarities. This is owner-attested provenance, not independently verified generation metadata. No personal account identifiers are recorded.
+
+Applicable reference: [OpenAI Services Agreement](https://openai.com/policies/services-agreement/), effective January 1, 2026, reviewed December 14, 2026:
+- Section 4.1 assigns OpenAI's output rights to the contracting Customer, to the extent permitted by law.
+- Section 4.3 makes the Customer responsible for input permissions, output use and suitability review.
+- Section 4.4 warns that outputs may not be unique and excludes other users' requested outputs from Customer's Output.
+These provisions do not independently verify this image's origin, guarantee non-infringement or confer exclusive copyright beyond applicable law. This is a publication decision on documented owner attestations, not a legal opinion or a repository license.
+
+The owner explicitly confirms they are the contracting Customer and authorizes public publication of this output in the NOIRÉ repository. Together with the text-only generation and visual-review attestations, this satisfies the project's historical hero publication gate. No underlying generation record or account metadata was independently verified. Other product/campaign imagery, screenshots, GIFs and screenshot-derived previews remain uncleared and outside Git. The historical hero stays excluded from the candidate tree; its historical commits and local file are preserved.

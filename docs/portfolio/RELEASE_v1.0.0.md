@@ -16,7 +16,7 @@ A Django storefront, guest commerce, protected Studio operations and configurabl
 See [Q02](../qa/Q02_FINAL_ACCEPTANCE.md), [local setup](LOCAL_DEMO.md) and [C01 handoff](C01_HANDOFF.md).
 
 ## Release gates
-Final publication approval, final release SHA and redistribution review for photography, screenshots and fonts. A legacy hero JPEG remains in existing Git history despite removal from the candidate index; this is an unresolved publication blocker. Source-only clones exclude local imagery, font binaries, credentials and databases. No open-source license is introduced.
+Final publication approval, final release SHA and redistribution review for photography, screenshots and fonts. A legacy hero JPEG remains in existing Git history despite removal from the candidate index; its publication gate is resolved through C02.3 owner-attested provenance and contracting-Customer authorization. Other imagery and screenshot derivatives remain uncleared and excluded. Source-only clones exclude local imagery, font binaries, credentials and databases. No open-source license is introduced.
 
 ## Production requirements
 Local Windows demo only. Production needs deployment and database decisions, HTTPS, durable abuse protection, observability, tested backups, retention and legal policies. Real payments, taxes, shipping and customer communications are not integrated. SQLite write contention and process-local rate limiting constrain this topology.

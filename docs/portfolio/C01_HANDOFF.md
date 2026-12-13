@@ -35,3 +35,5 @@ All screenshot-derived media stays outside Git. Spend: $0.
 ## Owner approval and C02 publication gate
 
 The owner approved C01.1 presentation and Portfolio Edition preparation. The visual checklist item is complete; redistribution clearance is separate. The prior C01/C01.1 files and local media remain preserved. See [C02 publication audit](C02_PUBLICATION_AUDIT.md) for the historical tracked hero finding, verified results and remaining release gates. No imagery ZIP is cleared for upload.
+
+C02.3 update: the owner confirms text-only ChatGPT Business hero generation and contracting-Customer authorization to publish it. The historical hero gate is resolved on attestation, not independently verified metadata. Other imagery and review ZIPs remain uncleared. The cleared source/documentation branch is authorized for push and draft PR only.

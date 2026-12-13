@@ -1,0 +1,42 @@
+"""Local, single-business demonstration settings."""
+import os
+from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = Path("D:/NOIRE/dev/data")
+SECRET_KEY = os.environ.get("NOIRE_SECRET_KEY", "")
+if len(SECRET_KEY) < 50:
+    raise ImproperlyConfigured("Supply a random NOIRE_SECRET_KEY of at least 50 characters.")
+
+DEBUG = False
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+ROOT_URLCONF = "config.urls"
+INSTALLED_APPS = [
+    "storefront", "studio", "django.contrib.staticfiles", "django.contrib.auth",
+    "django.contrib.contenttypes", "django.contrib.sessions",
+    "commerce.catalogue", "commerce.orders", "commerce.branding",
+]
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware", "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
+              "DIRS": [BASE_DIR / "templates"], "APP_DIRS": True,
+              "OPTIONS": {"context_processors": ["django.template.context_processors.request"]}}]
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
+                         "NAME": DATA_DIR / "noire.sqlite3",
+                         "OPTIONS": {"timeout": 5, "transaction_mode": "IMMEDIATE"}}}
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static", ("fonts", BASE_DIR / "assets/brand/fonts")]
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+USE_TZ = True
+TIME_ZONE = "UTC"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SECURE_REFERRER_POLICY = "same-origin"
+AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation." + name}
+                            for name in ("MinimumLengthValidator", "CommonPasswordValidator",
+                                         "UserAttributeSimilarityValidator", "NumericPasswordValidator")]

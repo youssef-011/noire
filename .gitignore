@@ -62,3 +62,11 @@ assets/unlicensed/
 tmp/
 temp/
 *.bak
+
+# Local commerce data and recovery copies
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+backups/
+wheels/

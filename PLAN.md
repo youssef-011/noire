@@ -4,7 +4,7 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 
 **G00 / G00.1 — Version control:** Repository youssef-011/noire on main; G00 baseline and subsequent approved progress are pushed and remote-verified. See [setup record](docs/research/G00_GIT_SETUP.md).
 
-**Current gate — D01:** The owner approved [P01 first-release scope](docs/product/P01_PRODUCT_STRATEGY.md). The [D01 experience map](docs/design/D01_EXPERIENCE_MAP.md) and [foundations](docs/design/D01_FOUNDATIONS.md) are prepared for owner UX review. B01/B02 remain closed; B03 remains open with 3D and packaging visualization deferred.
+**Current gate — E01 owner review.** D02 is the implementation baseline. The owner approved [A01](docs/architecture/A01_ARCHITECTURE.md) for local development and fictional demonstration. B03 remains open.
 
 **Owner decision, 2026-12-13:** Custom 3D did not meet the visual bar and is not needed to validate the reusable commerce platform. Preserve it as a rejected proof while directing effort to the storefront, commerce operations, and consistent fictional demo imagery.
 
@@ -14,17 +14,17 @@ Phases are checkpoints, not authorization to begin implementation. Define task-l
 | **F — Foundation** | Record project scope, working rules, creative brief, and brand premise. | **F00 accepted and closed.** |
 | **B — Branding** | Resolve the identity system and its customer-facing expression. | **B01 approved and closed; B02 approved and closed; B03 open.** Twelve fictional products, the catalogue, editable SVG concepts, packaging concepts, and the rejected Nocturne 3D proof are preserved. Further 3D and packaging visualization are deferred. B01/B02 production checks remain open. |
 | **P — Product Strategy** | Define the reusable platform, audiences, business workflows, demo content, and boundaries without unsupported claims. | **P01 first-release scope owner-approved for D01.** MoSCoW scope, journeys, rules, acceptance criteria, and commercial gaps are in [P01](docs/product/P01_PRODUCT_STRATEGY.md). Exact demo values and policies remain open. |
-| **D — UX/UI Design** | Shape accessible, responsive storefront and admin journeys. | **D01 documented; pending owner UX review.** Sitemap, page specs, journeys, states, responsive rules, white-label boundaries, and image brief are in [docs/design](docs/design/D01_EXPERIENCE_MAP.md). No high-fidelity UI yet. |
-| **A — Architecture** | Choose platform architecture from the approved product and UX requirements. | Planned after product and UX decisions; no stack selected. |
-| **E — Engineering** | Implement the approved commerce platform in incremental milestones. | Planned after architecture approval; prioritize a usable storefront and admin workflow, then quality and customization. Preserve editable design sources. 3D and packaging visualization are optional, deferred enhancements. |
+| **D — UX/UI Design** | Storefront and Studio experience. | D01 approved. D02 accepted as the implementation baseline. Hero cropping, collection and product photography, duplicate footer disclosure and final visual accessibility review remain open. |
+| **A — Architecture** | Choose platform architecture from the approved product and UX requirements. | A01 approved for local development and fictional demonstration. |
+| **E — Engineering** | Implement the approved commerce platform in incremental milestones. | E01 foundation implemented and checked locally. Storefront discovery and Studio sign-in await the next authorization. Preserve editable design sources. 3D and packaging visualization are optional, deferred enhancements. |
 | **Q — Quality Assurance** | Verify accessibility, behavior, security, performance, and presentation. | Planned; verify native favicon sizes, mobile rendering, font loading, and production exports. |
 | **C — Commercial Presentation** | Prepare the fictional demonstration for review without public deployment or paid resources. | Planned; use curated, consistent AI-generated demo product imagery only after review. Retain fictional disclosure; physical packaging, print, and production photography are not required for the platform demonstration. |
 
 ## Shortest path to implementation
 
 1. **P01 — Product Strategy:** first-release scope, roles, and workflow boundaries approved; fixture values and policy details remain open.
-2. **D01 — UX/UI:** experience plan prepared for owner review; high-fidelity screens and image generation require later authorization.
-3. **A01 — Architecture:** choose a maintainable stack and data/integration boundaries from the approved requirements; define security and test gates.
-4. **E01 — Engineering:** implement the smallest end-to-end product discovery, cart, simulated checkout without real payments, order, and admin path; expand white-label controls and quality checks in later approved tasks.
+2. **D02 — Prototype:** accepted as the engineering baseline.
+3. **A01 — Architecture:** Django LTS and single-business SQLite architecture approved for the local demo.
+4. **E01 — Engineering:** Verified hash-locked installation, loopback startup, migrations, repeatable 3/12/24 seed, constraint tests, domain type checks and an independent database restore. Next gate is owner review. Synthetic retention applies only to disposable demo data. Automatic cleanup remains deferred.
 
 Minimum remaining brand work: mobile logo/favicon and contrast checks for actual UI use, font licensing and load verification in the chosen implementation, and twelve consistent fictional product images with provenance, crop, alt-text, and disclosure review. No 3D or physical packaging deliverable is a prerequisite.

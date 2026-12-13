@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/CormorantGaramond%5Bwght%5D.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/Manrope%5Bwght%5D.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #10191c; --surface: #ede7db; --secondary: #24231f;
+  --accent: #68452f; --rule: #b6a58e; --focus: #4b5143;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: Manrope, sans-serif;
+  --gutter: clamp(1rem, 5vw, 5rem);
+}
+body { margin: 0; padding: var(--gutter); color: var(--ink); background: var(--surface); font: 1rem/1.55 var(--body); }
+h1 { margin-block: 0 .25em; font: 400 clamp(2.75rem, 6vw, 5rem)/1.05 var(--display); }
+.studio { --gutter: clamp(1rem, 2vw, 2rem); font-variant-numeric: tabular-nums; }
+.studio h1 { font: 600 1.75rem/1.25 var(--body); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

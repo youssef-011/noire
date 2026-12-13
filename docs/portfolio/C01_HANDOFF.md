@@ -23,7 +23,7 @@ The concise gallery retains desktop/mobile home, discovery and inventory views. 
 Validation: extracted ZIP checked in Chromium at 1440 and 390 px; every referenced image decoded, no horizontal overflow or console/page errors, GIF play/stop passed. ZIP integrity and local references passed. The 1280 × 640 software-focused social preview was rendered and visually inspected. Application behavior was unchanged; application tests were not rerun for presentation-only edits.
 
 Publication checklist:
-- [ ] Owner approves exact gallery, comparison and social preview.
+- [x] Owner approves exact C01.1 gallery, comparison and social preview.
 - [ ] Photography and screenshot derivative redistribution approved.
 - [ ] Review all GIF frames for synthetic data and readable disclosures.
 - [ ] Resolve remaining Q02/release acceptance gates.
@@ -31,3 +31,7 @@ Publication checklist:
 - [ ] Separately authorize push, merge and publication.
 
 All screenshot-derived media stays outside Git. Spend: $0.
+
+## Owner approval and C02 publication gate
+
+The owner approved C01.1 presentation and Portfolio Edition preparation. The visual checklist item is complete; redistribution clearance is separate. The prior C01/C01.1 files and local media remain preserved. See [C02 publication audit](C02_PUBLICATION_AUDIT.md) for the historical tracked hero finding, verified results and remaining release gates. No imagery ZIP is cleared for upload.

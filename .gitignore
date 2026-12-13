@@ -58,6 +58,7 @@ assets/unlicensed/
 *.jpg
 *.jpeg
 *.webp
+*.gif
 *.mp4
 *.zip
 tmp/

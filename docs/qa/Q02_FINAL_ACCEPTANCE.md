@@ -20,7 +20,7 @@ This is evidence for a private local demonstration, not approval to operate or p
 
 The private receipt URL is session-bound and is deliberately omitted from review links. The live disposable database contains the Q02 simulated order; the original database does not.
 
-The Q02 follow-up's SQLite read-only check found one active `zenhome` superuser in the disposable review database, one cancelled demonstration order, Nocturne 50 ml stock of 8, exactly one return event for that variant, `integrity_check=ok`, and no foreign-key violations. The original database hash remained unchanged. Two proposed password strings were mistakenly sent in chat before the owner used the private terminal; they must not be used. The owner was instructed to choose a different password. No password or hash is stored in this report.
+The Q02 follow-up's SQLite read-only check found one active local superuser in the disposable review database, one cancelled demonstration order, Nocturne 50 ml stock of 8, exactly one return event for that variant, `integrity_check=ok`, and no foreign-key violations. The original database hash remained unchanged. Two proposed password strings were mistakenly sent in chat before the owner used the private terminal; they must not be used. The owner was instructed to choose a different password. No password or hash is stored in this report.
 
 One intermediate repeat of `manage.py test` and `manage.py check` stopped at Django startup because that PowerShell process had no `NOIRE_SECRET_KEY`. The configured minimum-length guard worked as intended. A fresh, unprinted in-memory test key was supplied and the complete repeat passed; no key was written to disk. The type and package checks in the initial command also passed.
 

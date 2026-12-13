@@ -1,4 +1,4 @@
-# NOIRÉ
+# NOIRÉ — Portfolio Edition
 
 ![NOIRÉ identity](assets/brand/logos/wordmark-dark.svg)
 
@@ -8,7 +8,7 @@
 
 NOIRÉ pairs an editorial storefront with the operational tools a small merchant needs: catalogue management, inventory, order processing, and controlled brand customization. The implementation is a **local-only demonstration**. Its products, prices, stock, contact choices, and payment outcomes are fictional; no money is collected and no shipment is created.
 
-> **Presentation status:** This README is a C01 draft for owner review. The application is not publicly deployed or production-ready. Product and campaign photography, screenshots, fonts, databases, and credentials are excluded from Git. Public use of the AI-generated imagery awaits a separate rights and visual decision.
+> **Presentation status:** C01.1 presentation is owner-approved. v1.0.0 Portfolio Edition is prepared for publication review; no tag or release exists. The application is not publicly deployed or production-ready. The release candidate excludes product/campaign photography, screenshots, font binaries, databases and credentials. The C02 audit found a previously tracked hero JPEG in existing history; publication clearance remains blocked pending a rights decision. Public use of the AI-generated imagery awaits a separate rights and visual decision.
 
 ## Explore the project
 
@@ -66,7 +66,7 @@ At the Q02 local audit, **41 Django regression tests passed**, including guest c
 
 Before any public operation, the platform needs a deployment architecture, HTTPS and secure-cookie configuration, distributed login abuse protection, operational data and backup policies, representative load and accessibility review, and a real payment/fulfilment design. Exact **320 CSS px** behavior, numeric **CLS**, native screen-reader use, full-collection visual approval, commercial image rights, and trademark/domain clearance remain unverified. The current repository has no approved redistribution license; the separate font notices do not license the NOIRÉ brand or photography.
 
-A proposed screenshot gallery exists **only in local owner-review storage**. No AI-generated product images or captures containing them are included or linked as repository assets pending redistribution approval. Commercial/Portfolio Release and public deployment have not begun. Budget to date for the local demonstration: **$0**.
+A proposed screenshot gallery exists **only in local owner-review storage**. No AI-generated product images or captures containing them are included or linked as repository assets pending redistribution approval. Release publication and public deployment have not occurred. See the [publication audit](docs/portfolio/C02_PUBLICATION_AUDIT.md). Budget to date for the local demonstration: **$0**.
 
 ## Project records
 

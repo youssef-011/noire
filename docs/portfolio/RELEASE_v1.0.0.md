@@ -1,6 +1,6 @@
-# Proposed v1.0.0 local-demo release
+# NOIRÉ v1.0.0 — Portfolio Edition
 
-Draft for approval. No tag or release has been created.
+Release candidate notes for tag `v1.0.0`. Owner-approved Portfolio Edition scope; publication remains subject to the [C02 audit](C02_PUBLICATION_AUDIT.md). No tag or public release has been created.
 
 A Django storefront, guest commerce, protected Studio operations and configurable branding for one fictional business.
 
@@ -16,7 +16,10 @@ A Django storefront, guest commerce, protected Studio operations and configurabl
 See [Q02](../qa/Q02_FINAL_ACCEPTANCE.md), [local setup](LOCAL_DEMO.md) and [C01 handoff](C01_HANDOFF.md).
 
 ## Release gates
-Owner approval, final release SHA and redistribution review for photography, screenshots and fonts. Source-only clones exclude local imagery, font binaries, credentials and databases. No open-source license is introduced.
+Final publication approval, final release SHA and redistribution review for photography, screenshots and fonts. A legacy hero JPEG remains in existing Git history despite removal from the candidate index; this is an unresolved publication blocker. Source-only clones exclude local imagery, font binaries, credentials and databases. No open-source license is introduced.
 
 ## Production requirements
 Local Windows demo only. Production needs deployment and database decisions, HTTPS, durable abuse protection, observability, tested backups, retention and legal policies. Real payments, taxes, shipping and customer communications are not integrated. SQLite write contention and process-local rate limiting constrain this topology.
+
+## Verified candidate
+41 Django regressions passed on disposable data. System checks, migrations, migration drift, repeatable catalogue seeding, scoped domain type checks, pip consistency, five locked wheel hashes and 4,364 installed file hashes passed. Current local assets are optional for the storefront; existing image regression tests require a local JPEG fixture. CI is proposed, not enabled or reported green.

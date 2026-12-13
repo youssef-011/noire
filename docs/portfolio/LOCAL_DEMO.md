@@ -82,7 +82,7 @@ The importer validates and generates responsive local derivatives; it does not u
 
 ## Local verification
 
-Use the same interpreter and a random session secret. Django's test command creates an isolated test database; do not run destructive experiments on the original operational database.
+The existing photography tests read a JPEG at the decorative hero path. A clean source checkout needs an owner-cleared local fixture there, or the disposable synthetic fixture described in the [CI proposal](CI_PROPOSAL.md). Do not infer image redistribution permission from the tests. Use the same interpreter and a random session secret. Django's test command creates an isolated test database; do not run destructive experiments on the original operational database.
 
 ```powershell
 $python = 'D:\NOIRE\dev\venv\Scripts\python.exe'

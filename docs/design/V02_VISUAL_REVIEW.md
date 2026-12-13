@@ -21,4 +21,8 @@ V01.3 passed technical review; its full-collection visual approval remains with 
 - The original SQLite database retained its 303104-byte size and 2026-12-13 03:56:32 last-write timestamp. Original Nocturne PNG SHA-256 `ddf52ec5c4ed8382734f4094af4f9a03f9908aaf862a01bb5e55660b48918405`, Nocturne JPEG master `26284c26929575e3fffcf3ccd2460bfbe93110f9b26125431374ecb9f2b45f4b`, and hero `be39625ca5f5d9cf5a9e781ed809a11a9b8539a4e86314caec4babcdab595716` were verified. No sources were replaced.
 - The AI-generated photographs depict 50 ml labels even when a 100 ml variant is selected. Label lettering and microtext remain source-art review items; no artwork was retouched.
 
-Do not claim exact 320 CSS px, measured CLS, authenticated Studio visual acceptance, or full-collection owner approval. These remain manual acceptance items before Final QA.
+## Q02 authenticated Studio follow-up
+
+The owner created and used a `zenhome` administrator on the disposable review database. The authenticated browser walkthrough covered Overview, Products, Collections, Inventory, Orders, Brand & Store settings and their management forms. It processed and cancelled the disposable order, verified one stock return, and made a reversible +1/−1 inventory adjustment. Desktop and mobile evidence is in `D:\NOIRE\reviews\FINAL`, with details in the [Q02 acceptance audit](../qa/Q02_FINAL_ACCEPTANCE.md). Owner visual approval remains pending.
+
+Do not claim exact 320 CSS px, measured CLS, native assistive-technology acceptance, or full-collection owner approval. These remain manual acceptance items before any portfolio presentation that makes those claims.

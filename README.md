@@ -1,106 +1,146 @@
-# NOIRÉ — Portfolio Edition
+<p align="center">
+  <img src="assets/brand/logos/wordmark-dark.svg" width="320" alt="NOIRÉ — Maison de Parfum">
+</p>
 
-![NOIRÉ identity](assets/brand/logos/wordmark-dark.svg)
+<h1 align="center">Commerce, beautifully operated.</h1>
 
-![Technology foundations](docs/portfolio/technology.svg)
+<p align="center">An editorial storefront. A transactional commerce core. A configurable Studio.<br>A software engineering portfolio, expressed through a fictional fragrance house.</p>
 
-[![Portfolio regression](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release)](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml)
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-10191C?style=flat-square&amp;logo=python&amp;logoColor=EDE7DB" alt="Python 3.14"></a>
+  <a href="https://www.djangoproject.com/"><img src="https://img.shields.io/badge/Django-5.2-10191C?style=flat-square&amp;logo=django&amp;logoColor=EDE7DB" alt="Django 5.2"></a>
+  <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-local-10191C?style=flat-square&amp;logo=sqlite&amp;logoColor=EDE7DB" alt="SQLite local database"></a>
+  <a href="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml"><img src="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release" alt="Portfolio regression workflow status"></a>
+</p>
 
-**A reusable, single-business commerce platform, demonstrated as a fictional fragrance house.**
+![The running NOIRÉ storefront: cinematic hero, editorial collections and responsive commerce navigation](docs/portfolio/gallery/assets/01-home-desktop.jpg)
 
-NOIRÉ pairs an editorial storefront with the operational tools a small merchant needs: catalogue management, inventory, order processing, and controlled brand customization. The implementation is a **local-only demonstration**. Its products, prices, stock, contact choices, and payment outcomes are fictional; no money is collected and no shipment is created.
+<p align="center"><a href="#the-storefront">Storefront</a> · <a href="#noiré-studio">Studio</a> · <a href="#one-platform-two-identities">White-label</a> · <a href="#engineered-for-consistency">Engineering</a> · <a href="#run-it-locally">Run locally</a></p>
 
+| 12 fragrances | 24 variants | 3 collections | 41 regression tests |
+|:---:|:---:|:---:|:---:|
+| Approved demo catalogue | Independently priced and stocked | Distinct editorial campaigns | Verified in hosted CI |
 
-> **Portfolio Edition:** Owner-approved local demonstration; simulated commerce, fictional businesses and AI-generated product imagery. No public application deployment, tag or release. C04 imagery publication is authorized on documented owner attestations. It does not imply legal clearance or production readiness.
+**Portfolio Edition · local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. Release preparation is approved; final README visual acceptance precedes merge and tagging.
 
-![NOIRÉ editorial storefront on desktop](docs/portfolio/gallery/assets/01-home-desktop.jpg)
+## The storefront
 
-## Explore the platform
+Discovery with a point of view: searchable fragrance notes, accent-normalized queries, combined filters and direct product URLs. Two sizes, clear pricing and a persistent guest bag lead into a server-priced checkout.
 
-[Complete gallery and screenshot walkthroughs](docs/portfolio/gallery/index.html) · [Architecture, ERD and journeys](docs/architecture/C01_SYSTEM_MAP.md) · [Run locally](docs/portfolio/LOCAL_DEMO.md) · [Release candidate](docs/portfolio/RELEASE_v1.0.0.md)
+![Nocturne product detail with fragrance storytelling, size selection, price and add-to-bag controls](docs/portfolio/gallery/assets/nocturne-detail-desktop.jpg)
 
-The gallery is a self-contained local HTML presentation: open its `index.html` after cloning. GitHub displays the source rather than running it. No website deployment is required.
+| After Dark | Private Rituals | Between Light & Silence |
+|---|---|---|
+| ![AI-generated After Dark collection campaign](static/catalogue/collections/after-dark/chapter-480.jpg) | ![AI-generated Private Rituals collection campaign](static/catalogue/collections/private-rituals/chapter-480.jpg) | ![AI-generated Between Light and Silence collection campaign](static/catalogue/collections/between-light-and-silence/chapter-480.jpg) |
 
-| Product discovery | Studio inventory operations |
-|---|---|
-| ![Searchable fragrance catalogue](docs/portfolio/gallery/assets/02-shop-page-1-desktop.jpg) | ![Fictional inventory and stock adjustment controls](docs/portfolio/gallery/assets/studio-inventory-desktop.jpg) |
+### Made for the smaller screen
+
+<p align="center">
+  <img src="docs/portfolio/gallery/assets/shop-page-1-mobile-390.jpg" width="240" alt="Mobile product discovery with collapsible filters, prices and a two-column catalogue">
+</p>
 
 <details>
-<summary>Mobile experience</summary>
+<summary><strong>Watch the storefront walkthrough</strong> — five screenshots, not a live recording</summary>
 
-<img src="docs/portfolio/gallery/assets/home-mobile-390.jpg" width="260" alt="NOIRÉ mobile homepage with responsive navigation and collection chapters">
-<img src="docs/portfolio/gallery/assets/shop-page-1-mobile-390.jpg" width="260" alt="Mobile fragrance discovery and visible fictional prices">
+![Storefront screenshot-sequence walkthrough: home, catalogue, product detail, bag and simulated checkout](docs/portfolio/gallery/storefront.gif)
+
+Synthetic demonstration data. For controllable playback, open the [local gallery](docs/portfolio/gallery/index.html), which provides play and stop controls.
 
 </details>
 
-### One platform, two identities
+## NOIRÉ Studio
 
-| NOIRÉ — original configuration | Aster House — alternate configuration |
+The business behind the storefront. A separate authenticated workspace manages products, variants, pricing, collections, stock adjustments and order progression. Inventory changes require a reason; stale edits are rejected and operator history is retained.
+
+| Inventory operations | Order operations |
 |---|---|
-| ![NOIRÉ fictional fragrance identity](docs/portfolio/gallery/assets/01-home-desktop.jpg) | ![Aster House configured storefront with intentional image fallbacks](docs/portfolio/gallery/aster-1440.png) |
+| ![Cropped inventory overview showing variant stock and adjustment actions](docs/portfolio/gallery/assets/studio-inventory-excerpt.jpg) | ![Synthetic order detail with line-item snapshots, status control and history](docs/portfolio/gallery/assets/studio-order-detail-desktop.jpg) |
 
-Separate disposable datasets demonstrate the same templates and commerce rules with different branding. Aster House uses image fallbacks because no alternate photography was supplied.
+*Inventory view is a cropped excerpt. The order uses a reserved fictional contact address.*
 
-[Storefront screenshot-sequence walkthrough](docs/portfolio/gallery/storefront.gif) · [Studio screenshot-sequence walkthrough](docs/portfolio/gallery/studio.gif) · [Software-focused social preview](docs/portfolio/gallery/social-preview.png)
+<details>
+<summary><strong>Watch the Studio walkthrough</strong> — five screenshots, not a live recording</summary>
 
-These GIFs sequence five existing screenshots each; they are **not live recordings**. Gallery playback is opt-in and stoppable. All displayed records are synthetic.
+![Studio screenshot-sequence walkthrough: overview, products, inventory, orders and brand settings](docs/portfolio/gallery/studio.gif)
 
-## What is implemented
+All records are illustrative. [Open the self-contained gallery](docs/portfolio/gallery/index.html) for full-size desktop/mobile captures and stoppable playback. GitHub displays its HTML source; open `index.html` locally after cloning.
 
-| Surface | Capabilities in the running application |
-|---|---|
-| **Storefront** | Home and three collection chapters; a 12-fragrance catalogue with name/note search, collection and family filters, eight-item pagination, product details, 50/100 ml variants, availability, and a guest bag. |
-| **Simulated commerce** | Server-calculated prices and flat shipping, a signed checkout review, preset fictional contact/delivery choices, approve/decline simulation, session-bound confirmation, stock decrement on success, and retry protection. There is no payment provider. |
-| **Studio** | Session-authenticated administrator workspace for products, collections, variants, prices, stock adjustments with reasons, order transitions and cancellation, and Brand & Store settings. Unauthorized access and state-changing requests are checked server-side. |
-| **White-label configuration** | One business per installation can edit its name, palette, local font pairing, homepage content, approved image slots, contact/policy copy, flat shipping fee, and USD/EUR/GBP pricing. A second fictional identity, Aster House, was exercised in isolated tests without changing commerce rules or historical order amounts. This is **not** a multi-tenant service. |
+</details>
 
-The catalogue and editorial descriptions are concept material, not claims about manufactured fragrances. The 50 ml photograph remains visible when a shopper selects the 100 ml demo variant; generated bottle microtext may differ from the written catalogue.
+## One platform, two identities
 
-### Studio operations
+Brand name, semantic colors, supported typography, imagery, homepage copy, contact/policies, shipping and currency are configurable. Each installation serves one business; no tenant infrastructure or visual page builder is required.
 
-An active superuser or staff member explicitly assigned to the Studio administrators group can create and edit catalogue records. Inventory corrections require a signed quantity change and reason; the ledger records sales, returns, and operators. Orders follow guarded transitions from Confirmed through Processing, Shipped, and Delivered. Eligible orders can be Cancelled, restoring each recorded stock debit once. Delivered and Cancelled orders are final. The local sign-in throttle allows five attempts per peer address in a five-minute window in the single process.
+![Side-by-side cropped application captures: NOIRÉ cinematic storefront and Aster House configured storefront](docs/portfolio/gallery/assets/brand-comparison.jpg)
 
-### Brand and store settings
+NOIRÉ is shown throughout this README; Aster House is the same storefront in a separate disposable dataset, with alternate branding and no supplied photography. **Shared templates, catalogue and commerce rules.** Changing identity hides house-specific artwork; historical orders retain their original prices and currency.
 
-Studio provides separate Identity, Homepage, Contact & policies, Shipping, and Currency panels. Settings validate color contrast, image formats, and changed prices; stale saves require reconciliation. A currency switch supplies new prices and shipping rather than silently converting them. Existing order snapshots retain their recorded currency and amounts. Image overrides remain local; changing the house name hides bundled NOIRÉ-specific artwork until suitable brand assets are supplied.
+## Engineered for consistency
 
-## Architecture
+One Django application, server-rendered HTML and small progressive JavaScript controls. SQLite keeps local development simple; short IMMEDIATE transactions serialize writes within the supported local topology.
 
-One Django 5.2 application serves HTML templates and small progressive JavaScript controls. Storefront and Studio views call shared catalogue, order, and branding code. A single SQLite database holds each local business's operational state; short transactions protect checkout and stock changes. The development server is restricted to `127.0.0.1` or `::1`.
-
-The [architecture map](docs/architecture/C01_SYSTEM_MAP.md) shows request flow, transaction ownership, and data boundaries. [A01](docs/architecture/A01_ARCHITECTURE.md) records the original design decisions. The source layout is:
-
-```text
-config/              Django settings, routing, and database-busy handling
-commerce/catalogue/  Collections, products, variants, and seed command
-commerce/orders/     Bag, quote, checkout, orders, and stock history
-commerce/branding/   Validated store settings and brand image handling
-storefront/           Public views, templates, and local photo importer
-studio/               Protected administration views, forms, and templates
-static/               CSS, small JavaScript controls, and local asset slots
-tests/                Django regression and file-backed concurrency checks
+```mermaid
+flowchart TD
+    A[Storefront · guest sessions] --> C[Catalogue and commerce services]
+    B[Studio · administrator permissions] --> C
+    B --> D[Brand configuration and validation]
+    C --> E[(SQLite · one business)]
+    D --> E
+    C --> F[Signed prices · idempotent checkout · stock ledger]
 ```
 
-## Run the local demo
+| Decision | What it protects |
+|---|---|
+| Server-authoritative quotes and signed review | Client values cannot set prices; stale totals require review. |
+| Atomic checkout and idempotency | Retries cannot create duplicate successful orders; failed writes roll back. |
+| Conditional stock updates and an inventory ledger | Competing checkouts cannot oversell; cancellation restores recorded debits once. |
+| Immutable order snapshots | Later price or currency changes do not rewrite purchase history. |
 
-The verified development baseline is **Windows, 64-bit Python 3.14.7, and a local `D:` drive**. The project pins Django 5.2.20 and its development dependencies by hash in [`requirements-dev.lock`](requirements-dev.lock). The approved Cormorant Garamond and Manrope font binaries are local prerequisites for the intended typography; see the [font inventory](assets/brand/fonts/README.md). They are not in this repository. The storefront can render its fallback presentation without imported photographs.
+<details>
+<summary><strong>Data model and order lifecycle</strong></summary>
 
-Follow the [first-run local demo guide](docs/portfolio/LOCAL_DEMO.md#first-run-on-a-disposable-database) to create an isolated database under D:\NOIRE\dev\portfolio-demo. Its commands stop if that database already exists and never point at an existing operational database.
+```mermaid
+erDiagram
+    Collection ||--o{ Product : contains
+    Product ||--o{ Variant : offers
+    Order ||--|{ OrderLine : snapshots
+    Variant ||--o{ OrderLine : references
+    Variant ||--o{ StockAdjustment : ledger
+    OrderLine o|--o{ StockAdjustment : sale_or_return
+```
 
-The [local demo guide](docs/portfolio/LOCAL_DEMO.md) covers prerequisites, a complete shopper-to-Studio walkthrough, a safe disposable-data approach, repeated starts, checks, and the optional offline [photography import workflow](docs/design/ASSET_MANIFEST.md). Imported images are not required to exercise commerce behavior.
+Successful checkout creates a **Confirmed** order. Studio advances it through **Processing → Shipped → Delivered**. Confirmed/Processing orders may be cancelled; Shipped orders may not. Cancellation and delivery are terminal. Declined payment simulations create no order.
 
-## Verification and limits
+[Complete ERD, customer journey and state diagram](docs/architecture/C01_SYSTEM_MAP.md) · [Architecture decisions](docs/architecture/A01_ARCHITECTURE.md)
 
-At the Q02 local audit, **41 Django regression tests passed**, including guest checkout, concurrency and rollback, administrator permissions, CSRF, inventory/order history, settings, and photography import validation. Q02 also verified a disposable customer order, authenticated Studio processing and single stock restoration, an isolated Aster House rebrand, a database restore, and local image integrity. See the [Q02 evidence and open gates](docs/qa/Q02_FINAL_ACCEPTANCE.md); these are local results, not hosted-service or production claims.
+</details>
 
-Before any public operation, the platform needs a deployment architecture, HTTPS and secure-cookie configuration, distributed login abuse protection, operational data and backup policies, representative load and accessibility review, and a real payment/fulfilment design. Exact **320 CSS px** behavior, numeric **CLS**, native screen-reader use, full-collection visual approval, independent third-party rights verification and trademark/domain clearance remain unresolved. The current repository has no approved redistribution license; the separate font notices do not license the NOIRÉ brand or photography.
+### Evidence, not promises
 
-C04 prepares a curated visual gallery and responsive product/campaign JPEG derivatives while preserving original masters locally. The publication basis and limitations are documented in the [rights record](docs/portfolio/C04_PUBLICATION.md); no blanket source or asset license is introduced. Budget: **$0**.
+**41 Django regressions** cover checkout, rollback, concurrent inventory changes, retries, order privacy, permission/CSRF boundaries, stale edits, cancellation and configuration. Hosted Windows CI checks the exact candidate SHA using disposable databases and synthetic test imagery, plus migrations, dependency consistency and domain types.
 
-## Project records
+Studio uses Django sessions and administrator authorization, CSRF protection, validated local uploads and an enabled login throttle. Secrets and databases stay outside Git. These are tested local safeguards, not a production security certification.
 
-- [Phase plan and approval gates](PLAN.md)
-- [Product strategy](docs/product/P01_PRODUCT_STRATEGY.md)
-- [Design direction](DESIGN.md)
-- [Photography provenance and import contract](docs/design/ASSET_MANIFEST.md)
-- [Q01 audit](docs/qa/Q01_AUDIT.md) and [Q02 final local audit](docs/qa/Q02_FINAL_ACCEPTANCE.md)
+[Hosted checks](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml) · [QA evidence](docs/qa/Q02_FINAL_ACCEPTANCE.md) · [CI design](docs/portfolio/CI_PROPOSAL.md)
+
+## Run it locally
+
+The verified baseline is **Windows · Python 3.14.7 x64 · a local D: drive**. Dependencies are hash-locked; approved photography is bundled. The intended font binaries remain optional local prerequisites with separate OFL notices.
+
+1. Clone this repository and follow the [isolated setup guide](docs/portfolio/LOCAL_DEMO.md#first-run-on-a-disposable-database).
+2. Create a disposable demo database, seed the catalogue and create your own administrator interactively.
+3. Start the loopback server; explore the storefront and Studio with synthetic data only.
+
+[Detailed setup and checks](docs/portfolio/LOCAL_DEMO.md) · [Font inventory](assets/brand/fonts/README.md) · [Portfolio release notes](docs/portfolio/RELEASE_v1.0.0.md)
+
+## Honest boundaries
+
+No real payment, tax, shipping or customer messaging integration; no public application deployment. Production requires deployment/database decisions, HTTPS, durable abuse protection, operational backups and privacy policies. Exact 320 px behavior, numeric CLS, native screen-reader use and broader performance/accessibility review remain open.
+
+Photography is **AI-generated**, published with owner-attested ChatGPT Business provenance and authorization—not independent legal clearance. Bottle microtext may be inaccurate, and the 50 ml image is reused for the 100 ml demo variant. Trademark/domain and independent third-party rights verification remain unresolved. No blanket software or imagery license is granted. [Publication record](docs/portfolio/C04_PUBLICATION.md) · [Asset provenance](docs/design/ASSET_MANIFEST.md)
+
+## Author
+
+**[Youssef Zenhom](https://github.com/youssef-011)** — NOIRÉ design and engineering portfolio.
+
+[Project roadmap](PLAN.md) · [Product strategy](docs/product/P01_PRODUCT_STRATEGY.md) · [Design direction](DESIGN.md)

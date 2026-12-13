@@ -1,6 +1,6 @@
-# NOIRÉ v1.0.0 — Portfolio Edition
+# NOIRÃ‰ v1.0.0 â€” Portfolio Edition
 
-Release candidate notes for tag `v1.0.0`. Owner-approved Portfolio Edition scope; publication remains subject to the [C02 audit](C02_PUBLICATION_AUDIT.md). No tag or public release has been created.
+Release candidate notes for tag `v1.0.0`. Owner-approved Portfolio Edition release and squash merge, pending the final C05 README visual review and exact-head CI. Publication basis: [C04](C04_PUBLICATION.md). No tag or public release has been created.
 
 A Django storefront, guest commerce, protected Studio operations and configurable branding for one fictional business.
 

@@ -57,3 +57,7 @@ Remaining visual review: AI-generated bottle microtext and diacritics may vary; 
 ## C04 — Visual portfolio publication
 
 Owner authorizes the existing hero, twelve product photographs, three campaigns and approved presentation derivatives. Contracting-Customer ChatGPT Business authority and text-only inputs are owner-attested, not independently verified metadata or legal clearance. Original masters and protected databases are preserved. The self-contained gallery, visual README, media inventory and synthetic CI fixture isolation are prepared. All 41 local regressions, system/migration checks, dependency checks, domain type checks and 1440/390 px gallery checks pass. Exact-head hosted CI and final merge/tag/release approval remain gates; no deployment or new feature is authorized. See [C04 evidence](docs/portfolio/C04_PUBLICATION.md).
+
+## C05 — Flagship README and final release checkpoint
+
+Full visual publication, squash merge and v1.0.0 Portfolio Edition release are owner-authorized, conditional on the polished README visual review. The README now emphasizes actual storefront, Studio and white-label captures, verified catalogue/test metrics, direct screenshot walkthroughs, architecture/ERD, concise setup and limitations. Application behavior is unchanged. Stop after exact-head CI and link/media verification for owner visual acceptance; do not merge or tag yet. After acceptance, switch status/badge to main, verify CI on the final main SHA, then create the approved tag/release and configure the social preview where supported.

@@ -642,5 +642,33 @@
     "width": 2400,
     "height": 1350,
     "sha256": "be39625ca5f5d9cf5a9e781ed809a11a9b8539a4e86314caec4babcdab595716"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/nocturne-detail-desktop.jpg",
+    "bytes": 91916,
+    "width": 1418,
+    "height": 959,
+    "sha256": "1e2e9930a60bf1af36d93c23857da982b80081c0052b421e16873cb67509d174"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-order-detail-desktop.jpg",
+    "bytes": 73680,
+    "width": 1418,
+    "height": 970,
+    "sha256": "5d69b88f288cfaaacc6cec0dc67906a4a8b862c1f3b02cd965516fb2011a3113"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-inventory-excerpt.jpg",
+    "bytes": 87037,
+    "width": 1418,
+    "height": 780,
+    "sha256": "5516e1bfd58973ff4ef93b51946e2fcdf4bd7ea543783305d4e29344075a3c91"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/brand-comparison.jpg",
+    "bytes": 81065,
+    "width": 1440,
+    "height": 650,
+    "sha256": "4839ad174a30f2d128777aa878ba3052b6317f3bbff764d414b272973b71cfd1"
   }
 ]

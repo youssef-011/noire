@@ -35,7 +35,7 @@ flowchart LR
 - **Guest commerce:** `storefront/commerce.py` handles browser forms and sessions. `commerce/orders/services.py` owns server-authoritative quote calculation, signed review comparison, idempotent simulated submissions, conditional stock debit, order snapshots, and stock history. Checkout does not contact a payment processor.
 - **Administration:** `studio/views.py` and forms require an active permitted administrator for every protected route. `commerce/operations.py` owns inventory adjustments and allowed order transitions; cancellation restores recorded sale debits once. Settings forms validate branding and business values before persistence.
 - **Persistence:** `commerce/catalogue`, `commerce/orders`, and `commerce/branding` share one SQLite database. SQLite IMMEDIATE transactions serialize writes in the supported single-process local topology. A separate database is needed for each independently operated business; there is no tenant selector or shared multi-business database.
-- **Presentation:** Django templates and local CSS provide the core pages. Small JavaScript files enhance filters, checkout and Studio interactions. Local fonts and photographs are optional, rights-controlled assets excluded from Git.
+- **Presentation:** Django templates and local CSS provide the core pages. Small JavaScript files enhance filters, checkout and Studio interactions. C04 includes owner-authorized photographic derivatives; font binaries remain local prerequisites. Missing photographs retain their existing fallback behavior.
 
 The [architecture decision](A01_ARCHITECTURE.md) explains the original tradeoffs. [Q02](../qa/Q02_FINAL_ACCEPTANCE.md) records what was actually tested and what remains open before a public deployment.
 

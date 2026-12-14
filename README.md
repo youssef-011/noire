@@ -10,7 +10,7 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-10191C?style=flat-square&amp;logo=python&amp;logoColor=EDE7DB" alt="Python 3.14"></a>
   <a href="https://www.djangoproject.com/"><img src="https://img.shields.io/badge/Django-5.2-10191C?style=flat-square&amp;logo=django&amp;logoColor=EDE7DB" alt="Django 5.2"></a>
   <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-local-10191C?style=flat-square&amp;logo=sqlite&amp;logoColor=EDE7DB" alt="SQLite local database"></a>
-  <a href="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml"><img src="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release" alt="Portfolio regression workflow status"></a>
+  <a href="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml"><img src="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=main" alt="Portfolio regression workflow status"></a>
 </p>
 
 ![The running NOIRÉ storefront: cinematic hero, editorial collections and responsive commerce navigation](docs/portfolio/gallery/assets/01-home-desktop.jpg)
@@ -22,7 +22,7 @@
 | **12 fragrances · 3 collections** | **41 regression tests** verified in hosted CI |
 | **24 variants** independently priced and stocked | **1 configurable business** per installation |
 
-**Portfolio Edition · local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. Release preparation is approved; final README visual acceptance precedes merge and tagging.
+**Portfolio Edition · local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. [v1.0.0 — Portfolio Edition](https://github.com/youssef-011/noire/releases/tag/v1.0.0) is the owner-approved local demonstration release.
 
 ## The storefront
 
@@ -102,7 +102,7 @@ Successful checkout creates a **Confirmed** order. Studio advances it through **
 
 ### Evidence, not promises
 
-**41 Django regressions** cover checkout, rollback, concurrent inventory changes, retries, order privacy, permission/CSRF boundaries, stale edits, cancellation and configuration. Hosted Windows CI checks the exact candidate SHA using disposable databases and synthetic test imagery, plus migrations, dependency consistency and domain types.
+**41 Django regressions** cover checkout, rollback, concurrent inventory changes, retries, order privacy, permission/CSRF boundaries, stale edits, cancellation and configuration. Hosted Windows CI checks the exact selected commit using disposable databases and synthetic test imagery, plus migrations, dependency consistency and domain types.
 
 Studio uses Django sessions and administrator authorization, CSRF protection, validated local uploads and an enabled login throttle. Secrets and databases stay outside Git. These are tested local safeguards, not a production security certification.
 

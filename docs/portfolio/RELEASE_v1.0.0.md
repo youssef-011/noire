@@ -1,28 +1,30 @@
 # NOIRÉ v1.0.0 — Portfolio Edition
 
-Release candidate notes for tag `v1.0.0`. Owner-approved Portfolio Edition release and squash merge, pending the final C05 README visual review and exact-head CI. Publication basis: [C04](C04_PUBLICATION.md). No tag or public release has been created.
-
-A Django storefront, guest commerce, protected Studio operations and configurable branding for one fictional business.
+The owner-approved local-only portfolio release: an editorial Django storefront, transactional guest commerce, protected Studio operations and configurable branding for one fictional business. C05 presentation review is complete; PR #1 was squash-merged while preserving its feature branch and earlier history.
 
 ## Included
+
 - Three collections, twelve products and twenty-four independently priced variants.
-- Search, filters, pagination, size selection and a session bag.
-- Server-authoritative checkout, simulated payments, idempotency and inventory transactions.
-- Administrator catalogue, order and inventory operations with audit history.
+- Search, combined filters, pagination, size selection and a persistent guest bag.
+- Server-authoritative checkout, simulated payments, idempotency and transactional inventory.
+- Administrator catalogue, order and inventory operations with audit history and exactly-once cancellation restoration.
 - Configurable identity, content, shipping and currency with historical order snapshots.
-- Responsive templates and validated local photograph imports.
+- Approved photographic derivatives, a self-contained gallery, screenshot-sequence walkthroughs, architecture/ERD and setup documentation.
 
-## Evidence and installation
-See [Q02](../qa/Q02_FINAL_ACCEPTANCE.md), [local setup](LOCAL_DEMO.md) and [C01 handoff](C01_HANDOFF.md).
+## Verification and installation
 
-## Release gates
-Final merge/tag/release approval and exact-head hosted CI remain required. C04 records owner-authorized image publication, with owner-attested ChatGPT Business provenance and text-only inputs. Original masters, font binaries, credentials and databases remain excluded; the candidate includes approved optimized derivatives and presentation media. No open-source license is introduced.
+The 41-test regression suite runs on disposable data. Hosted Windows CI checks system configuration, migrations, repeated seeding, dependency consistency and scoped domain types using synthetic test imagery. The release tag identifies the exact commit; its successful manual main-branch workflow is linked in the GitHub Release.
 
-## Production requirements
-Local Windows demo only. Production needs deployment and database decisions, HTTPS, durable abuse protection, observability, tested backups, retention and legal policies. Real payments, taxes, shipping and customer communications are not integrated. SQLite write contention and process-local rate limiting constrain this topology.
+See [local setup](LOCAL_DEMO.md), [QA evidence and limitations](../qa/Q02_FINAL_ACCEPTANCE.md), [CI design](CI_PROPOSAL.md) and the [gallery](gallery/index.html). The verified baseline is Windows, Python 3.14.7 x64 and a local D: drive. Font binaries remain separately documented local prerequisites.
 
-## Verified candidate
-41 Django regressions passed on disposable data. System checks, migrations, migration drift, repeatable catalogue seeding, scoped domain type checks, pip consistency, five locked wheel hashes and 4,364 installed file hashes passed. Current local assets are optional for the storefront; existing image regression tests require a local JPEG fixture. C03 hosted CI passed all 41 tests; C04 exact-head hosted verification remains required. See [CI evidence](CI_PROPOSAL.md).
+## Fictional demonstration and publication basis
 
-## C04 visual candidate
-The owner requests full visual publication and attests personally generating the imagery. The owner confirms contracting-Customer authority and text-only generation without reference uploads; [C04](C04_PUBLICATION.md) records the publication basis and precise media inventory. This supersedes the earlier source-only presentation plan, not the release/merge approval gate.
+Commerce is simulated: no real payment credentials, charges, shipments or customer records. Product and campaign imagery is AI-generated fictional content, published on owner-attested ChatGPT Business provenance, contracting-Customer authorization and text-only inputs without uploaded references. This is not independent verification of generation metadata or legal clearance. See [the publication record](C04_PUBLICATION.md).
+
+Original masters, font binaries, credentials and operational databases are excluded. Walkthrough GIFs sequence screenshots rather than live recordings. Generated label microtext may be inaccurate; the same 50 ml photograph is used for the 100 ml demo variant. No blanket software or imagery license is introduced.
+
+## Production boundaries
+
+This is a local-only Portfolio Edition, not a production deployment. Real payments, taxation, shipping and customer communications are not integrated. Production requires deployment/database decisions, HTTPS, durable abuse protection, observability, tested operational backups, retention and legal policies. SQLite write contention and process-local rate limiting constrain this topology.
+
+Exact 320 px behavior, numeric CLS, native screen-reader use, broader accessibility/performance review, trademark/domain clearance and independent third-party rights verification remain open. No paid services or public application deployment are introduced. Spend: $0.

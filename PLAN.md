@@ -61,3 +61,7 @@ Owner authorizes the existing hero, twelve product photographs, three campaigns 
 ## C05 — Flagship README and final release checkpoint
 
 Full visual publication, squash merge and v1.0.0 Portfolio Edition release are owner-authorized, conditional on the polished README visual review. The README now emphasizes actual storefront, Studio and white-label captures, verified catalogue/test metrics, direct screenshot walkthroughs, architecture/ERD, concise setup and limitations. Application behavior is unchanged. Stop after exact-head CI and link/media verification for owner visual acceptance; do not merge or tag yet. After acceptance, switch status/badge to main, verify CI on the final main SHA, then create the approved tag/release and configure the social preview where supported.
+
+## C06 — Portfolio Edition release
+
+C05 visual/editorial review is owner-approved. PR #1 at `7bac50120c73d7b2cb0482eab35b74ae726fb6a8` passed 41 hosted regressions and was squash-merged as `057506db0fe8614a4a374d284710de4c9daeaddc`. The feature branch remains preserved. Main's badge and release wording now describe the approved local-only v1.0.0 Portfolio Edition. The existing manual workflow verifies the final main commit before tagging; the [GitHub Release](https://github.com/youssef-011/noire/releases/tag/v1.0.0) records the immutable commit and CI evidence. No application behavior, licensing decision or deployment changes are included.

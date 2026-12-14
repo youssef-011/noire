@@ -1,4 +1,4 @@
-# NOIRÃ‰ v1.0.0 â€” Portfolio Edition
+# NOIRÉ v1.0.0 — Portfolio Edition
 
 Release candidate notes for tag `v1.0.0`. Owner-approved Portfolio Edition release and squash merge, pending the final C05 README visual review and exact-head CI. Publication basis: [C04](C04_PUBLICATION.md). No tag or public release has been created.
 

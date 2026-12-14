@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/logos/wordmark-dark.svg" width="320" alt="NOIRÃ‰ â€” Maison de Parfum">
+  <img src="assets/brand/logos/wordmark-dark.svg" width="320" alt="NOIRÉ — Maison de Parfum">
 </p>
 
 <h1 align="center">Commerce, beautifully operated.</h1>
@@ -13,16 +13,16 @@
   <a href="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml"><img src="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release" alt="Portfolio regression workflow status"></a>
 </p>
 
-![The running NOIRÃ‰ storefront: cinematic hero, editorial collections and responsive commerce navigation](docs/portfolio/gallery/assets/01-home-desktop.jpg)
+![The running NOIRÉ storefront: cinematic hero, editorial collections and responsive commerce navigation](docs/portfolio/gallery/assets/01-home-desktop.jpg)
 
-<p align="center"><a href="#the-storefront">Storefront</a> Â· <a href="#noirÃ©-studio">Studio</a> Â· <a href="#one-platform-two-identities">White-label</a> Â· <a href="#engineered-for-consistency">Engineering</a> Â· <a href="#run-it-locally">Run locally</a></p>
+<p align="center"><a href="#the-storefront">Storefront</a> · <a href="#noiré-studio">Studio</a> · <a href="#one-platform-two-identities">White-label</a> · <a href="#engineered-for-consistency">Engineering</a> · <a href="#run-it-locally">Run locally</a></p>
 
 | Catalogue | Engineering |
 |---|---|
 | **12 fragrances · 3 collections** | **41 regression tests** verified in hosted CI |
 | **24 variants** independently priced and stocked | **1 configurable business** per installation |
 
-**Portfolio Edition Â· local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. Release preparation is approved; final README visual acceptance precedes merge and tagging.
+**Portfolio Edition · local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. Release preparation is approved; final README visual acceptance precedes merge and tagging.
 
 ## The storefront
 
@@ -41,7 +41,7 @@ Discovery with a point of view: searchable fragrance notes, accent-normalized qu
 </p>
 
 <details>
-<summary><strong>Watch the storefront walkthrough</strong> â€” five screenshots, not a live recording</summary>
+<summary><strong>Watch the storefront walkthrough</strong> — five screenshots, not a live recording</summary>
 
 ![Storefront screenshot-sequence walkthrough: home, catalogue, product detail, bag and simulated checkout](docs/portfolio/gallery/storefront.gif)
 
@@ -49,7 +49,7 @@ Synthetic demonstration data. For controllable playback, open the [local gallery
 
 </details>
 
-## NOIRÃ‰ Studio
+## NOIRÉ Studio
 
 The business behind the storefront. A separate authenticated workspace manages products, variants, pricing, collections, stock adjustments and order progression. Inventory changes require a reason; stale edits are rejected and operator history is retained.
 
@@ -60,7 +60,7 @@ The business behind the storefront. A separate authenticated workspace manages p
 *Inventory view is a cropped excerpt. The order uses a reserved fictional contact address.*
 
 <details>
-<summary><strong>Watch the Studio walkthrough</strong> â€” five screenshots, not a live recording</summary>
+<summary><strong>Watch the Studio walkthrough</strong> — five screenshots, not a live recording</summary>
 
 ![Studio screenshot-sequence walkthrough: overview, products, inventory, orders and brand settings](docs/portfolio/gallery/studio.gif)
 
@@ -72,9 +72,9 @@ All records are illustrative. [Open the self-contained gallery](docs/portfolio/g
 
 Brand name, semantic colors, supported typography, imagery, homepage copy, contact/policies, shipping and currency are configurable. Each installation serves one business; no tenant infrastructure or visual page builder is required.
 
-![Side-by-side cropped application captures: NOIRÃ‰ cinematic storefront and Aster House configured storefront](docs/portfolio/gallery/assets/brand-comparison.jpg)
+![Side-by-side cropped application captures: NOIRÉ cinematic storefront and Aster House configured storefront](docs/portfolio/gallery/assets/brand-comparison.jpg)
 
-NOIRÃ‰ is shown throughout this README; Aster House is the same storefront in a separate disposable dataset, with alternate branding and no supplied photography. **Shared templates, catalogue and commerce rules.** Changing identity hides house-specific artwork; historical orders retain their original prices and currency.
+NOIRÉ is shown throughout this README; Aster House is the same storefront in a separate disposable dataset, with alternate branding and no supplied photography. **Shared templates, catalogue and commerce rules.** Changing identity hides house-specific artwork; historical orders retain their original prices and currency.
 
 ## Engineered for consistency
 
@@ -94,9 +94,9 @@ One Django application, server-rendered HTML and small progressive JavaScript co
 
 ![Commerce ERD excerpt linking collections, products, variants, orders, order lines and stock adjustments](docs/portfolio/commerce-erd.svg)
 
-Successful checkout creates a **Confirmed** order. Studio advances it through **Processing â†’ Shipped â†’ Delivered**. Confirmed/Processing orders may be cancelled; Shipped orders may not. Cancellation and delivery are terminal. Declined payment simulations create no order.
+Successful checkout creates a **Confirmed** order. Studio advances it through **Processing → Shipped → Delivered**. Confirmed/Processing orders may be cancelled; Shipped orders may not. Cancellation and delivery are terminal. Declined payment simulations create no order.
 
-[Complete ERD, customer journey and state diagram](docs/architecture/C01_SYSTEM_MAP.md) Â· [Architecture decisions](docs/architecture/A01_ARCHITECTURE.md)
+[Complete ERD, customer journey and state diagram](docs/architecture/C01_SYSTEM_MAP.md) · [Architecture decisions](docs/architecture/A01_ARCHITECTURE.md)
 
 </details>
 
@@ -106,26 +106,26 @@ Successful checkout creates a **Confirmed** order. Studio advances it through **
 
 Studio uses Django sessions and administrator authorization, CSRF protection, validated local uploads and an enabled login throttle. Secrets and databases stay outside Git. These are tested local safeguards, not a production security certification.
 
-[Hosted checks](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml) Â· [QA evidence](docs/qa/Q02_FINAL_ACCEPTANCE.md) Â· [CI design](docs/portfolio/CI_PROPOSAL.md)
+[Hosted checks](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml) · [QA evidence](docs/qa/Q02_FINAL_ACCEPTANCE.md) · [CI design](docs/portfolio/CI_PROPOSAL.md)
 
 ## Run it locally
 
-The verified baseline is **Windows Â· Python 3.14.7 x64 Â· a local D: drive**. Dependencies are hash-locked; approved photography is bundled. The intended font binaries remain optional local prerequisites with separate OFL notices.
+The verified baseline is **Windows · Python 3.14.7 x64 · a local D: drive**. Dependencies are hash-locked; approved photography is bundled. The intended font binaries remain optional local prerequisites with separate OFL notices.
 
 1. Clone this repository and follow the [isolated setup guide](docs/portfolio/LOCAL_DEMO.md#first-run-on-a-disposable-database).
 2. Create a disposable demo database, seed the catalogue and create your own administrator interactively.
 3. Start the loopback server; explore the storefront and Studio with synthetic data only.
 
-[Detailed setup and checks](docs/portfolio/LOCAL_DEMO.md) Â· [Font inventory](assets/brand/fonts/README.md) Â· [Portfolio release notes](docs/portfolio/RELEASE_v1.0.0.md)
+[Detailed setup and checks](docs/portfolio/LOCAL_DEMO.md) · [Font inventory](assets/brand/fonts/README.md) · [Portfolio release notes](docs/portfolio/RELEASE_v1.0.0.md)
 
 ## Honest boundaries
 
 No real payment, tax, shipping or customer messaging integration; no public application deployment. Production requires deployment/database decisions, HTTPS, durable abuse protection, operational backups and privacy policies. Exact 320 px behavior, numeric CLS, native screen-reader use and broader performance/accessibility review remain open.
 
-Photography is **AI-generated**, published with owner-attested ChatGPT Business provenance and authorizationâ€”not independent legal clearance. Bottle microtext may be inaccurate, and the 50 ml image is reused for the 100 ml demo variant. Trademark/domain and independent third-party rights verification remain unresolved. No blanket software or imagery license is granted. [Publication record](docs/portfolio/C04_PUBLICATION.md) Â· [Asset provenance](docs/design/ASSET_MANIFEST.md)
+Photography is **AI-generated**, published with owner-attested ChatGPT Business provenance and authorization—not independent legal clearance. Bottle microtext may be inaccurate, and the 50 ml image is reused for the 100 ml demo variant. Trademark/domain and independent third-party rights verification remain unresolved. No blanket software or imagery license is granted. [Publication record](docs/portfolio/C04_PUBLICATION.md) · [Asset provenance](docs/design/ASSET_MANIFEST.md)
 
 ## Author
 
-**[Youssef Zenhom](https://github.com/youssef-011)** â€” NOIRÃ‰ design and engineering portfolio.
+**[Youssef Zenhom](https://github.com/youssef-011)** — NOIRÉ design and engineering portfolio.
 
-[Project roadmap](PLAN.md) Â· [Product strategy](docs/product/P01_PRODUCT_STRATEGY.md) Â· [Design direction](DESIGN.md)
+[Project roadmap](PLAN.md) · [Product strategy](docs/product/P01_PRODUCT_STRATEGY.md) · [Design direction](DESIGN.md)

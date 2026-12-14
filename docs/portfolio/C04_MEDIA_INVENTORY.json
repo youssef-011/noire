@@ -1,0 +1,674 @@
+[
+  {
+    "path": "static/catalogue/collections/after-dark/chapter-1800.jpg",
+    "bytes": 228661,
+    "width": 1800,
+    "height": 1013,
+    "sha256": "321dc3bf870084c59b650efda050dd0f768b2cfeb6b8344c9e116f720e0dfc24"
+  },
+  {
+    "path": "static/catalogue/collections/after-dark/chapter-480.jpg",
+    "bytes": 22828,
+    "width": 480,
+    "height": 270,
+    "sha256": "965413bb5105118ed82b30df76d9d5886b75e5e5c8132a42705eaa7021bedf34"
+  },
+  {
+    "path": "static/catalogue/collections/after-dark/chapter-960.jpg",
+    "bytes": 72854,
+    "width": 960,
+    "height": 540,
+    "sha256": "015a2f1448d999bdfdf7faa37dde5ea4e43a5c4cafdefb0d00e0c4e3329d6341"
+  },
+  {
+    "path": "static/catalogue/collections/between-light-and-silence/chapter-1800.jpg",
+    "bytes": 288423,
+    "width": 1800,
+    "height": 1013,
+    "sha256": "9ac8e140333b6739d36b2de90e68f99ce41d1bc6c23714b3ca0b41acdba648f4"
+  },
+  {
+    "path": "static/catalogue/collections/between-light-and-silence/chapter-480.jpg",
+    "bytes": 27968,
+    "width": 480,
+    "height": 270,
+    "sha256": "80f822111e9a887d4c4a42da5a46c6954fcac9eb1abc8276f82055e353e23c55"
+  },
+  {
+    "path": "static/catalogue/collections/between-light-and-silence/chapter-960.jpg",
+    "bytes": 88660,
+    "width": 960,
+    "height": 540,
+    "sha256": "c5dac8712f3c4d088682644201570f3dd53134ce72e772d1636080fb8d921a67"
+  },
+  {
+    "path": "static/catalogue/collections/private-rituals/chapter-1800.jpg",
+    "bytes": 253881,
+    "width": 1800,
+    "height": 1013,
+    "sha256": "03f7679139c9d9664b56cf89100dda75fb7f433d279f4bc0cf78d04cacb9ba51"
+  },
+  {
+    "path": "static/catalogue/collections/private-rituals/chapter-480.jpg",
+    "bytes": 28803,
+    "width": 480,
+    "height": 270,
+    "sha256": "0370af9cb5d5b0f13ac3d6a3ad6850c9d6e033247b3adfea383ce32a1016c3cd"
+  },
+  {
+    "path": "static/catalogue/collections/private-rituals/chapter-960.jpg",
+    "bytes": 86903,
+    "width": 960,
+    "height": 540,
+    "sha256": "c2cdc495f5ac69b2bb834721e708e7bf13fbf38497442b1eb45ad90ef4133e5c"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/detail-1600.jpg",
+    "bytes": 376884,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "2b587fb679c7ac2794555544511d900dcfaa91a02a7798227c641859bee3504b"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/detail-480.jpg",
+    "bytes": 44829,
+    "width": 480,
+    "height": 600,
+    "sha256": "8e136f7cf45947160ba5ae1b0d9f13a6562c60f3e4305c3980e40db67bde203a"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/detail-960.jpg",
+    "bytes": 144134,
+    "width": 960,
+    "height": 1200,
+    "sha256": "1a02d13d7a95763019edeb35b0ee850415acea04f9f85ceb6ba641b6be747cf2"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/shop-1200.jpg",
+    "bytes": 183544,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "2e5b0813803edb095334c0f8fe903dea17d089d93ca1ed7a8c10d019688025f8"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/shop-320.jpg",
+    "bytes": 20100,
+    "width": 320,
+    "height": 320,
+    "sha256": "7dd39fc671af8a69111f9c7504749d1ec68c15b4264a8dc9ee823da9e814751b"
+  },
+  {
+    "path": "static/catalogue/products/ambre-eternel/shop-640.jpg",
+    "bytes": 64748,
+    "width": 640,
+    "height": 640,
+    "sha256": "8ce671d984eb66e54866fa6e833b31a2dd2fc7d97d5f480f688809690d3324b6"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/detail-1600.jpg",
+    "bytes": 394175,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "06bb95a957086d4526cb3d5552a3583fcbce48ee6da114022964fbb8f1fedde0"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/detail-480.jpg",
+    "bytes": 51403,
+    "width": 480,
+    "height": 600,
+    "sha256": "98e0cdd0b8b7a3cc30b07fefdfface485e15fe517162ab06c4c80b53229e40cd"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/detail-960.jpg",
+    "bytes": 154562,
+    "width": 960,
+    "height": 1200,
+    "sha256": "3d57138761f2e792cd273358f04aa530582edcfdf9fd01c51253fdff3d42a072"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/shop-1200.jpg",
+    "bytes": 188581,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "2caa998a23244a704fa6b4c1dd3590bbbf33a495ed232d490b6552e8f4566bdb"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/shop-320.jpg",
+    "bytes": 22887,
+    "width": 320,
+    "height": 320,
+    "sha256": "ee03f4ab40f107998f4491067d58174d742971a1d4b4e0e5b027367e396707f7"
+  },
+  {
+    "path": "static/catalogue/products/bois-secret/shop-640.jpg",
+    "bytes": 69281,
+    "width": 640,
+    "height": 640,
+    "sha256": "9edf7c50f2f4274f3d82777cb3b9061716fa204acbb98f615c895c5d910b1a86"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/detail-1600.jpg",
+    "bytes": 305048,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "abb7f0f231e904353b13d3867450a91060f27b494654acdf4e3957f8af752cb2"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/detail-480.jpg",
+    "bytes": 33597,
+    "width": 480,
+    "height": 600,
+    "sha256": "66f6b8042be41f86f3be3e68415c8ba9d01d360fe00dfbd0dae32393de8f191e"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/detail-960.jpg",
+    "bytes": 109956,
+    "width": 960,
+    "height": 1200,
+    "sha256": "0db13a572045576a87853c10e1b8d85bd17d8634760f9c9afba19d492733425a"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/shop-1200.jpg",
+    "bytes": 149181,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "9773099bd629e13b12a5841050cd38b91c7bb39a12318cd7e29cedea1a71203a"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/shop-320.jpg",
+    "bytes": 15529,
+    "width": 320,
+    "height": 320,
+    "sha256": "5d27d68d40bcacae11d825768494aa7b26dd8185eb62bd54de913dc4316074f4"
+  },
+  {
+    "path": "static/catalogue/products/cafe-noir/shop-640.jpg",
+    "bytes": 50691,
+    "width": 640,
+    "height": 640,
+    "sha256": "890cc751d40a749b2a936b6e7c141678d45027665c56ed922713d69bd569f73e"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/detail-1600.jpg",
+    "bytes": 398374,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "2a232ff66f6ca5a9eb05e8df4c95e5aa22ee23499b1d44c3a9ea440e11772455"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/detail-480.jpg",
+    "bytes": 45008,
+    "width": 480,
+    "height": 600,
+    "sha256": "0ae1d70e061dfb305f81985620a61771c639bcd83ce9a06e7fdea367e030df4a"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/detail-960.jpg",
+    "bytes": 152792,
+    "width": 960,
+    "height": 1200,
+    "sha256": "f79454c1f330f80cb22ba71e732d602ea1f4a17ded0544e19d4c47ac6f8d0db6"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/shop-1200.jpg",
+    "bytes": 189486,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "82c2c7f7b5c9f5e8dd7339ffdf857652fc02487cc1513fbe4f1282bdbc7b308f"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/shop-320.jpg",
+    "bytes": 18611,
+    "width": 320,
+    "height": 320,
+    "sha256": "0d5576a6e7f4f354822018993a4675f4fcc330d2e1b5c7e62c321f91a4b6a75b"
+  },
+  {
+    "path": "static/catalogue/products/cuir-noble/shop-640.jpg",
+    "bytes": 65205,
+    "width": 640,
+    "height": 640,
+    "sha256": "3497ddee6dbd53ef0d155e61ecd71db66b8f545e5dd4713d8c82741823f2d3e9"
+  },
+  {
+    "path": "static/catalogue/products/encens/detail-1600.jpg",
+    "bytes": 363973,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "17501585c2dc8e86a12f3fff2b49938906ce51bcb4c16cba2a3c11c07f14263e"
+  },
+  {
+    "path": "static/catalogue/products/encens/detail-480.jpg",
+    "bytes": 41776,
+    "width": 480,
+    "height": 600,
+    "sha256": "554c0b1d29d7165ff7d8c0355018b6f02f295de6586141ecceea53b3218f7e3c"
+  },
+  {
+    "path": "static/catalogue/products/encens/detail-960.jpg",
+    "bytes": 138177,
+    "width": 960,
+    "height": 1200,
+    "sha256": "6de2bc6bd9e45b88f8e881e381758b1f3fea17c66cc3f87e5385787cbcb52cb1"
+  },
+  {
+    "path": "static/catalogue/products/encens/shop-1200.jpg",
+    "bytes": 171389,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "96869a73ebef43c224c938f87a2178d28bf87d076612eea9b35977d4a448dba1"
+  },
+  {
+    "path": "static/catalogue/products/encens/shop-320.jpg",
+    "bytes": 18197,
+    "width": 320,
+    "height": 320,
+    "sha256": "61831d239fa44fe53226b931dad1c298c93343c2ee8649e50b503c823da3613b"
+  },
+  {
+    "path": "static/catalogue/products/encens/shop-640.jpg",
+    "bytes": 60434,
+    "width": 640,
+    "height": 640,
+    "sha256": "573c8e0c8dd94ebdc0fca333741c7365519ab7bb652e9eff8130fbc7b1b0fe2b"
+  },
+  {
+    "path": "static/catalogue/products/laube/detail-1600.jpg",
+    "bytes": 367087,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "e442ee865ad9f951e2fcebe06be71fd98ea00b16dce58c750548d65027f6920a"
+  },
+  {
+    "path": "static/catalogue/products/laube/detail-480.jpg",
+    "bytes": 39950,
+    "width": 480,
+    "height": 600,
+    "sha256": "0420480b8c681986f7ad12e352e5e3466b3881a1f073bd4f6a4566ba0e9b9745"
+  },
+  {
+    "path": "static/catalogue/products/laube/detail-960.jpg",
+    "bytes": 130320,
+    "width": 960,
+    "height": 1200,
+    "sha256": "02c824369599df8e6266f93ad2e9c8563c71aa9ac7fc46f01b764d0bd8b050cf"
+  },
+  {
+    "path": "static/catalogue/products/laube/shop-1200.jpg",
+    "bytes": 172965,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "a659ea3b3104e841ebe2be9371064afd25a8c1da88e9f059904044bcea5e195c"
+  },
+  {
+    "path": "static/catalogue/products/laube/shop-320.jpg",
+    "bytes": 18575,
+    "width": 320,
+    "height": 320,
+    "sha256": "19e29f30a3c455360f21345ab093a5cfb81fb6e9f7512be353af9cf6c0a034ae"
+  },
+  {
+    "path": "static/catalogue/products/laube/shop-640.jpg",
+    "bytes": 59753,
+    "width": 640,
+    "height": 640,
+    "sha256": "3b645ebf12153202dd8c64025584dfbdd4c1b436394f11bc6933290f1706cddf"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/detail-1600.jpg",
+    "bytes": 330049,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "6571c1a9bd5874a73f88716c24932b545f82bef74a52bfab87240e4a77702e11"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/detail-480.jpg",
+    "bytes": 46213,
+    "width": 480,
+    "height": 600,
+    "sha256": "dd01e465b4eff56020113fe42675524d27e560fe91f2f53816f976dc6c41cea3"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/detail-960.jpg",
+    "bytes": 143185,
+    "width": 960,
+    "height": 1200,
+    "sha256": "5d5f2217d48e168cb1a81ff7a1c72939e02a044844cc47b82218577f3b0b51e0"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/shop-1200.jpg",
+    "bytes": 178997,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "834e635c75884ac3692caffd375cf92bf5fabea6f94d323639aef1401ddc743d"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/shop-320.jpg",
+    "bytes": 20329,
+    "width": 320,
+    "height": 320,
+    "sha256": "74567283b545ba17ee1c9b796ff1a67277d708f4ce2854fd9675681e5cf49d93"
+  },
+  {
+    "path": "static/catalogue/products/nocturne/shop-640.jpg",
+    "bytes": 65005,
+    "width": 640,
+    "height": 640,
+    "sha256": "8148d20e9876bf68e7511c90496cbd48592598e1f17896c8ea60c71360edfbc8"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/detail-1600.jpg",
+    "bytes": 328255,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "48dbd39a41e2c921aa1b8502128981755ade548c0bc0a5af0d7dac8b76206e0b"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/detail-480.jpg",
+    "bytes": 36551,
+    "width": 480,
+    "height": 600,
+    "sha256": "d9e8120c793d8df22f24cedc73f8380e8b85abe19179b2b67255e4c216f4187f"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/detail-960.jpg",
+    "bytes": 122791,
+    "width": 960,
+    "height": 1200,
+    "sha256": "fc04f3c87862d0689d5e5296fbe1ff7694d1e7bc6b06aa111fff4f1a6ad90da4"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/shop-1200.jpg",
+    "bytes": 157227,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "b0f5edb3348026c963bfda7b6126347fed222dd6306da930bdd71245102d20d6"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/shop-320.jpg",
+    "bytes": 15915,
+    "width": 320,
+    "height": 320,
+    "sha256": "100d87f948ba523a54cca9233e5cb7483803c889a2a2bbd02da8a371aab3fec5"
+  },
+  {
+    "path": "static/catalogue/products/obsidian/shop-640.jpg",
+    "bytes": 53501,
+    "width": 640,
+    "height": 640,
+    "sha256": "1d3d84f1e1b50242cdcab910d1c599cd909b553a0d1cd575be1541291ad89697"
+  },
+  {
+    "path": "static/catalogue/products/riviera/detail-1600.jpg",
+    "bytes": 420610,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "d4ed6360bfedb844d8c722224bbeb825c3c6eacc168836c8339354c02696fa07"
+  },
+  {
+    "path": "static/catalogue/products/riviera/detail-480.jpg",
+    "bytes": 53068,
+    "width": 480,
+    "height": 600,
+    "sha256": "8dab0175e33713a21043c107a26f34e3f3612454254f048981c10608176cdf3e"
+  },
+  {
+    "path": "static/catalogue/products/riviera/detail-960.jpg",
+    "bytes": 166867,
+    "width": 960,
+    "height": 1200,
+    "sha256": "e3da482b1379b22f8db8e3aeab91835c0919edba053ef29799b38630982900d8"
+  },
+  {
+    "path": "static/catalogue/products/riviera/shop-1200.jpg",
+    "bytes": 206189,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "99f900a0cbd7df3e88840d1ad493f308cb75ffc77d40f98db3a10ba0d1f84d4f"
+  },
+  {
+    "path": "static/catalogue/products/riviera/shop-320.jpg",
+    "bytes": 22271,
+    "width": 320,
+    "height": 320,
+    "sha256": "7fcea524ba2e2d211b6a5d6ca3ebee3a899e8e47afc5084d8a6e308fec4d3a44"
+  },
+  {
+    "path": "static/catalogue/products/riviera/shop-640.jpg",
+    "bytes": 73633,
+    "width": 640,
+    "height": 640,
+    "sha256": "206a2c87ab4ce1d2ac8bfd78b82979415961afe8ce0143389216b0aaf5fb7c87"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/detail-1600.jpg",
+    "bytes": 286945,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "2726bd952cf1540697642ffb5d9c7dae701aa5d484e26510f2efe83eb9e710ff"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/detail-480.jpg",
+    "bytes": 31682,
+    "width": 480,
+    "height": 600,
+    "sha256": "272f0f4ddc9072b11dbf623cb2f9f22ab688ba715ebd05c26a285f211e09bd85"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/detail-960.jpg",
+    "bytes": 105131,
+    "width": 960,
+    "height": 1200,
+    "sha256": "f8bdab39267852a0be350d01fb281a7bf1d4c2bf4200441cf3b741611a8ff92d"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/shop-1200.jpg",
+    "bytes": 140947,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "673adbb7fcba65dff445275d2fba856452eda3bfe67738d0b211cf249d3fbd5c"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/shop-320.jpg",
+    "bytes": 14816,
+    "width": 320,
+    "height": 320,
+    "sha256": "4485ea0a7bf92a1b3749b3a321e3f816e7a6c77e8ff131fc63fe1049c004b803"
+  },
+  {
+    "path": "static/catalogue/products/rouge-minuit/shop-640.jpg",
+    "bytes": 48093,
+    "width": 640,
+    "height": 640,
+    "sha256": "0a7128b40f81f42760bc6ad903c95cd231f6fe52c9c399dbb7de23c2104db9c8"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/detail-1600.jpg",
+    "bytes": 370415,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "9cc4a0ff1ecf289544374fd718726ca939a7563fc790cbff9dec340be365db2e"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/detail-480.jpg",
+    "bytes": 43361,
+    "width": 480,
+    "height": 600,
+    "sha256": "7938c718aeef557a25a9799b7f998a422ea317b3769d4bee828eb06cce7bbe03"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/detail-960.jpg",
+    "bytes": 142833,
+    "width": 960,
+    "height": 1200,
+    "sha256": "a7b33718dac96722578a9636c682d9e5abe841cdebb03576e568ca30ab93ab03"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/shop-1200.jpg",
+    "bytes": 189633,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "e0f64564646bd2139f2ec5ec2d3ed8fa5f5bbc952ab943d2ee3afa1c3986403f"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/shop-320.jpg",
+    "bytes": 20099,
+    "width": 320,
+    "height": 320,
+    "sha256": "5edbe2619b188b416a0ba3e3ca00a12c93da9459da17419e3442fcb4026a4251"
+  },
+  {
+    "path": "static/catalogue/products/santal-prive/shop-640.jpg",
+    "bytes": 66575,
+    "width": 640,
+    "height": 640,
+    "sha256": "a7badaacc782cab4dcd9b4389abbf77a8d1aafb817f0599fd24727b83f2efadf"
+  },
+  {
+    "path": "static/catalogue/products/velours/detail-1600.jpg",
+    "bytes": 307616,
+    "width": 1600,
+    "height": 2000,
+    "sha256": "0da71bdcb9f70f224ee311ab15663fcc47f735632ce846328658504bffae8be7"
+  },
+  {
+    "path": "static/catalogue/products/velours/detail-480.jpg",
+    "bytes": 35839,
+    "width": 480,
+    "height": 600,
+    "sha256": "17bdaded823dbb1cc819024cf779e5f004676297da20261caaa54fc0ab5a0829"
+  },
+  {
+    "path": "static/catalogue/products/velours/detail-960.jpg",
+    "bytes": 115869,
+    "width": 960,
+    "height": 1200,
+    "sha256": "38bb2ec0b4b2b4e02ededd6d6a802fc6c4257b5afb0018a93b0f085d6016b0a4"
+  },
+  {
+    "path": "static/catalogue/products/velours/shop-1200.jpg",
+    "bytes": 152597,
+    "width": 1200,
+    "height": 1200,
+    "sha256": "bce9d401dff2d1e04565b0e4d06a26eabed184e2aba62913b83da792894d2402"
+  },
+  {
+    "path": "static/catalogue/products/velours/shop-320.jpg",
+    "bytes": 16540,
+    "width": 320,
+    "height": 320,
+    "sha256": "f5cc1effcd8743339c4af2686028db3eafff24ea72801908e79587f0ae783c8b"
+  },
+  {
+    "path": "static/catalogue/products/velours/shop-640.jpg",
+    "bytes": 53142,
+    "width": 640,
+    "height": 640,
+    "sha256": "fe8d8fd3a7fa05bb233e2f0dd3c77b97db3cd98c23a678bc5da68f57f3c71ca9"
+  },
+  {
+    "path": "docs/portfolio/gallery/aster-1440.png",
+    "bytes": 76099,
+    "width": 1440,
+    "height": 925,
+    "sha256": "777d60caf974783893ed4bd0877b48440e5acf373b0a8ac3e68d0dd81c89367a"
+  },
+  {
+    "path": "docs/portfolio/gallery/social-preview.png",
+    "bytes": 67747,
+    "width": 1280,
+    "height": 640,
+    "sha256": "8a523349a8d65ceb07b8e4ce46a28d64acb43b2b95211aa0cdb514f122b83a67"
+  },
+  {
+    "path": "docs/portfolio/gallery/storefront.gif",
+    "bytes": 1201885,
+    "width": 960,
+    "height": 760,
+    "sha256": "e4f2a692b67be1b3309ce2c6b43bcb92e611b94459327489af6bae5d3330c221"
+  },
+  {
+    "path": "docs/portfolio/gallery/studio.gif",
+    "bytes": 939923,
+    "width": 960,
+    "height": 760,
+    "sha256": "1486717bfaff68499e1f6ef4e57e44a3ced861376218e2c60aa2d5a40db62b87"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/01-home-desktop.jpg",
+    "bytes": 141881,
+    "width": 1418,
+    "height": 1024,
+    "sha256": "a3a5f7393ee02a635f9ce342e16efa1e585bb8777e510ad6c59e7e1969c06766"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/02-shop-page-1-desktop.jpg",
+    "bytes": 191995,
+    "width": 1418,
+    "height": 1459,
+    "sha256": "9de31a30f890a560477b11f40293185dd5cce6b85694f1064c87c11c000ac137"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/home-mobile-390.jpg",
+    "bytes": 86778,
+    "width": 367,
+    "height": 1488,
+    "sha256": "2c77c59ed9aa568414412964c34e2d827f22d8d48f87b57d686fe54799b2550f"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/shop-page-1-mobile-390.jpg",
+    "bytes": 95366,
+    "width": 367,
+    "height": 1709,
+    "sha256": "87edc2849219c87b22250fda981c5523184b1811f9e24b0417f66e623fe35445"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-inventory-desktop.jpg",
+    "bytes": 191740,
+    "width": 1418,
+    "height": 1774,
+    "sha256": "54b00fe667bb57547c3d8b6cf5b585b5f19b66cde8fdd3a8ac357326c14e3c72"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-inventory-mobile-390.jpg",
+    "bytes": 170766,
+    "width": 367,
+    "height": 5309,
+    "sha256": "10be7d423259db5304ccd6d78a15ce302927e5da887c5f85283f8f1c40838e7d"
+  },
+  {
+    "path": "docs/design/prototype/images/home/noire-home-hero-16x9.jpg",
+    "bytes": 215506,
+    "width": 2400,
+    "height": 1350,
+    "sha256": "be39625ca5f5d9cf5a9e781ed809a11a9b8539a4e86314caec4babcdab595716"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/nocturne-detail-desktop.jpg",
+    "bytes": 91916,
+    "width": 1418,
+    "height": 959,
+    "sha256": "1e2e9930a60bf1af36d93c23857da982b80081c0052b421e16873cb67509d174"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-order-detail-desktop.jpg",
+    "bytes": 73680,
+    "width": 1418,
+    "height": 970,
+    "sha256": "5d69b88f288cfaaacc6cec0dc67906a4a8b862c1f3b02cd965516fb2011a3113"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/studio-inventory-excerpt.jpg",
+    "bytes": 87037,
+    "width": 1418,
+    "height": 780,
+    "sha256": "5516e1bfd58973ff4ef93b51946e2fcdf4bd7ea543783305d4e29344075a3c91"
+  },
+  {
+    "path": "docs/portfolio/gallery/assets/brand-comparison.jpg",
+    "bytes": 81065,
+    "width": 1440,
+    "height": 650,
+    "sha256": "4839ad174a30f2d128777aa878ba3052b6317f3bbff764d414b272973b71cfd1"
+  }
+]

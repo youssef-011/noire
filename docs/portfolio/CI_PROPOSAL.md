@@ -1,0 +1,11 @@
+# Portfolio regression CI — C03
+
+The former disabled proposal is implemented in [the workflow](../../.github/workflows/portfolio-regression.yml). One standard windows-latest job runs for main-targeting pull requests and manual dispatch. A public-repository guard prevents execution after a visibility change to private. [GitHub documents standard public-repository runners as free](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+
+Reviewed on 2026-12-14: official release tags and action metadata resolve checkout v7.0.1 to 3d3c42e5aac5ba805825da76410c181273ba90b1 and setup-python v7.1.0 to 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0. Both use Node 24 on current hosted runners. The official actions/python-versions manifest lists stable Python 3.14.7 for Windows x64. PyPI metadata matches all five requirements-dev.lock wheel hashes and Python requirements, including the Windows AMD64 ty wheel.
+
+The job checks out the exact PR head with depth one and no persisted credentials; permissions are contents: read. It installs only hash-locked wheels, creates a solid 2400 × 1350 JPEG fixture in runner temporary storage with the Windows codec, and runs system/migration checks, repeatable seeding, the complete Django suite, pip check and the existing domain type check. The ephemeral signing key is generated in memory and never printed. All databases are disposable. The photography test module is pointed at that synthetic fixture without overwriting the checked-out hero. No private images, font binaries or application database are supplied. No caches or artifact uploads are configured. A 10-minute timeout and concurrency cancellation bound execution.
+
+The synthetic JPEG exists only to satisfy the existing image tests and is not product imagery. Review the PR's exact-head run for results; CI does not verify browser appearance, image rights, production readiness or deferred integrations. No merge/tag/release permission is implied.
+
+C03 passed all 41 tests at `52b9f4131e41e33db42981002cf97acf13200abc` ([hosted run](https://github.com/youssef-011/noire/actions/runs/49176116274)). This is the last verified hosted baseline; a new C04 run is required after publication clearance.

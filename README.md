@@ -1,68 +1,131 @@
-# NOIRÉ — Maison de Parfum
+<p align="center">
+  <img src="assets/brand/logos/wordmark-dark.svg" width="320" alt="NOIRÉ — Maison de Parfum">
+</p>
 
-> An invisible signature.
+<h1 align="center">Commerce, beautifully operated.</h1>
 
-NOIRÉ is a commercially reusable e-commerce software platform demonstrated through a fictional luxury fragrance house. The project aims to pair a distinctive digital flagship with product discovery, commerce operations, administration, and white-label customization; it is not a generic academic storefront.
+<p align="center">An editorial storefront. A transactional commerce core. A configurable Studio.<br>A software engineering portfolio, expressed through a fictional fragrance house.</p>
 
-## Status
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-10191C?style=flat-square&amp;logo=python&amp;logoColor=EDE7DB" alt="Python 3.14"></a>
+  <a href="https://www.djangoproject.com/"><img src="https://img.shields.io/badge/Django-5.2-10191C?style=flat-square&amp;logo=django&amp;logoColor=EDE7DB" alt="Django 5.2"></a>
+  <a href="https://sqlite.org/"><img src="https://img.shields.io/badge/SQLite-local-10191C?style=flat-square&amp;logo=sqlite&amp;logoColor=EDE7DB" alt="SQLite local database"></a>
+  <a href="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml"><img src="https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml/badge.svg?branch=codex%2Fc01-portfolio-release" alt="Portfolio regression workflow status"></a>
+</p>
 
-F00 is accepted; B01 identity and B02 product concepts are owner-approved and closed. B03 packaging concepts remain preserved, while further packaging visualization and 3D work are deferred. The Nocturne 3D master is a technically functional, visually rejected proof of concept. [P01 Product Strategy](docs/product/P01_PRODUCT_STRATEGY.md) first-release scope is approved; [D01 UX strategy](docs/design/D01_EXPERIENCE_MAP.md), the D02 implementation baseline, A01 local architecture, and E01 foundation are accepted. See [the phase plan](PLAN.md) for current status. GitHub version control is established at youssef-011/noire on main.
+![The running NOIRÉ storefront: cinematic hero, editorial collections and responsive commerce navigation](docs/portfolio/gallery/assets/01-home-desktop.jpg)
 
-## Demonstration scope
+<p align="center"><a href="#the-storefront">Storefront</a> · <a href="#noiré-studio">Studio</a> · <a href="#one-platform-two-identities">White-label</a> · <a href="#engineered-for-consistency">Engineering</a> · <a href="#run-it-locally">Run locally</a></p>
 
-The house, products, and proposed scent notes are fictional. The local storefront uses curated AI-generated product and collection imagery for demonstration; [the asset manifest](docs/design/ASSET_MANIFEST.md) records its provenance and pending visual and redistribution review. The image files remain outside Git. Disclose the demonstration wherever a visitor could mistake it for a real offer. Do not invent final prices, formulas, stock, origins, safety statements, or commercial claims. Trademark and domain availability have not been verified.
+| Catalogue | Engineering |
+|---|---|
+| **12 fragrances · 3 collections** | **41 regression tests** verified in hosted CI |
+| **24 variants** independently priced and stocked | **1 configurable business** per installation |
 
-See [the brand foundation](docs/brand/BRAND_FOUNDATION.md), [the design brief](DESIGN.md), [the phase plan](PLAN.md), and [the S00 skills audit](docs/research/SKILLS_SETUP.md).
+**Portfolio Edition · local-only demo.** AI-generated fictional product imagery, synthetic records and simulated payments. No real orders, charges or shipments. Release preparation is approved; final README visual acceptance precedes merge and tagging.
 
-## Local engineering foundation
+## The storefront
 
-Use 64-bit Python 3.14.7 on Windows. From the repository root, run these PowerShell commands for a fresh development environment. On subsequent starts, use the existing environment and supply its session secret through the environment. A new secret invalidates existing signed sessions. The local font prerequisites and paired notices are listed in [the font inventory](assets/brand/fonts/README.md).
+Discovery with a point of view: searchable fragrance notes, accent-normalized queries, combined filters and direct product URLs. Two sizes, clear pricing and a persistent guest bag lead into a server-priced checkout.
 
-```powershell
-python -m venv D:/NOIRE/dev/venv
-$python = 'D:/NOIRE/dev/venv/Scripts/python.exe'
-& $python -m pip install --only-binary=:all: --require-hashes -r requirements-dev.lock
-New-Item -ItemType Directory -Force D:/NOIRE/dev/data | Out-Null
-$env:NOIRE_SECRET_KEY = (& $python -c "import secrets; print(secrets.token_urlsafe(48))")
-& $python manage.py migrate
-& $python manage.py seed_catalogue
-& $python manage.py runserver 127.0.0.1:8000
-```
+![Nocturne product detail with fragrance storytelling, size selection, price and add-to-bag controls](docs/portfolio/gallery/assets/nocturne-detail-desktop.jpg)
 
-The seed uses the catalogue and prototype prices. Opening balances of eight 50 ml units and four 100 ml units per fragrance are synthetic fixtures. Repeat imports preserve operational edits. Run `manage.py check` and `manage.py test` with the same interpreter and environment. Run `D:/NOIRE/dev/venv/Scripts/ty.exe check commerce/orders/domain.py` for the typed pricing domain.
+| After Dark | Private Rituals | Between Light & Silence |
+|---|---|---|
+| ![AI-generated After Dark collection campaign](static/catalogue/collections/after-dark/chapter-480.jpg) | ![AI-generated Private Rituals collection campaign](static/catalogue/collections/private-rituals/chapter-480.jpg) | ![AI-generated Between Light and Silence collection campaign](static/catalogue/collections/between-light-and-silence/chapter-480.jpg) |
 
+### Made for the smaller screen
 
-## Local storefront and Studio
+<p align="center">
+  <img src="docs/portfolio/gallery/assets/shop-page-1-mobile-390.jpg" width="240" alt="Mobile product discovery with collapsible filters, prices and a two-column catalogue">
+</p>
 
-Open `/` for the storefront, `/shop/` for catalogue search and `/studio/` for store administration. Product sizes have shareable URLs, for example `/fragrances/nocturne/?size=100`.
+<details>
+<summary><strong>Watch the storefront walkthrough</strong> — five screenshots, not a live recording</summary>
 
-### Guest demo orders
+![Storefront screenshot-sequence walkthrough: home, catalogue, product detail, bag and simulated checkout](docs/portfolio/gallery/storefront.gif)
 
-For an existing installation, run `& $python manage.py migrate` before starting the updated server. E03 adds synthetic delivery records and protects saved order prices. E04 adds display ordering and stock correction notes. E05 adds store settings and local brand images. The existing catalogue needs no reseeding.
+Synthetic demonstration data. For controllable playback, open the [local gallery](docs/portfolio/gallery/index.html), which provides play and stop controls.
 
-Choose a size and quantity, then use `/bag/` and `/checkout/`. Contact and delivery options are fictional presets. A simulated decline preserves the bag. Approval creates a confirmed order in Studio and reduces stock in the active database. The receipt URL works only in the originating session. There is no payment processor or fulfillment integration.
+</details>
 
-The signed checkout review lasts one hour. Changes to items, prices, shipping, currency or availability require review. Retrying an identical submission returns its recorded outcome. A busy database returns HTTP 503 with the original review for retry. Run `& $python manage.py test` to exercise these flows and the independent SQLite races on disposable databases.
+## NOIRÉ Studio
 
-### Studio operations
+The business behind the storefront. A separate authenticated workspace manages products, variants, pricing, collections, stock adjustments and order progression. Inventory changes require a reason; stale edits are rejected and operator history is retained.
 
-For initial local administrator setup, use a second PowerShell window at the repository root. Use the same virtual environment and set the required environment secret as described above. Run the interactive command below, choose your own username and strong password, and leave the optional email blank. The account is stored only in this local database.
+| Inventory operations | Order operations |
+|---|---|
+| ![Cropped inventory overview showing variant stock and adjustment actions](docs/portfolio/gallery/assets/studio-inventory-excerpt.jpg) | ![Synthetic order detail with line-item snapshots, status control and history](docs/portfolio/gallery/assets/studio-order-detail-desktop.jpg) |
 
-```powershell
-& D:/NOIRE/dev/venv/Scripts/python.exe manage.py createsuperuser
-```
+*Inventory view is a cropped excerpt. The order uses a reserved fictional contact address.*
 
-Studio accepts active superusers or active staff explicitly assigned to the **Studio administrators** group. Sign-in is limited to five attempts per peer address per five-minute window in the single local process. Sign-out requires a CSRF-protected form submission. Keep the local server bound to loopback.
+<details>
+<summary><strong>Watch the Studio walkthrough</strong> — five screenshots, not a live recording</summary>
 
-- **Products and collections.** Create or edit listings, assign collection membership and set display order. Lower numbers appear first. Codes, URL slugs and bottle sizes stay fixed after creation. Edit each SKU and price separately. Hide a product or retire a size to preserve its history.
-- **Inventory.** New sizes start at zero. Enter a signed quantity change and reason. Check the variant history for the operator, timestamp, sales and returns. Reload a conflicting record and reconcile your draft before resubmitting.
-- **Orders.** Filter by status, open the reference, select the next status and confirm. Checkout confirms orders. Studio advances Confirmed → Processing → Shipped → Delivered. Pending, Confirmed and Processing may move to Cancelled. Cancellation returns only recorded sale quantities, including retired sizes. Delivered and Cancelled are final.
+![Studio screenshot-sequence walkthrough: overview, products, inventory, orders and brand settings](docs/portfolio/gallery/studio.gif)
 
-### Brand and store settings
+All records are illustrative. [Open the self-contained gallery](docs/portfolio/gallery/index.html) for full-size desktop/mobile captures and stoppable playback. GitHub displays its HTML source; open `index.html` locally after cloning.
 
-Sign in and open `/studio/settings/`. Each panel saves independently for this one business. A stale save requires reloading current values and reconciling the draft. Re-select files after validation errors.
+</details>
 
-- **Identity and homepage.** Set the name, six semantic colors, local Cormorant Garamond or Manrope, copy and imagery. Text, accent and focus colors need at least 4.5:1 against the surface. Check the preview before saving. Studio controls retain Manrope.
-- **Images.** Use non-interlaced, 8-bit RGB or RGBA PNG. Logo up to 1600 × 800 (2 MiB), square favicon 16–512 px (1 MiB), 16:9 hero up to 2400 × 1350 (8 MiB). Validated images are re-encoded and stored in SQLite. Removing an override restores the text wordmark or the bundled NOIRÉ assets where applicable. Renaming the store hides the bundled icon and photograph.
-- **Contact and policies.** Enter fictional email, HTTPS Instagram or Pinterest profile links and plain-text demo shipping, returns and privacy terms. The footer links to `/information/` when details exist.
-- **Shipping and currency.** Edit the flat fee separately or switch among USD, EUR and GBP by entering a new fee and all variant prices, including retired sizes. Confirm to apply them together without automatic conversion. Open bags use current prices. Changed checkout reviews require reconfirmation. Recorded orders retain their original amounts and currency.
+## One platform, two identities
+
+Brand name, semantic colors, supported typography, imagery, homepage copy, contact/policies, shipping and currency are configurable. Each installation serves one business; no tenant infrastructure or visual page builder is required.
+
+![Side-by-side cropped application captures: NOIRÉ cinematic storefront and Aster House configured storefront](docs/portfolio/gallery/assets/brand-comparison.jpg)
+
+NOIRÉ is shown throughout this README; Aster House is the same storefront in a separate disposable dataset, with alternate branding and no supplied photography. **Shared templates, catalogue and commerce rules.** Changing identity hides house-specific artwork; historical orders retain their original prices and currency.
+
+## Engineered for consistency
+
+One Django application, server-rendered HTML and small progressive JavaScript controls. SQLite keeps local development simple; short IMMEDIATE transactions serialize writes within the supported local topology.
+
+![Storefront and protected Studio share domain services and a single SQLite database](docs/portfolio/architecture-overview.svg)
+
+| Decision | What it protects |
+|---|---|
+| Server-authoritative quotes and signed review | Client values cannot set prices; stale totals require review. |
+| Atomic checkout and idempotency | Retries cannot create duplicate successful orders; failed writes roll back. |
+| Conditional stock updates and an inventory ledger | Competing checkouts cannot oversell; cancellation restores recorded debits once. |
+| Immutable order snapshots | Later price or currency changes do not rewrite purchase history. |
+
+<details>
+<summary><strong>Data model and order lifecycle</strong></summary>
+
+![Commerce ERD excerpt linking collections, products, variants, orders, order lines and stock adjustments](docs/portfolio/commerce-erd.svg)
+
+Successful checkout creates a **Confirmed** order. Studio advances it through **Processing → Shipped → Delivered**. Confirmed/Processing orders may be cancelled; Shipped orders may not. Cancellation and delivery are terminal. Declined payment simulations create no order.
+
+[Complete ERD, customer journey and state diagram](docs/architecture/C01_SYSTEM_MAP.md) · [Architecture decisions](docs/architecture/A01_ARCHITECTURE.md)
+
+</details>
+
+### Evidence, not promises
+
+**41 Django regressions** cover checkout, rollback, concurrent inventory changes, retries, order privacy, permission/CSRF boundaries, stale edits, cancellation and configuration. Hosted Windows CI checks the exact candidate SHA using disposable databases and synthetic test imagery, plus migrations, dependency consistency and domain types.
+
+Studio uses Django sessions and administrator authorization, CSRF protection, validated local uploads and an enabled login throttle. Secrets and databases stay outside Git. These are tested local safeguards, not a production security certification.
+
+[Hosted checks](https://github.com/youssef-011/noire/actions/workflows/portfolio-regression.yml) · [QA evidence](docs/qa/Q02_FINAL_ACCEPTANCE.md) · [CI design](docs/portfolio/CI_PROPOSAL.md)
+
+## Run it locally
+
+The verified baseline is **Windows · Python 3.14.7 x64 · a local D: drive**. Dependencies are hash-locked; approved photography is bundled. The intended font binaries remain optional local prerequisites with separate OFL notices.
+
+1. Clone this repository and follow the [isolated setup guide](docs/portfolio/LOCAL_DEMO.md#first-run-on-a-disposable-database).
+2. Create a disposable demo database, seed the catalogue and create your own administrator interactively.
+3. Start the loopback server; explore the storefront and Studio with synthetic data only.
+
+[Detailed setup and checks](docs/portfolio/LOCAL_DEMO.md) · [Font inventory](assets/brand/fonts/README.md) · [Portfolio release notes](docs/portfolio/RELEASE_v1.0.0.md)
+
+## Honest boundaries
+
+No real payment, tax, shipping or customer messaging integration; no public application deployment. Production requires deployment/database decisions, HTTPS, durable abuse protection, operational backups and privacy policies. Exact 320 px behavior, numeric CLS, native screen-reader use and broader performance/accessibility review remain open.
+
+Photography is **AI-generated**, published with owner-attested ChatGPT Business provenance and authorization—not independent legal clearance. Bottle microtext may be inaccurate, and the 50 ml image is reused for the 100 ml demo variant. Trademark/domain and independent third-party rights verification remain unresolved. No blanket software or imagery license is granted. [Publication record](docs/portfolio/C04_PUBLICATION.md) · [Asset provenance](docs/design/ASSET_MANIFEST.md)
+
+## Author
+
+**[Youssef Zenhom](https://github.com/youssef-011)** — NOIRÉ design and engineering portfolio.
+
+[Project roadmap](PLAN.md) · [Product strategy](docs/product/P01_PRODUCT_STRATEGY.md) · [Design direction](DESIGN.md)

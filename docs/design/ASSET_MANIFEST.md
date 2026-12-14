@@ -60,7 +60,7 @@ The [asset registry](../../storefront/photography.py) maps slugs to filenames, r
 | `static/catalogue/products/<slug>/` | `shop-{320,640,1200}.jpg` square and `detail-{480,960,1600}.jpg` at 4:5 |
 | `static/catalogue/collections/<slug>/` | `chapter-{480,960,1800}.jpg` at approximately 16:9 |
 
-Numbers are widths in pixels. Each folder includes an integrity index. Move the entire slug folder outside `static/` to withdraw a slot and restore its fallback. Derivatives stay outside Git.
+Numbers are widths in pixels. Each folder includes an integrity index. Move the entire slug folder outside `static/` to withdraw a slot and restore its fallback. C04 permits only the reviewed derivative inventory in Git; original masters remain local.
 
 The approved decorative 2400 × 1350 (16:9) hero remains at `docs/design/prototype/images/home/noire-home-hero-16x9.jpg`, with the bottle on the right and clear space on the left. This importer never writes to that file or to Studio overrides.
 
@@ -87,4 +87,16 @@ The PNGs carried no embedded ICC profile. Conversion assumed sRGB, embedded an s
 | `private-rituals.png` | `bedc5520270ef58badbf1dea49393089cfe4ae08a6fd4fb613f029a0435de002` | `private-rituals-16x9.jpg` | `fa995a5f8138d2c16754d4fae120a5abae961a29ce017d839d10750378d2dbe6` |
 | `between-light-and-silence.png` | `974a8ff9c8449e292071184ff125d9866042e434a076232f9cdfc1c8c6f03e55` | `between-light-and-silence-16x9.jpg` | `3fe18c73e2fdf5f35153b5e93ac7cc212773b24d850aacd13db10ae8deebcb39` |
 
-The imagery is approved for local fictional demonstration only. Public redistribution and commercial usage rights have not been independently verified. Source artwork may contain AI-generated lettering inaccuracies; do not treat microtext on bottles as verified product information. Detailed visual findings remain in PLAN.md for owner review.
+C04 authorizes repository publication of the inventoried imagery on owner attestations; third-party rights have not been independently verified. Source artwork may contain AI-generated lettering inaccuracies; do not treat microtext on bottles as verified product information. Detailed visual findings remain in PLAN.md for owner review.
+
+## Historical homepage hero — C02.3 attestation
+
+Path: docs/design/prototype/images/home/noire-home-hero-16x9.jpg. JPEG SHA-256: be39625ca5f5d9cf5a9e781ed809a11a9b8539a4e86314caec4babcdab595716. Introduced in a90d909; removed from the candidate tree in b20f83b, preserved locally and in history.
+
+The owner attests to ChatGPT Business generation from text only, without uploaded reference images, and a personal visual review finding no apparent third-party similarities. Generation metadata was not independently verified. The owner confirms they are the contracting ChatGPT Business Customer and authorizes public publication. The historical hero publication gate is resolved on that attestation basis; this is not verified generation metadata or a guarantee of third-party rights. See the [publication audit](../portfolio/C02_PUBLICATION_AUDIT.md) for the applicable agreement and current decision. This attestation applies only to the historical hero; it does not clear other photography or screenshot derivatives.
+
+## C04 publication authorization — 2026-12-14
+
+The owner confirms personally generating all twelve product images and three collection campaigns using ChatGPT Business, as the contracting Customer, from text prompts only and without uploaded references. They explicitly authorize the complete visual portfolio publication, including screenshots and walkthrough derivatives. The earlier hero attestation remains applicable. This is owner-attested provenance, not independently verified generation metadata or legal clearance. No private account identifiers are recorded.
+
+The [C04 record](../portfolio/C04_PUBLICATION.md) and [exact media inventory](../portfolio/C04_MEDIA_INVENTORY.json) define the publication scope. The original 2400 × 1350 hero is restored to the candidate tree unchanged; 81 existing optimized JPEG derivatives cover all 15 catalogue slots. Local PNG/JPEG masters, operational uploads and databases remain excluded. AI-generated bottle text is illustrative, not verified product information. No blanket asset or software license is granted.
